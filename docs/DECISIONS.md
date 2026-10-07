@@ -12,7 +12,7 @@ Append-only log. Format: **date · decision · why · how to change it**.
 - **2026-10-07 · The 4k-token per-task budget is suspended for this unattended build** (by request). Iterations are time-boxed instead. · CLAUDE.md rule 19.
 
 ## Environment
-(filled by P0.1)
+- 2026-10-07 · P0.1 environment (cloud session, Linux): Python 3.13.16, Node v22.22.0 (≥ 20.19 ok), npm 10.9.4, git 2.43.0. CENSUS_API_KEY set: True (value never printed). Python is `.venv/bin/python`.
 
 ## Agent decisions
 (append below)

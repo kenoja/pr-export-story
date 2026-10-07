@@ -7,9 +7,9 @@ The agent's checklist and log. Your next task is the **first unchecked line that
 - When P8.2 is done, add the line `ALL PHASES COMPLETE` directly under this paragraph, then continue with Stretch.
 
 ## Phase 0: Setup
-- [ ] P0.1 Environment check (python, node, npm, git, CENSUS_API_KEY present?)
-- [ ] P0.2 Git init + .gitignore + initial commit
-- [ ] P0.3 Python venv + requirements + existing tests pass
+- [x] P0.1 Environment check (python, node, npm, git, CENSUS_API_KEY present?)
+- [x] P0.2 Git init + .gitignore + initial commit
+- [x] P0.3 Python venv + requirements + existing tests pass
 
 ## Phase 1: Data acquisition
 - [ ] P1.1 Atlas download + row-count checks
@@ -86,3 +86,4 @@ The agent's checklist and log. Your next task is the **first unchecked line that
 
 ## Log
 - 2026-10-07 | setup | files prepared by Claude (Cowork) for the overnight run | next: P0.1
+- 2026-10-07 UTC | P0.1-P0.3 | done | env recorded in DECISIONS; repo already initialised (setup commit), .gitignore has all required entries; venv + deps ok; 6 pytest pass | next: P1.1

@@ -23,6 +23,7 @@ export default function Story() {
   const [openId, setOpenId] = useState<string | null>(null)
   const lastTrigger = useRef<HTMLElement | null>(null)
   const root = useRef<HTMLDivElement>(null)
+  const [inView, setInView] = useState(true)
 
   useEffect(() => {
     if (!ready || !root.current) return
@@ -37,6 +38,14 @@ export default function Story() {
     const onResize = () => s.resize()
     window.addEventListener('resize', onResize)
     return () => { window.removeEventListener('resize', onResize); s.destroy() }
+  }, [ready])
+
+  // The chapter rail belongs to the story only; hide it while the explorer or about pages are on screen.
+  useEffect(() => {
+    if (!ready || !root.current || typeof IntersectionObserver === 'undefined') return
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0 })
+    io.observe(root.current)
+    return () => io.disconnect()
   }, [ready])
 
   const openCard = useCallback((id: string, jump = false) => {
@@ -59,7 +68,7 @@ export default function Story() {
   return (
     <div className="story" ref={root}>
       <Timeline onSelect={(id) => openCard(id, true)} />
-      <ProgressRail chapters={chapters} active={activeChapter} facts={facts} />
+      {inView && <ProgressRail chapters={chapters} active={activeChapter} facts={facts} />}
       {chapters.map((c) => {
         const idx = activeStep[c.id] ?? 0
         const g = c.steps[idx].graphic

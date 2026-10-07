@@ -100,3 +100,19 @@ button { font: inherit; }
 .nb-list { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0; margin: 0.4rem 0; }
 .panel__nb { margin-top: 1.5rem; }
 .panel__nb h3 { font-family: var(--font-sans); font-size: 1rem; margin-bottom: 0.2rem; }
+
+/* ---- about pages ---- */
+.about { max-width: 46rem; }
+.about h2 { font-size: 1.3rem; margin-top: 2.2rem; }
+.about__lead { font-size: 1.15rem; }
+.about__list, .about__limits { padding-left: 1.2rem; }
+.about__list li, .about__limits li { margin-bottom: 0.6rem; }
+.about__dl div { margin-bottom: 0.8rem; }
+.about__dl dt { font-weight: 700; font-family: var(--font-sans); font-size: 0.95rem; }
+.about__dl dd { margin: 0.1rem 0 0; }
+.about__table { border-collapse: collapse; font-family: var(--font-sans); font-size: 0.9rem; width: 100%; }
+.about__table th, .about__table td { text-align: left; padding: 0.35rem 0.6rem; border-top: 1px solid var(--line); vertical-align: top; }
+.about__notice { background: var(--panel); border: 1px solid var(--line); padding: 0.8rem 1rem; border-radius: 0.5rem; }
+.about__downloads { columns: 2; font-family: var(--font-sans); font-size: 0.9rem; list-style: none; padding: 0; }
+.about .data-table { max-height: 24rem; font-family: var(--font-sans); }
+.about .data-table th, .about .data-table td { text-align: left; }

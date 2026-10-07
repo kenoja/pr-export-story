@@ -3,6 +3,7 @@
 Writes compact JSON to BOTH data/processed/ and web/public/data/.
 Foreign exports = Census (foreign destinations only). Totals = IEPR (all shipments incl. U.S. mainland).
 """
+import datetime as dt
 import json
 import math
 import sys
@@ -128,7 +129,8 @@ def main() -> None:
         "iepr_partial_years": {int(r.year): int(r.months) for r in iepr_annual[iepr_annual.months < 12].itertuples()},
         "iepr_last_month": iepr1.month.max(),
         "atlas_years": sorted(py92.year.unique().tolist()),
-        "hs_match": hs_match})
+        "hs_match": hs_match,
+        "generated_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")})
 
     # ---- P2.2 products ----
     n92 = p92.set_index("code")

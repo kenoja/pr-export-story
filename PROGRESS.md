@@ -57,8 +57,8 @@ The agent's checklist and log. Your next task is the **first unchecked line that
 - [x] P5.5 Story → Explore entry points
 
 ## Phase 6: About
-- [ ] P6.1 About the Data
-- [ ] P6.2 About the Project
+- [x] P6.1 About the Data
+- [x] P6.2 About the Project
 
 ## Phase 7: Quality
 - [ ] P7.1 Accessibility
@@ -109,3 +109,4 @@ The agent's checklist and log. Your next task is the **first unchecked line that
 - 2026-10-07 UTC | P4.10 | done | G9 Product Space (865 nodes, 4316 links as one path, PR products sized by value, filled when RCA>=1, year slider 2010-2024, d3-zoom with Ctrl+wheel / two-finger touch so the page still scrolls, +/-/reset buttons, selection + neighbour highlight props for the explorer); C11 e2e + screenshots; the story hands over via click -> #explore/<hs4> | next: P4.11
 - 2026-10-07 UTC | P4.11 | done | C7 vaccine economy (G8 indexed view: PR foreign exports vs world exports of 3002/3004, both = 100 in 2010; toggle between the two products) and C2 oil detour (G1 with the B05 marker 'before our data'); story now has 12 chapters in chronological order; copy tests ok (vitest 37); e2e + screenshots for all 12 chapters | next: P5.1
 - 2026-10-07 UTC | P5.1-P5.5 | done | search combobox (name, everyday alias, HS code; 4 vitest incl. insulin -> 3004), explorer with G9 map (selected product centred, neighbours highlighted, zoom buttons, wheel zoom on), product panel (header chips, G10 a-e small multiples with synced hover year, neighbour chips with 'PR exports this' badge, peers incl. Dominican Republic as regional neighbour), story marks in G4/G8/G9 open #explore/<hs4> (e2e); deep links keep their place while the page grows (instant re-scroll for 4 s); explorer desktop + mobile screenshots inspected | next: P6.1
+- 2026-10-07 UTC | P6.1, P6.2 | done | About the data (3 sources with licences, two export definitions, 4-term glossary <=60 words, method, coverage table from coverage.json incl. HS match share, Census vs IEPR cross-check table, 11 limitations <=50 words, full facts table, JSON download links, data date) and About the project (why, partners by role, team without names, prototype notice, feedback placeholder; no personal names or emails). Rail now hides outside the story. vitest 47 + e2e ok; screenshots inspected. One unverified sentence I had written ('most people ... know little') was removed | next: P7.1

@@ -7,6 +7,8 @@ import './styles/global.css'
 import './styles/story.css'
 import Story from './story/Story'
 import Explorer from './explore/Explorer'
+import AboutData from './about/AboutData'
+import AboutProject from './about/AboutProject'
 
 function scrollToRoute(section: Section, param: string | null, behavior: ScrollBehavior = 'auto') {
   const target = (param && document.getElementById(`${section}-${param}`)) || document.getElementById(section)
@@ -53,7 +55,7 @@ export default function App() {
         {SECTIONS.map((s) => (
           <section key={s} id={s} className={s === 'story' ? 'section section--wide' : 'section'} aria-labelledby={`${s}-h`}>
             <h1 id={`${s}-h`}>{site.sections[s].heading}</h1>
-            {s === 'story' ? <Story /> : s === 'explore' ? <Explorer route={route} /> : <p className="not-available">{site.notAvailable}</p>}
+            {s === 'story' ? <Story /> : s === 'explore' ? <Explorer route={route} /> : s === 'data' ? <AboutData /> : <AboutProject />}
           </section>
         ))}
       </main>

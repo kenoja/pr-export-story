@@ -77,6 +77,7 @@ export interface Coverage {
   iepr_years: number[]
   iepr_partial_years: Record<string, number>
   iepr_last_month: string
+  generated_utc: string
   atlas_years: number[]
   hs_match: { year: number; matched_share: number | null; unmatched: { hs4: string; value_usd: number; reason: string }[] }[]
 }

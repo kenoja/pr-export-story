@@ -1,0 +1,83 @@
+{
+  "data": {
+    "intro": "This page says where the numbers come from, what they mean and where they can mislead. The data were generated on {generated}.",
+    "headings": {
+      "sources": "Sources",
+      "definitions": "Two meanings of “exports”",
+      "glossary": "Terms in plain language",
+      "method": "How we worked",
+      "coverage": "Coverage",
+      "facts": "Every computed number",
+      "crosscheck": "Where the two sources disagree",
+      "limits": "Limits you should know about",
+      "downloads": "Download the data"
+    },
+    "sources": [
+      { "name": "Atlas of Economic Complexity (Harvard Growth Lab)", "what": "World exports by product, the Product Complexity Index (PCI), the Product Space layout and links, and export data for peer economies.", "coverage": "HS92 goods, 1995–2024", "licence": "Free to reuse with citation. The Product Space files are CC0.", "url": "https://atlas.hks.harvard.edu/" },
+      { "name": "U.S. Census Bureau, state exports (API)", "what": "Puerto Rico's exports by 4-digit product and destination country. Foreign countries only.", "coverage": "{census_first_year}–{census_last_year}", "licence": "Public U.S. government data. Cite the Census Bureau.", "url": "https://www.census.gov/foreign-trade/statistics/state/index.html" },
+      { "name": "Puerto Rico Institute of Statistics (IEPR), Comercio Externo", "what": "Monthly totals of all outbound shipments of goods, including those to the U.S. mainland, and a breakdown by destination.", "coverage": "July 2002 to {iepr_last_month}", "licence": "Free public data. Cite the Institute of Statistics.", "url": "http://apps.estadisticas.pr/iepr/Publicaciones/Proyectosespeciales/ComercioExterno/Resumen.aspx" }
+    ],
+    "sourcesNote": "Historical facts in the story come from the sources linked on each event card.",
+    "definitions": [
+      { "title": "Foreign exports (Census)", "text": "Goods sent to other countries. This is what world trade statistics call Puerto Rico's exports. It has product and destination detail. We use it for products, destinations and complexity." },
+      { "title": "All outbound shipments (IEPR)", "text": "Everything that leaves the island, including goods sent to the U.S. mainland. We use it for totals and for the share that goes to the mainland." }
+    ],
+    "definitionsNote": "Every chart carries a label that says which of the two it shows. We never add the two together.",
+    "glossary": [
+      { "term": "HS code", "text": "The international code that classifies traded goods. We use the first four digits, such as 3002 for serums and vaccines. Codes change every few years, which is why some products seem to appear or vanish." },
+      { "term": "PCI (Product Complexity Index)", "text": "A score for how few countries can make a product, and how advanced those countries are. Higher means more complex. It is recalculated every year, so we show ranks and percentiles more than raw scores." },
+      { "term": "RCA (Revealed Comparative Advantage)", "text": "How big a product is in a country's exports compared with its size in world trade. Above 1 means the product matters more to that country than to the world on average." },
+      { "term": "Product Space", "text": "A map of goods. Two goods sit close when the same countries tend to export both. It is a picture of relatedness in world trade, not a list of what can be made with the same skills." }
+    ],
+    "method": [
+      "Totals by year come from the IEPR monthly table. A year counts as complete only with 12 months. Partial years are marked.",
+      "Census product codes are matched to Atlas codes by exact code. A few large codes with no match are converted with the Atlas concordance. The share of value that matched is below.",
+      "A product counts as exported in a year when its foreign exports are above $100,000. Small values are treated as noise.",
+      "Each product gets a status between the first and last Census year: grew or declined (by one and a half times or more), disappeared, new, stable, or came and went.",
+      "RCA is calculated for Puerto Rico's foreign exports against world goods exports in the same year. PCI ranks are over goods only, within each year.",
+      "Every number on the site is computed by the pipeline and read from files. Nothing is typed in by hand, except the job counts of the 1940s to 1970s, which come from the source named on that chart."
+    ],
+    "coverageLabels": {
+      "census": "Census product data",
+      "censusMissing": "Years the Census API has no data for",
+      "iepr": "IEPR complete years",
+      "ieprPartial": "IEPR partial years",
+      "atlas": "Atlas years",
+      "match": "Share of Census export value matched to an Atlas product",
+      "matchRange": "lowest to highest year",
+      "unmatched": "Largest unmatched code in the latest year"
+    },
+    "crosscheck": {
+      "intro": "In every year the Census figure for foreign exports is higher than the IEPR figure for shipments to foreign countries (IEPR total minus the United States). We have not found why. It may be method, timing or revisions. We show both and never mix them.",
+      "columns": ["Year", "Census foreign exports", "IEPR shipments to foreign countries", "Ratio"]
+    },
+    "limits": [
+      { "title": "Two definitions of exports", "text": "In {iepr_latest_full_year}, all shipments were ${iepr_exports_latest_bn} billion, and about {not_foreign_share_latest_pct}% went to the U.S. mainland. Product and destination charts show foreign exports only, so they describe about {foreign_share_latest_pct}% of what leaves the island." },
+      { "title": "The sources do not agree", "text": "The Census figure for foreign exports runs above the IEPR figure for the same destinations in every year. Absolute Census levels are therefore uncertain. Shares and rankings are less affected." },
+      { "title": "Value is not local production", "text": "Companies can book profits where taxes are low, so the price on a shipment of medicine can reflect accounting as much as manufacturing. A large export number does not mean a large number of local jobs." },
+      { "title": "Product codes change", "text": "Trade codes are revised every few years, and the codes for medicines change the most. We match codes exactly, so some products that seem to appear or disappear are changes in classification." },
+      { "title": "Four digits hide detail", "text": "Insulin, for example, is one kind of product inside the code for packaged medicines. Complexity scores and the Product Space exist at four digits, so we cannot zoom in further." },
+      { "title": "Complexity scores move", "text": "The PCI is recalculated each year, and single products can change a lot. Use ranks and percentiles, and compare the same year. The score describes world trade, not what is made on the island." },
+      { "title": "The Product Space is a drawing aid", "text": "It places {ps_nodes} of {ps_goods} goods and draws only each product's strongest links. Related means exported by the same countries. Packaged medicines sit near dairy machinery because almost every economy exports medicine." },
+      { "title": "Puerto Rico is inside the U.S. in world data", "text": "Puerto Rico's foreign exports are counted within the United States in global databases, including the Atlas. Our comparison therefore sets Puerto Rico against a world total that already contains it. The effect is small." },
+      { "title": "Few exporters, sensitive numbers", "text": "For some products Puerto Rico has only one or two exporters, so a product's value effectively describes single companies. We use public aggregates only and present them with care." },
+      { "title": "Revisions and access", "text": "The Census revises recent years every July, so numbers will change slightly. We downloaded the data on {generated} and keep the processed files below, so the site does not depend on live services." },
+      { "title": "Coverage and timing", "text": "Census product data start in {census_first_year}, IEPR in 2002, and the Atlas ends in {atlas_last_year}. The latest IEPR year is partial. Charts that mix sources use the years both have." }
+    ],
+    "downloadsNote": "Processed files, as used by this site. Sizes are small and stable; the pipeline in the project repository recreates them from the raw downloads.",
+    "files": ["facts", "totals", "products", "pr_series", "trajectories", "trajectories_2013", "sectors", "concentration", "pci", "destinations", "peers", "product_space", "coverage"],
+    "tableHeads": { "key": "Key", "value": "Value", "meaning": "What it is", "source": "Source" }
+  },
+  "project": {
+    "intro": "A story-led prototype about what Puerto Rico exports, how that changed, and what laws and events sit behind it.",
+    "headings": { "why": "Every year, goods leave Puerto Rico for the rest of the world and for the U.S. mainland. This project makes visible what those goods are, how that changed, and which laws and events sit behind it: a story through the island's export history, and a free explorer where any product is an entry point to its history, complexity, destinations and neighbours.",
+    "partners": [
+      { "name": "Northeastern University", "role": "Project lead and client: sets the questions and the direction." },
+      { "name": "V2A, San Juan", "role": "Partner organisation on the island." },
+      { "name": "University of Groningen, Data Wise minor", "role": "Student team: data pipeline, design and website." }
+    ],
+    "team": "The student team of the Data Wise minor, academic year 2026–27. Names and roles will be added when the team agrees on how it wants to be credited.",
+    "prototype": "This is a prototype made for discussion in October 2026. Texts, charts and numbers may change. It is not an official statistical publication, and it makes no recommendations: what appears as an opportunity is a possibility to investigate.",
+    "feedback": "Tell the project team what is unclear, wrong or missing. Contact details will be added to this page. Until then, please use the channel through which you received the link."
+  }
+}

@@ -29,7 +29,7 @@ The agent's checklist and log. Your next task is the **first unchecked line that
 - [x] P2.10 run_pipeline.py + 06_validate_web_data.py + README
 
 ## Phase 3: Web scaffold
-- [ ] P3.1 Vite React TS scaffold + deps + Playwright
+- [x] P3.1 Vite React TS scaffold + deps + Playwright
 - [ ] P3.2 Shell, tokens, hash routing, footer
 - [ ] P3.3 Typed data layer + lazy explorer data
 - [ ] P3.4 chapters.json copy (all M chapters) + facts fill + copy tests
@@ -92,3 +92,4 @@ The agent's checklist and log. Your next task is the **first unchecked line that
 - 2026-10-07 UTC | P1.3 | done | 04_download_iepr.py: Exhibit 1 (289 months to 2026-07; annual sums 2003 55.89B, 2016 72.35B, 2025 62.48B ok), Exhibits 4 and 10 via postback parsed to CSV; parse fns in transform.py; 3 new tests, 9 pytest pass; CKAN unreachable (skipped) | next: P2.1
 - 2026-10-07 UTC | P2.1-P2.7, P2.9, P2.10 | done | transform.py + 05_build_web_data.py + 06_validate + run_pipeline.py; 16 pytest pass; pipeline OK end to end, 13 JSON files 3.1 MB; match share >=98.9%/yr; sectors==totals; PS 865 nodes/4316 edges; PCI ranks 3004=497, 3002=65, 2937=33 match; DEVIATIONS logged: census_foreign 21.8bn vs 14.7bn expected, foreign_share built from IEPR only (25.0%) | next: P2.8
 - 2026-10-07 UTC | P2.8 | done | events.json (24 events, all verified, <=70 words, >=1 source); verified 3 VERIFY beats via web (Bumble Bee closure announced 1 May 2012, effective 30 Jun; Maria landfall 20 Sep 2017; TCJA signed 22 Dec 2017), STORY_BEATS updated; tests/test_events.py (pytest 19 ok); vitest for events comes with P3.1 | next: P3.1
+- 2026-10-07 UTC | P3.1 | done | web/ scaffolded by hand (npm create vite refused: dir not empty): Vite 8 + React 19 + TS 6 strict + d3 + scrollama + vitest + Playwright; build, vitest (1), lint, e2e smoke (1) all pass | next: P3.2

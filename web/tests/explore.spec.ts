@@ -60,3 +60,20 @@ for (const [chapter, chart] of [['c10', 'G8'], ['c11', 'G9'], ['c5', 'G4']] as c
     await expect(page).toHaveURL(/#explore\/3002$/)
   })
 }
+
+test('G7 can switch to all shipments, which lists the U.S. mainland first', async ({ page }) => {
+  // Why: S3 — the "invisible three quarters" must be shown by destination too, labelled as all shipments (IEPR).
+  await page.goto('/')
+  const ch = page.locator('section[data-chapter="c9"]')
+  await ch.waitFor()
+  await ch.locator('.step').last().evaluate((el) => {
+    const r = el.getBoundingClientRect()
+    window.scrollTo({ top: window.scrollY + r.top - window.innerHeight * 0.5, behavior: 'instant' })
+  })
+  const toggle = ch.getByRole('button', { name: /All shipments/ })
+  await toggle.waitFor({ timeout: 15000 })
+  await toggle.click()
+  const fig = ch.locator('figure[data-chart="G7"]')
+  await expect(fig).toContainText('United States')
+  await expect(fig).toContainText('including the U.S. mainland')
+})

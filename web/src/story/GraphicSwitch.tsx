@@ -28,7 +28,7 @@ export default function GraphicSwitch({ chart, state, data: d, onEvent, onProduc
     case 'G4': return <G4 series={d.series.data} trajectories={d.trajectories.data} products={d.products.data} onProduct={onProduct} state={state} />
     case 'G5': return <G5 state={state} />
     case 'G6': return <G6 totals={d.totals.data} state={state} />
-    case 'G7': return <G7 destinations={d.destinations.data} series={d.series.data} products={d.products.data} loading={d.destinations.loading} onProduct={onProduct} state={state} />
+    case 'G7': return <G7 destinations={d.destinations.data} allDestinations={d.destinationsAll.data} series={d.series.data} products={d.products.data} loading={d.destinations.loading} onProduct={onProduct} state={state} />
     case 'G8': return <G8 pci={d.pci.data} series={d.series.data} products={d.products.data} loading={d.pci.loading} onProduct={onProduct} state={state} />
     case 'G9': return <G9 productSpace={d.productSpace.data} products={d.products.data} series={d.series.data} loading={d.productSpace.loading} onProduct={onProduct} state={state} />
     default: return null

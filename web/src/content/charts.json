@@ -77,7 +77,11 @@
     "definition": "census",
     "aria": "Bar chart of the top five foreign destinations for one product.",
     "empty": "No destination detail for this product in this year.",
-    "hint": "Top five foreign destinations, in US dollars."
+    "hint": "Top five foreign destinations, in US dollars.",
+    "scopeProduct": "One product (foreign only)",
+    "scopeAll": "All shipments (incl. U.S. mainland)",
+    "allTitle": "Where all shipments go",
+    "allHint": "Top destinations of all outbound shipments, in US dollars. The U.S. mainland is the biggest by far."
   },
   "G8": {
     "title": "Product complexity and Puerto Rico's exports",

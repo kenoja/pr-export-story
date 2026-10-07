@@ -76,7 +76,7 @@ ALL PHASES COMPLETE
 ## Stretch (top-down, only after ALL PHASES COMPLETE)
 - [ ] S1 Presentation mode #present
 - [ ] S2 G7 world map with flows
-- [ ] S3 IEPR Exhibits 4/10 retry + U.S.-mainland toggle
+- [x] S3 IEPR Exhibits 4/10 retry + U.S.-mainland toggle
 - [ ] S4 HS6 detail (insulin etc.)
 - [ ] S5 Spanish toggle skeleton
 - [ ] S6 Polish (fonts, meta)
@@ -118,3 +118,4 @@ ALL PHASES COMPLETE
 - 2026-10-07 UTC | P7.4 | done | content audit of all 12 chapters, 24 cards, About pages against STORY_BEATS and facts. Fixes: C5 no longer headlines a one-off (largest 'disappeared' product was only 0.2% of 2010 exports; text now says so, with a new fact); C8 misattribution corrected ('the development secretary said', not 'companies said'); tariff reading labelled 'One reading'; 'kept rising until 2016' replaced by 'peaked in 2016' (2009-2012 dips); B04/B11/B12 'how you can see it' lines now state what the foreign-export data shows (sugar < $0.1M, prepared fish < $0.8M, spirits $54M) instead of unverified guesses about the mainland; C7 'bigger part of world trade' replaced by the measured growth; causal-wording test extended; vitest 47, pytest 19, e2e 46 | next: P7.5
 - 2026-10-07 UTC | P7.5 | done | full check in one chain: run_pipeline OK (13 files, 3.16 MB), pytest 19, eslint clean, build ok, vitest 47, e2e 46 (incl. axe, 375px, performance, story steps, explorer, about); 29 screenshots in docs/screenshots. Not verified: Google Fonts loading (the sandbox may block it; the CSS falls back to Georgia/system fonts) | next: P8.1
 - 2026-10-07 UTC | P8.1, P8.2 | done | docs/MORNING_REPORT.md, README (website section), ALL PHASES COMPLETE line | next: S1
+- 2026-10-07 UTC | S3 | done | Exhibits 4/10 already worked (P1.3); new `destinations_all.json` (top 10 destinations of all shipments incl. the United States, full years) and a G7 toggle 'One product (foreign only)' / 'All shipments (incl. U.S. mainland)' labelled IEPR; e2e 47 | next: S1

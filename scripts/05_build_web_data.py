@@ -283,6 +283,14 @@ def main() -> None:
     fs = foreign_share(e10("Total"), e10("United States"))
     cen_tot = by_prod.groupby("year").value_usd.sum()
     nonus = fs.set_index("year").foreign_usd
+    # S3: destinations of ALL outbound shipments incl. the U.S. mainland (IEPR Exhibit 10), full years only
+    ex10_year = ex10[ex10.name != "Total"].assign(year=ex10.month.str[:4].astype(int))
+    months_ok = set(e10("Total").query("months == 12").year)
+    dest_all: dict = {}
+    for yr, g in ex10_year[ex10_year.year.isin(months_ok)].groupby("year"):
+        top = g.groupby("name").value_usd.sum().sort_values(ascending=False).head(10)
+        dest_all[str(yr)] = [{"country": n, "value_usd": usd(v)} for n, v in top.items()]
+    write("destinations_all.json", dest_all)
     totals = {
         "iepr": [{"year": int(r.year), "exports_usd": usd(r.exports_usd), "imports_usd": usd(r.imports_usd), "months": int(r.months)}
                  for r in iepr_annual.itertuples()],

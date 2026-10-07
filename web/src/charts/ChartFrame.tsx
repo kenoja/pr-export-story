@@ -15,6 +15,8 @@ interface Props {
   reason?: string
   /** Overrides the default title from charts.json (for chart variants). */
   title?: string
+  /** Overrides the export-definition label from charts.json (chart variants). */
+  definition?: 'census' | 'iepr'
   loading?: boolean
   table?: TableData
   controls?: ReactNode
@@ -22,12 +24,13 @@ interface Props {
 }
 
 /** Title, export-definition label, chart area, "Show data" table toggle, source line, empty/error state. */
-export default function ChartFrame({ id, hasData, reason, title, loading, table, controls, children }: Props) {
+export default function ChartFrame({ id, hasData, reason, title, definition, loading, table, controls, children }: Props) {
   const meta = charts[id]
   const [showTable, setShowTable] = useState(false)
   const tableId = useId()
   const { ref, width } = useSize<HTMLDivElement>()
-  const def = meta.definition === 'census' ? EXPORT_DEFINITION_NOTE.census : meta.definition === 'iepr' ? EXPORT_DEFINITION_NOTE.iepr : null
+  const defKey = definition ?? meta.definition
+  const def = defKey === 'census' ? EXPORT_DEFINITION_NOTE.census : defKey === 'iepr' ? EXPORT_DEFINITION_NOTE.iepr : null
   return (
     <figure className="chart" data-chart={id} aria-label={title ?? meta.title}>
       <figcaption className="chart__head">

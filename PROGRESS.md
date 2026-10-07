@@ -12,8 +12,8 @@ The agent's checklist and log. Your next task is the **first unchecked line that
 - [x] P0.3 Python venv + requirements + existing tests pass
 
 ## Phase 1: Data acquisition
-- [ ] P1.1 Atlas download + row-count checks
-- [ ] P1.2 Census download (2002–2025 probe, coverage.json, 2025 sanity check)
+- [ ] P1.1 Atlas download + row-count checks BLOCKED: network policy denies atlas.hks.harvard.edu and dataverse.harvard.edu (curl 403 at proxy, WebFetch ENOTFOUND; 2 attempts) | fallback: none yet, script unchanged
+- [ ] P1.2 Census download (2002–2025 probe, coverage.json, 2025 sanity check) BLOCKED: network policy denies api.census.gov (key is present) | fallback: script updated (YEARS 2002–2025, no-data years recorded, retries, coverage.json) but not run
 - [ ] P1.3 IEPR totals (Exhibit 1) + parser test; try Exhibits 4/10 (postback)
 
 ## Phase 2: Processing
@@ -82,10 +82,13 @@ The agent's checklist and log. Your next task is the **first unchecked line that
 - [ ] S8 Verify more beats (Jones Act, dates)
 
 ## Blocked
-(none yet)
+- P1.1, P1.2: data hosts not reachable from the cloud session. Allow atlas.hks.harvard.edu, dataverse.harvard.edu, api.census.gov, apps.estadisticas.pr, datos.estadisticas.pr (and en.wikipedia.org for beat checks) in the environment's network settings, or run Phase 1 on the laptop.
 
 ## Log
 - 2026-10-07 | setup | files prepared by Claude (Cowork) for the overnight run | next: P0.1
 - 2026-10-07 22:43 UTC | P0.1 | done | cloud session; python 3.13, node 22.22, npm 10.9, git 2.43, key present; recorded in DECISIONS | next: P0.2
 - 2026-10-07 22:43 UTC | P0.2 | done | repo already initialised; .gitignore has all required entries; snapshot commit | next: P0.3
 - 2026-10-07 22:43 UTC | P0.3 | done | .venv created, requirements installed, pytest 6 passed | next: P1.1
+- 2026-10-07 22:46 UTC | P1.1 | BLOCKED | Atlas + Dataverse denied by network policy (2 attempts) | next: P1.2
+- 2026-10-07 22:46 UTC | P1.2 | BLOCKED | api.census.gov denied; 02 script edited per INSTRUCTIONS step 1 (untested against live API) | next: P1.3
+- 2026-10-07 22:46 UTC | status | stopped on user request after P1.2 script edit. P1.3 not started (04_download_iepr.py not created). WebSearch works (usable for P2.8 beat checks); all data downloads blocked | next: P1.3

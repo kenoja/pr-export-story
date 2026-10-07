@@ -16,3 +16,6 @@ Append-only log. Format: **date · decision · why · how to change it**.
 
 ## Agent decisions
 (append below)
+- 2026-10-07 · P1.2 · `02_download_census_pr.py` now probes 2002–2025, records years with no data (204, empty body, unknown time) as "unavailable" in `data/raw/census/coverage.json`, retries network/5xx errors 3× with backoff, and fails loudly on 401/403. Error messages never include the request URL, because it contains the key. · INSTRUCTIONS P1.2 step 1. · Edit `YEARS` / `fetch_year` in the script.
+- 2026-10-07 · Environment · The cloud session's network policy blocks every data host (Atlas, Dataverse, Census API, IEPR, Wikipedia); only package registries, GitHub and WebSearch work. P1.1 and P1.2 are marked BLOCKED. No data was invented. · Rule 9 (blocked after 2 attempts). · Allow the hosts in the environment's network settings, or run Phase 1 on the laptop.
+

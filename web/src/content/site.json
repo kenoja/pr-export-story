@@ -92,5 +92,13 @@
       "stable": "Stable",
       "transient": "Came and went"
     }
+  },
+  "present": {
+    "label": "Presentation mode",
+    "prev": "Previous",
+    "next": "Next",
+    "exit": "Exit (Esc)",
+    "counter": "Step {n} of {total}",
+    "hint": "Arrow keys or Space to move, Esc to leave."
   }
 }

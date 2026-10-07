@@ -1,12 +1,13 @@
 import { useEffect } from 'react'
 import site from './content/site.json'
-import { formatHash, parseHash, SECTIONS, useRoute } from './lib/route'
+import { formatHash, parseHash, SECTIONS, usePresent, useRoute } from './lib/route'
 import type { Section } from './lib/route'
 import './styles/tokens.css'
 import './styles/global.css'
 import './styles/story.css'
 import Story from './story/Story'
 import Explorer from './explore/Explorer'
+import Presenter from './story/Presenter'
 import AboutData from './about/AboutData'
 import AboutProject from './about/AboutProject'
 
@@ -17,6 +18,7 @@ function scrollToRoute(section: Section, param: string | null, behavior: ScrollB
 
 export default function App() {
   const route = useRoute()
+  const present = usePresent()
 
   // Deep link on first load: the page grows while charts and data arrive, so keep the target in place
   // (instant scroll) for a few seconds, until the reader scrolls or presses a key.
@@ -38,6 +40,7 @@ export default function App() {
     if (route.section !== 'story' || route.param) scrollToRoute(route.section, route.param, 'auto')
   }, [route.section, route.param])
 
+  if (present) return <Presenter />
   return (
     <>
       <a className="skip-link" href="#main">{site.skipLink}</a>

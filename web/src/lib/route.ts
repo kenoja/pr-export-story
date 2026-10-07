@@ -25,3 +25,14 @@ export function useRoute(): Route {
   }, [])
   return route
 }
+
+/** True while the hash is "#present" (presentation mode, stretch S1). */
+export function usePresent(): boolean {
+  const [on, setOn] = useState(() => window.location.hash === '#present')
+  useEffect(() => {
+    const f = () => setOn(window.location.hash === '#present')
+    window.addEventListener('hashchange', f)
+    return () => window.removeEventListener('hashchange', f)
+  }, [])
+  return on
+}

@@ -58,3 +58,13 @@
   .rail ol { flex-direction: column; }
   .rail__year { display: inline; }
 }
+
+/* ---- presentation mode (#present) ---- */
+.present { position: fixed; inset: 0; z-index: 200; background: var(--bg); display: flex; flex-direction: column; font-family: var(--font-sans); }
+.present__bar { display: flex; gap: 1rem; align-items: center; justify-content: space-between; padding: 0.6rem var(--gutter); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.present__bar:last-child { border-bottom: 0; border-top: 1px solid var(--line); }
+.present__body { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr; gap: 1rem; padding: 1rem var(--gutter); overflow: auto; align-items: center; }
+.present__text { font-family: var(--font-serif); font-size: clamp(1.3rem, 2.6vw, 2.2rem); line-height: 1.35; margin: 0; max-width: 34ch; }
+.present__graphic { min-width: 0; }
+.present__hint { color: var(--muted); font-size: 0.8rem; }
+@media (min-width: 900px) { .present__body { grid-template-columns: 4fr 7fr; } }

@@ -74,7 +74,7 @@ ALL PHASES COMPLETE
 - [x] P8.2 README + final commit + ALL PHASES COMPLETE
 
 ## Stretch (top-down, only after ALL PHASES COMPLETE)
-- [ ] S1 Presentation mode #present
+- [x] S1 Presentation mode #present
 - [ ] S2 G7 world map with flows
 - [x] S3 IEPR Exhibits 4/10 retry + U.S.-mainland toggle
 - [ ] S4 HS6 detail (insulin etc.)
@@ -119,3 +119,4 @@ ALL PHASES COMPLETE
 - 2026-10-07 UTC | P7.5 | done | full check in one chain: run_pipeline OK (13 files, 3.16 MB), pytest 19, eslint clean, build ok, vitest 47, e2e 46 (incl. axe, 375px, performance, story steps, explorer, about); 29 screenshots in docs/screenshots. Not verified: Google Fonts loading (the sandbox may block it; the CSS falls back to Georgia/system fonts) | next: P8.1
 - 2026-10-07 UTC | P8.1, P8.2 | done | docs/MORNING_REPORT.md, README (website section), ALL PHASES COMPLETE line | next: S1
 - 2026-10-07 UTC | S3 | done | Exhibits 4/10 already worked (P1.3); new `destinations_all.json` (top 10 destinations of all shipments incl. the United States, full years) and a G7 toggle 'One product (foreign only)' / 'All shipments (incl. U.S. mainland)' labelled IEPR; e2e 47 | next: S1
+- 2026-10-07 UTC | S1 | done | #present: full-screen presentation of all 33 steps (chapter title, period, big text + the step's chart), ArrowRight/Down/PageDown/Space next, ArrowLeft/Up/PageUp back, Home/End, Esc exits to #story; e2e present.spec; screenshot inspected | next: S2

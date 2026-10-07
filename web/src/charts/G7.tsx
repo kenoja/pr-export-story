@@ -5,6 +5,8 @@ import type { Destination, Destinations, PrSeries, Product } from '../lib/types'
 import ChartFrame from './ChartFrame'
 import { ACCENT } from './palette'
 import { latestDestinationYear, productsWithDestinations } from './g7data'
+import G7Map from './G7Map'
+import { useWorld } from './world'
 
 export interface G7Props {
   destinations?: Destinations
@@ -21,16 +23,26 @@ const usd = (v: number) => (v >= 1e9 ? `$${(v / 1e9).toFixed(1)}B` : `$${Math.ro
 /** Top five foreign destinations of one product (Census). Product picker; the year comes from the chapter state (default: latest). */
 export default function G7({ destinations, allDestinations, series, products = [], loading, onProduct, state = {} }: G7Props) {
   const [scope, setScope] = useState<'product' | 'all'>('product')
+  const [view, setView] = useState<'bars' | 'map'>('bars')
+  const [pickedYear, setPickedYear] = useState<number | null>(null)
+  const world = useWorld(view === 'map')
   const list = destinations ? productsWithDestinations(destinations, series) : []
   const [picked, setPicked] = useState<string | null>(null)
   const hs4 = picked ?? (typeof state.product === 'string' ? state.product : list[0])
-  const year = (typeof state.year === 'number' ? state.year : null) ?? (destinations && hs4 ? latestDestinationYear(destinations, hs4) : null)
-  const allYear = allDestinations ? Math.max(...Object.keys(allDestinations).map(Number)) : null
-  const allRows = allDestinations && allYear ? allDestinations[String(allYear)] ?? [] : []
+  const year = destinations && hs4 ? latestDestinationYear(destinations, hs4) : null
   const all = scope === 'all'
-  const rows = all ? allRows.slice(0, 6) : (destinations && hs4 && year ? destinations[hs4]?.[String(year)] ?? [] : []).slice(0, 5)
+  const years = all ? Object.keys(allDestinations ?? {}).map(Number).sort((a, b) => a - b) : Object.keys(destinations?.[hs4] ?? {}).map(Number).sort((a, b) => a - b)
+  const latestY = years.length ? years[years.length - 1] : null
+  const chosen = pickedYear !== null && years.includes(pickedYear) ? pickedYear : null
+  const stateYear = typeof state.year === 'number' && years.includes(state.year) ? state.year : null
+  const shownYear = chosen ?? stateYear ?? latestY
+  const allYear = shownYear
+  const allRows = allDestinations && shownYear ? allDestinations[String(shownYear)] ?? [] : []
+  const yearRows = all ? allRows : (destinations && hs4 && shownYear ? destinations[hs4]?.[String(shownYear)] ?? [] : [])
+  const rows = view === 'map' ? yearRows.slice(0, 10) : yearRows.slice(0, all ? 6 : 5)
+  void year
   const name = (c: string) => products.find((p) => p.hs4 === c)?.name ?? c
-  const table = rows.length ? { caption: all ? `${charts.G7.allTitle}, ${allYear}` : `${charts.G7.title}: ${name(hs4)}, ${year}`, columns: ['Country', 'Exports (USD)'], rows: rows.map((r) => [r.country, r.value_usd]) } : undefined
+  const table = rows.length ? { caption: all ? `${charts.G7.allTitle}, ${shownYear}` : `${charts.G7.title}: ${name(hs4)}, ${shownYear}`, columns: ['Country', 'Exports (USD)'], rows: rows.map((r) => [r.country, r.value_usd]) } : undefined
   const toggle = allRows.length > 0 && (
     <div role="group" aria-label="Scope" style={{ display: 'flex', gap: 6 }}>
       <button type="button" className="btn" aria-pressed={!all} onClick={() => setScope('product')}>{charts.G7.scopeProduct}</button>
@@ -45,7 +57,19 @@ export default function G7({ destinations, allDestinations, series, products = [
       </select>
     </label>
   )
-  const controls = (toggle || picker) && <>{toggle}{picker}</>
+  const viewToggle = rows.length > 0 && (
+    <div role="group" aria-label="View" style={{ display: 'flex', gap: 6 }}>
+      <button type="button" className="btn" aria-pressed={view === 'bars'} onClick={() => setView('bars')}>{charts.G7.viewBars}</button>
+      <button type="button" className="btn" aria-pressed={view === 'map'} onClick={() => setView('map')}>{charts.G7.viewMap}</button>
+    </div>
+  )
+  const slider = years.length > 1 && shownYear && (
+    <label className="slider">
+      <span>{charts.G7.year}: <strong>{shownYear}</strong></span>
+      <input type="range" min={years[0]} max={years[years.length - 1]} step={1} value={shownYear} onChange={(e) => setPickedYear(Number(e.target.value))} aria-label={charts.G7.year} />
+    </label>
+  )
+  const controls = (toggle || picker || viewToggle) && <>{toggle}{picker}{viewToggle}{slider}</>
   return (
     <ChartFrame id="G7" title={all ? charts.G7.allTitle : undefined} definition={all ? 'iepr' : undefined} hasData={rows.length > 0} loading={loading} reason={destinations && hs4 && rows.length === 0 ? charts.G7.empty : undefined} table={table} controls={controls || undefined}>
       {(w) => {
@@ -54,9 +78,10 @@ export default function G7({ destinations, allDestinations, series, products = [
         return (
           <div>
             <p className="chart__hint" style={{ margin: '0 0 0.4rem' }}>
-              {all ? <><strong>{allYear}</strong>. {charts.G7.allHint}</> : <><strong>{name(hs4)}</strong>, {year}. {charts.G7.hint}</>}
+              {all ? <><strong>{allYear}</strong>. {charts.G7.allHint}</> : <><strong>{name(hs4)}</strong>, {shownYear}. {charts.G7.hint}</>}
               {!all && onProduct && <> <button type="button" className="linklike" onClick={() => onProduct(hs4)}>Explore this product →</button></>}
             </p>
+            {view === 'map' ? (world.features ? <><G7Map rows={rows} features={world.features} width={w} /><p className="chart__hint">{charts.G7.mapHint}</p></> : <p className="not-available">{world.loading ? charts.ui.loading : charts.ui.notAvailable}</p>) : (
             <svg width={w} height={rows.length * 34 + 6} role="presentation">
               {rows.map((r, i) => (
                 <g key={r.country} transform={`translate(0,${i * 34 + 4})`}>
@@ -65,7 +90,7 @@ export default function G7({ destinations, allDestinations, series, products = [
                   <text x={labelW + x(r.value_usd) + 6} y={17} fontSize={12}>{usd(r.value_usd)}</text>
                 </g>
               ))}
-            </svg>
+            </svg>)}
           </div>
         )
       }}

@@ -73,7 +73,7 @@
   },
   "G7": {
     "title": "Where one product goes",
-    "source": "Source: U.S. Census Bureau (state exports), top five foreign destinations.",
+    "source": "Source: U.S. Census Bureau (state exports), foreign destinations. The all-shipments view uses IEPR Exhibit 10.",
     "definition": "census",
     "aria": "Bar chart of the top five foreign destinations for one product.",
     "empty": "No destination detail for this product in this year.",
@@ -81,7 +81,11 @@
     "scopeProduct": "One product (foreign only)",
     "scopeAll": "All shipments (incl. U.S. mainland)",
     "allTitle": "Where all shipments go",
-    "allHint": "Top destinations of all outbound shipments, in US dollars. The U.S. mainland is the biggest by far."
+    "allHint": "Top destinations of all outbound shipments, in US dollars. The U.S. mainland is the biggest by far.",
+    "viewBars": "Bars",
+    "viewMap": "Map",
+    "year": "Year",
+    "mapHint": "Lines run from Puerto Rico to each of the top ten destinations. Width shows value."
   },
   "G8": {
     "title": "Product complexity and Puerto Rico's exports",

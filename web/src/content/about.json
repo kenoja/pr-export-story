@@ -70,7 +70,8 @@
   },
   "project": {
     "intro": "A story-led prototype about what Puerto Rico exports, how that changed, and what laws and events sit behind it.",
-    "headings": { "why": "Every year, goods leave Puerto Rico for the rest of the world and for the U.S. mainland. This project makes visible what those goods are, how that changed, and which laws and events sit behind it: a story through the island's export history, and a free explorer where any product is an entry point to its history, complexity, destinations and neighbours.",
+    "headings": { "why": "Why this project", "partners": "Who is involved", "team": "The team", "prototype": "A prototype", "feedback": "Feedback" },
+    "why": "Every year, goods leave Puerto Rico for the rest of the world and for the U.S. mainland. This project makes visible what those goods are, how that changed, and which laws and events sit behind it: a story through the island's export history, and a free explorer where any product is an entry point to its history, complexity, destinations and neighbours.",
     "partners": [
       { "name": "Northeastern University", "role": "Project lead and client: sets the questions and the direction." },
       { "name": "V2A, San Juan", "role": "Partner organisation on the island." },

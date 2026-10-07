@@ -1,0 +1,93 @@
+{
+  "ui": {
+    "showData": "Show data",
+    "hideData": "Hide data",
+    "notAvailable": "Data not available yet",
+    "loading": "Loading…",
+    "reason": "Reason"
+  },
+  "G1": {
+    "title": "Goods leaving Puerto Rico",
+    "source": "Source: Puerto Rico Institute of Statistics (IEPR), external trade of goods.",
+    "definition": "iepr",
+    "aria": "Line chart of Puerto Rico's yearly or monthly exports of goods, in US dollars.",
+    "annual": "Yearly",
+    "monthly": "Monthly",
+    "partial": "Partial year",
+    "census": "Foreign countries only (Census)"
+  },
+  "G2": {
+    "title": "What Puerto Rico sells to foreign countries, by sector",
+    "source": "Source: U.S. Census Bureau (state exports); sectors from the Atlas of Economic Complexity.",
+    "definition": "census",
+    "aria": "Stacked area chart of Puerto Rico's exports to foreign countries by product sector.",
+    "absolute": "Dollars",
+    "share": "Share"
+  },
+  "G3": {
+    "title": "Every product is a dot",
+    "source": "Source: U.S. Census Bureau (state exports), HS 4-digit products above $100,000 a year.",
+    "definition": "census",
+    "aria": "Dot chart of every product Puerto Rico sold to foreign countries, coloured by what happened to it.",
+    "grew": "Grew",
+    "declined": "Declined",
+    "disappeared": "Disappeared",
+    "new": "New",
+    "stable": "Stable"
+  },
+  "G4": {
+    "title": "The biggest products over time",
+    "source": "Source: U.S. Census Bureau (state exports). Dashed lines continue at the last value for products that disappeared.",
+    "definition": "census",
+    "aria": "Line chart of the 15 largest products Puerto Rico sells to foreign countries."
+  },
+  "G5": {
+    "title": "Jobs: fields and factories",
+    "source": "Source: Wikipedia, \"Operation Bootstrap\", compiled from historical statistics. Thousands of jobs by decade.",
+    "definition": "none",
+    "aria": "Grouped bar chart of jobs in fishing and agriculture against manufacturing, by decade from the 1940s to the 1970s.",
+    "agriculture": "Fishing and agriculture",
+    "manufacturing": "Manufacturing",
+    "unit": "thousand jobs"
+  },
+  "G6": {
+    "title": "Where the shipments go",
+    "source": "Source: IEPR, Exhibit 10 (exports by destination), all outbound shipments.",
+    "definition": "iepr",
+    "aria": "Grid of 100 squares showing the share of Puerto Rico's outbound shipments that go to foreign countries and to the U.S. mainland.",
+    "foreign": "Foreign countries",
+    "mainland": "U.S. mainland"
+  },
+  "G7": {
+    "title": "Where one product goes",
+    "source": "Source: U.S. Census Bureau (state exports), top five foreign destinations.",
+    "definition": "census",
+    "aria": "Bar chart of the top five foreign destinations for one product."
+  },
+  "G8": {
+    "title": "Product complexity and Puerto Rico's exports",
+    "source": "Sources: Atlas of Economic Complexity (PCI, world trade); U.S. Census Bureau (Puerto Rico exports).",
+    "definition": "census",
+    "aria": "Scatter plot of product complexity against Puerto Rico's exports to foreign countries.",
+    "x": "Product complexity (PCI)",
+    "y": "Puerto Rico exports, US dollars (log scale)"
+  },
+  "G9": {
+    "title": "The Product Space",
+    "source": "Sources: Atlas of Economic Complexity (layout, links); U.S. Census Bureau (Puerto Rico exports).",
+    "definition": "census",
+    "aria": "Map of related products. Dots are products; Puerto Rico's exports are larger and ringed when its share beats the world's.",
+    "reset": "Reset view"
+  },
+  "G10": {
+    "title": "One product in detail",
+    "source": "Sources: U.S. Census Bureau; Atlas of Economic Complexity.",
+    "definition": "census",
+    "aria": "Five small charts about one product: exports, complexity rank, Puerto Rico against the world, destinations and peer economies.",
+    "a": "Puerto Rico exports by year",
+    "b": "Complexity rank over time",
+    "c": "Puerto Rico against the world (indexed)",
+    "d": "Top destinations",
+    "e": "Peer economies: advantage (RCA)"
+  }
+}

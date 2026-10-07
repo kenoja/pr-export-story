@@ -38,3 +38,24 @@ button { font: inherit; }
 .footer p { max-width: 60rem; margin: 0.25rem 0; }
 .badge { display: inline-block; font-family: var(--font-sans); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; padding: 0.1rem 0.5rem; border-radius: 999px; border: 1px solid currentColor; color: var(--muted); }
 .not-available { padding: 1.5rem; border: 1px dashed var(--muted); color: var(--muted); font-family: var(--font-sans); font-size: 0.9rem; border-radius: 0.5rem; }
+
+/* ---- chart kit ---- */
+.chart { margin: 0; font-family: var(--font-sans); position: relative; }
+.chart__head { display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; align-items: baseline; margin-bottom: 0.5rem; }
+.chart__title { font-size: 0.95rem; }
+.chart__def { font-size: 0.75rem; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 0.05rem 0.5rem; background: var(--panel); }
+.chart__controls { margin-bottom: 0.5rem; display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.chart__area { position: relative; width: 100%; min-height: 8rem; }
+.chart__area svg { display: block; max-width: 100%; overflow: visible; }
+.chart__foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; margin-top: 0.5rem; font-size: 0.75rem; color: var(--muted); }
+.chart__toggle, .btn { font-family: var(--font-sans); font-size: 0.8rem; background: var(--panel); border: 1px solid var(--line); color: var(--ink); border-radius: 0.4rem; padding: 0.3rem 0.7rem; cursor: pointer; }
+.chart__toggle[aria-expanded='true'], .btn[aria-pressed='true'] { background: var(--ink); color: #fff; }
+.tooltip { position: absolute; z-index: 5; pointer-events: none; transform: translate(-50%, calc(-100% - 8px)); background: var(--ink); color: #fff; font-size: 0.78rem; padding: 0.35rem 0.55rem; border-radius: 0.35rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.data-table { max-height: 16rem; overflow: auto; margin-top: 0.5rem; border: 1px solid var(--line); background: var(--panel); }
+.data-table table { border-collapse: collapse; width: 100%; font-size: 0.78rem; font-variant-numeric: tabular-nums; }
+.data-table caption { text-align: left; padding: 0.4rem 0.6rem; font-weight: 600; }
+.data-table th, .data-table td { padding: 0.25rem 0.6rem; text-align: right; border-top: 1px solid var(--line); }
+.data-table th[scope='row'], .data-table th:first-child { text-align: left; }
+.chart text { font-family: var(--font-sans); fill: var(--ink); font-variant-numeric: tabular-nums; }
+.chart .axis text { fill: var(--muted); font-size: 11px; }
+.chart .axis line, .chart .axis path { stroke: var(--line); }

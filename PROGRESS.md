@@ -6,6 +6,8 @@ The agent's checklist and log. Your next task is the **first unchecked line that
 - Mark a blocked task like this: `- [x] P1.2 … BLOCKED: <reason> | fallback: <what you did>`.
 - When P8.2 is done, add the line `ALL PHASES COMPLETE` directly under this paragraph, then continue with Stretch.
 
+ALL PHASES COMPLETE
+
 ## Phase 0: Setup
 - [x] P0.1 Environment check (python, node, npm, git, CENSUS_API_KEY present?)
 - [x] P0.2 Git init + .gitignore + initial commit
@@ -68,8 +70,8 @@ The agent's checklist and log. Your next task is the **first unchecked line that
 - [x] P7.5 Full check (pipeline, pytest, lint, build, vitest, e2e)
 
 ## Phase 8: Handover
-- [ ] P8.1 docs/MORNING_REPORT.md
-- [ ] P8.2 README + final commit + ALL PHASES COMPLETE
+- [x] P8.1 docs/MORNING_REPORT.md
+- [x] P8.2 README + final commit + ALL PHASES COMPLETE
 
 ## Stretch (top-down, only after ALL PHASES COMPLETE)
 - [ ] S1 Presentation mode #present
@@ -115,3 +117,4 @@ The agent's checklist and log. Your next task is the **first unchecked line that
 - 2026-10-07 UTC | P7.3 | done | `npm run size`: dist 3.5 MB total, code 414 KB (131 KB gzip JS), data 3.1 MB in 13 files (budget 6 MB); e2e: story visible after ~0.5 s and pci/destinations/peers/product_space are only requested after idle (not before the story renders) | next: P7.4
 - 2026-10-07 UTC | P7.4 | done | content audit of all 12 chapters, 24 cards, About pages against STORY_BEATS and facts. Fixes: C5 no longer headlines a one-off (largest 'disappeared' product was only 0.2% of 2010 exports; text now says so, with a new fact); C8 misattribution corrected ('the development secretary said', not 'companies said'); tariff reading labelled 'One reading'; 'kept rising until 2016' replaced by 'peaked in 2016' (2009-2012 dips); B04/B11/B12 'how you can see it' lines now state what the foreign-export data shows (sugar < $0.1M, prepared fish < $0.8M, spirits $54M) instead of unverified guesses about the mainland; C7 'bigger part of world trade' replaced by the measured growth; causal-wording test extended; vitest 47, pytest 19, e2e 46 | next: P7.5
 - 2026-10-07 UTC | P7.5 | done | full check in one chain: run_pipeline OK (13 files, 3.16 MB), pytest 19, eslint clean, build ok, vitest 47, e2e 46 (incl. axe, 375px, performance, story steps, explorer, about); 29 screenshots in docs/screenshots. Not verified: Google Fonts loading (the sandbox may block it; the CSS falls back to Georgia/system fonts) | next: P8.1
+- 2026-10-07 UTC | P8.1, P8.2 | done | docs/MORNING_REPORT.md, README (website section), ALL PHASES COMPLETE line | next: S1

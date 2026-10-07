@@ -57,7 +57,7 @@ export default function G4({ series, trajectories, products = [], onProduct, sta
                   <g key={t} className="axis" transform={`translate(0,${y(t)})`}><line x1={0} x2={iw} /><text x={-8} dy="0.32em" textAnchor="end">{usd(t)}</text></g>
                 ))}
                 {allYears.filter((_, i) => i % 3 === 0 || i === allYears.length - 1).map((yr) => (
-                  <text key={yr} className="axis" x={x(yr)} y={ih + 18} textAnchor="middle">{yr}</text>
+                  <text key={yr} className="axis" x={x(yr)} y={ih + 18} textAnchor={yr === allYears[allYears.length - 1] ? 'end' : 'middle'}>{yr}</text>
                 ))}
                 {lines.map((l, i) => {
                   const dim = active !== null && active !== l.hs4
@@ -80,7 +80,7 @@ export default function G4({ series, trajectories, products = [], onProduct, sta
                 <text className="axis" x={0} y={-2} fill={MUTED} fontSize={10}>{''}</text>
               </g>
             </svg>
-            <p className="chart__hint">{charts.G3.hint}. Dashed orange lines: products that disappeared.</p>
+            <p className="chart__hint">{charts.G4.hint}</p>
             {hov && <Tooltip x={M.left + iw / 2} y={M.top + 8}>{name(hov.hs4)}{hov.ghost ? ` (${charts.G3.disappeared})` : ''}: peak {usd(Math.round(hov.peak / 1e6) * 1e6)}</Tooltip>}
           </div>
         )

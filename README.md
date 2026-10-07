@@ -24,3 +24,23 @@ export CENSUS_API_KEY=...                  # free key; Windows: set CENSUS_API_K
 Output goes to `data/raw/...`, which is gitignored. Don't commit large raw files.
 
 `tests/fixtures/swiss_exportsPCI.csv` comes from the project lead's Swiss prototype (public GitHub repository; link in the team's notes). The tests use it to check that our RCA follows the Atlas RCA.
+
+## The website (`web/`)
+
+Vite + React + TypeScript + D3, static (no backend). Needs Node 20.19 or newer.
+
+```
+cd web
+npm install
+npm run build        # type-check + build to web/dist (base './', works from any folder)
+npm run preview      # http://localhost:4173
+npm run test         # vitest: copy limits, fact placeholders, data layer, chart logic
+npm run test:e2e     # Playwright (starts the preview server itself); writes screenshots to ../docs/screenshots
+npm run lint
+npm run size         # dist and data size (data budget: 6 MB)
+```
+
+First time only: `npx playwright install chromium` (in the cloud: `--with-deps`). The site reads only the files in `web/public/data/`, which `scripts/run_pipeline.py` writes. Copy lives in `web/src/content/*.json`; every number in the copy is a `{fact_key}` that is filled from `facts.json`.
+
+Hand-off notes are in `docs/MORNING_REPORT.md`; decisions in `docs/DECISIONS.md`.
+

@@ -48,7 +48,8 @@
     "title": "The biggest products over time",
     "source": "Source: U.S. Census Bureau (state exports). Dashed lines continue at the last value for products that disappeared.",
     "definition": "census",
-    "aria": "Line chart of the 15 largest products Puerto Rico sells to foreign countries."
+    "aria": "Line chart of the 15 largest products Puerto Rico sells to foreign countries.",
+    "hint": "Click a line to explore that product. Dashed orange lines: products that disappeared."
   },
   "G5": {
     "title": "Jobs: fields and factories",

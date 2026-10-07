@@ -339,6 +339,7 @@ def main() -> None:
     else:
         for k in ("largest_disappeared_name", "largest_disappeared_start_m"):
             fact(k, None, "", k, CEN, reason="no disappeared product")
+    fact("atlas_last_year", atlas_last, "year", "Latest year with Atlas data", ATL)
     fact("pci_n_latest", int(ranked[ranked.year == atlas_last].shape[0]), "count", f"Goods ranked by PCI in {atlas_last}", ATL)
 
     def prk(code: str, year: int):

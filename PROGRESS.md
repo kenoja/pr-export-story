@@ -24,7 +24,7 @@ The agent's checklist and log. Your next task is the **first unchecked line that
 - [x] P2.5 destinations.json + peers.json
 - [x] P2.6 product_space.json
 - [x] P2.7 totals.json (IEPR + Census + foreign_share)
-- [ ] P2.8 events.json from STORY_BEATS (verify or drop VERIFY beats)
+- [x] P2.8 events.json from STORY_BEATS (verify or drop VERIFY beats)
 - [x] P2.9 facts.json + cross-check table
 - [x] P2.10 run_pipeline.py + 06_validate_web_data.py + README
 
@@ -91,3 +91,4 @@ The agent's checklist and log. Your next task is the **first unchecked line that
 - 2026-10-07 UTC | P1.2 | done (with flagged discrepancy) | Census 2010-2025 downloaded (2002-2009 = HTTP 204, in coverage.json); 2025 DET sum $21,791.6M vs published $14,702.4M (+48%, FAILS the ±3% check; logged in DECISIONS, not "fixed") | next: P1.3
 - 2026-10-07 UTC | P1.3 | done | 04_download_iepr.py: Exhibit 1 (289 months to 2026-07; annual sums 2003 55.89B, 2016 72.35B, 2025 62.48B ok), Exhibits 4 and 10 via postback parsed to CSV; parse fns in transform.py; 3 new tests, 9 pytest pass; CKAN unreachable (skipped) | next: P2.1
 - 2026-10-07 UTC | P2.1-P2.7, P2.9, P2.10 | done | transform.py + 05_build_web_data.py + 06_validate + run_pipeline.py; 16 pytest pass; pipeline OK end to end, 13 JSON files 3.1 MB; match share >=98.9%/yr; sectors==totals; PS 865 nodes/4316 edges; PCI ranks 3004=497, 3002=65, 2937=33 match; DEVIATIONS logged: census_foreign 21.8bn vs 14.7bn expected, foreign_share built from IEPR only (25.0%) | next: P2.8
+- 2026-10-07 UTC | P2.8 | done | events.json (24 events, all verified, <=70 words, >=1 source); verified 3 VERIFY beats via web (Bumble Bee closure announced 1 May 2012, effective 30 Jun; Maria landfall 20 Sep 2017; TCJA signed 22 Dec 2017), STORY_BEATS updated; tests/test_events.py (pytest 19 ok); vitest for events comes with P3.1 | next: P3.1

@@ -447,7 +447,7 @@
      }
     },
     {
-     "text": "Dots with a ring are products where Puerto Rico's share of its exports beats the world's share (RCA above 1): {n_rca_gt1_latest} product groups in {atlas_last_year}.",
+     "text": "Teal dots are products Puerto Rico exports. Filled ones are where its share of exports beats the world's share (RCA above 1): {n_rca_gt1_latest} product groups in {atlas_last_year}.",
      "graphic": {
       "chart": "G9",
       "state": {

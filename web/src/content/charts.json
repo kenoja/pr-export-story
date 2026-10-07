@@ -90,8 +90,16 @@
     "title": "The Product Space",
     "source": "Sources: Atlas of Economic Complexity (layout, links); U.S. Census Bureau (Puerto Rico exports).",
     "definition": "census",
-    "aria": "Map of related products. Dots are products; Puerto Rico's exports are larger and ringed when its share beats the world's.",
-    "reset": "Reset view"
+    "aria": "Map of related products. Dots are products; Puerto Rico's exports are teal and larger, filled when its share beats the world's.",
+    "reset": "Reset view",
+    "year": "Year",
+    "neighbours": "Neighbours",
+    "legend_filled": "Puerto Rico exports it, share above the world's (RCA ≥ 1)",
+    "legend_hollow": "Puerto Rico exports it, share below the world's",
+    "legend_other": "Other goods in the Atlas",
+    "hint": "Ctrl + scroll or pinch to zoom, drag to move, click a dot to open it.",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out"
   },
   "G10": {
     "title": "One product in detail",

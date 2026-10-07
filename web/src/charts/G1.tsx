@@ -18,7 +18,7 @@ export interface G1Props {
   state?: Record<string, unknown>
 }
 
-const M = { top: 28, right: 24, bottom: 56, left: 52 }
+const M = { top: 28, right: 24, bottom: 76, left: 52 }
 const usd = (v: number) => `$${(v / 1e9).toFixed(1)}B`
 
 /** Exports over time: IEPR totals (all shipments incl. the U.S. mainland). Annual or monthly, driven by the chapter state. */
@@ -139,12 +139,12 @@ export default function G1({ totals, events = [], concentration, products, onEve
                   const px = inside ? x(ex) : 0
                   const label = inside ? `${e.title}` : `${e.year} ${charts.G1.before}`
                   return (
-                    <g key={e.id} transform={`translate(${px},${ih + 30 + (i % 2) * 14})`} tabIndex={0} role="button" aria-label={`${e.date}: ${e.title}`}
+                    <g key={e.id} transform={`translate(${px},${ih + 30 + (i % 3) * 14})`} tabIndex={0} role="button" aria-label={`${e.date}: ${e.title}`}
                       style={{ cursor: 'pointer' }} onClick={() => onEvent?.(e.id)}
                       onKeyDown={(k) => { if (k.key === 'Enter' || k.key === ' ') { k.preventDefault(); onEvent?.(e.id) } }}>
-                      {inside && <line y1={-(ih + 30 + (i % 2) * 14)} y2={-6} stroke={INK} strokeDasharray="2 3" opacity={0.5} />}
+                      {inside && <line y1={-(ih + 30 + (i % 3) * 14)} y2={-6} stroke={INK} strokeDasharray="2 3" opacity={0.5} />}
                       <circle r={6} fill="#fff" stroke={INK} strokeWidth={2} />
-                      <text x={inside ? 0 : 10} y={inside ? 20 : 4} textAnchor={inside ? 'middle' : 'start'} fontSize={11}>{inside ? (mode === 'monthly' ? e.month : Math.round(ex)) : label}</text>
+                      <text x={inside && mode === 'annual' ? 0 : 10} y={inside && mode === 'annual' ? 20 : 4} textAnchor={inside && mode === 'annual' ? 'middle' : 'start'} fontSize={11}>{inside ? (mode === 'monthly' ? e.month : Math.round(ex)) : label}</text>
                     </g>
                   )
                 })}

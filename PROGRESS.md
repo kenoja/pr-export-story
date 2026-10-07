@@ -42,8 +42,8 @@ The agent's checklist and log. Your next task is the **first unchecked line that
 - [x] P4.3 C3 Section 936 (G1 + G2)
 - [x] P4.4 C4 Fewer plants, bigger numbers (G1)
 - [x] P4.5 C5 What vanished, what stayed (G3 + G4)
-- [ ] P4.6 C6 Debt, hurricane, new tax map (G1 monthly)
-- [ ] P4.7 C8 Tariffs and reshoring (G1 monthly)
+- [x] P4.6 C6 Debt, hurricane, new tax map (G1 monthly)
+- [x] P4.7 C8 Tariffs and reshoring (G1 monthly)
 - [ ] P4.8 C9 Invisible three quarters (G6 + G7)
 - [ ] P4.9 C10 Complexity scatter (G8)
 - [x] P4.10 C11 Product Space (G9) → hand-over to Explore
@@ -103,3 +103,4 @@ The agent's checklist and log. Your next task is the **first unchecked line that
 - 2026-10-07 UTC | P4.3 | done | G2 stacked area (absolute/share by state, legend isolate, tooltip) + G1 markers for C3 (B06 shown at the left edge as 'before our data', B07 at 2006); sector colour clash fixed; vitest 26, e2e 10 ok; screenshots inspected | next: P4.4
 - 2026-10-07 UTC | P4.4 | done | C4 uses G1 with peak annotation + two-line plants-vs-exports note (fixed clipping on mobile); e2e + screenshots (desktop/mobile) inspected | next: P4.5
 - 2026-10-07 UTC | P4.5 | done | G3 beeswarm (d3-force, status reveal per step, click -> explore) + G4 ghost lines (top 15 + 5 largest disappeared as dashed tails, symlog y); pipeline now also emits status 'transient' (199 products above $100k in some year but not at either end); vitest 30, e2e + screenshots inspected | next: P4.6
+- 2026-10-07 UTC | P4.6, P4.7 | done | C6 and C8 use G1 monthly with event markers (3 label lanes, labels right of marker); the Sept 2017 dip ($3.1B vs $5.8B in Aug) is visible and quoted via facts; C8 text says effects are too early to see; e2e + desktop/mobile screenshots inspected | next: P4.8

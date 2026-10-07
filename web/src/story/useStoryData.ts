@@ -19,10 +19,11 @@ export function useStoryData() {
   const trajectories = useData('trajectories')
   const series = useData('pr_series')
   const products = useData('products')
+  const concentration = useData('concentration')
   const productSpace = useData('product_space', idle)
   const pci = useData('pci', idle)
   const destinations = useData('destinations', idle)
   const peers = useData('peers', idle)
-  return { facts, totals, sectors, trajectories, series, products, productSpace, pci, destinations, peers }
+  return { facts, totals, concentration, sectors, trajectories, series, products, productSpace, pci, destinations, peers }
 }
 export type StoryData = ReturnType<typeof useStoryData>

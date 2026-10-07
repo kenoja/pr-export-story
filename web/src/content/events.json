@@ -175,7 +175,8 @@
     "url": "https://www.cnbc.com/2017/09/26/heres-how-an-obscure-tax-change-sank-puerto-ricos-economy.html"
    }
   ],
-  "status": "verified"
+  "status": "verified",
+  "month": "2006-01"
  },
  {
   "id": "B17",
@@ -226,7 +227,8 @@
     "url": "https://en.wikipedia.org/wiki/PROMESA"
    }
   ],
-  "status": "verified"
+  "status": "verified",
+  "month": "2016-06"
  },
  {
   "id": "B14",
@@ -247,7 +249,8 @@
     "url": "https://en.wikipedia.org/wiki/Hurricane_Maria"
    }
   ],
-  "status": "verified"
+  "status": "verified",
+  "month": "2017-09"
  },
  {
   "id": "B15",
@@ -268,7 +271,8 @@
     "url": "https://en.wikipedia.org/wiki/Tax_Cuts_and_Jobs_Act_of_2017"
    }
   ],
-  "status": "verified"
+  "status": "verified",
+  "month": "2017-12"
  },
  {
   "id": "B16",
@@ -370,7 +374,8 @@
     "url": "https://www.accountingtoday.com/articles/trump-plans-new-tariff-push-with-100-rate-on-patented-drugs"
    }
   ],
-  "status": "verified"
+  "status": "verified",
+  "month": "2025-09"
  },
  {
   "id": "B20",
@@ -387,7 +392,8 @@
     "url": "https://news.bgov.com/health-law-and-business/eli-lilly-vows-1-2-billion-for-puerto-rico-in-reshoring-boom"
    }
   ],
-  "status": "verified"
+  "status": "verified",
+  "month": "2025-10"
  },
  {
   "id": "B22",
@@ -425,6 +431,7 @@
     "url": "https://oversightboard.pr.gov/slowing-not-sinking-what-puerto-ricos-economic-forecast-really-tells-us/"
    }
   ],
-  "status": "verified"
+  "status": "verified",
+  "month": "2026-02"
  }
 ]

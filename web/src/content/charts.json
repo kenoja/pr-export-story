@@ -14,7 +14,10 @@
     "annual": "Yearly",
     "monthly": "Monthly",
     "partial": "Partial year",
-    "census": "Foreign countries only (Census)"
+    "census": "Foreign countries only (Census)",
+    "paradox": "Plants: down 34% (1995–2017, NBER). Exports: up to the peak.",
+    "before": "before our data",
+    "partialNote": "Months so far"
   },
   "G2": {
     "title": "What Puerto Rico sells to foreign countries, by sector",

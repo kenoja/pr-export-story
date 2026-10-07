@@ -22,7 +22,7 @@ interface Props {
 /** Picks the chart for a step and hands it the story data plus the step's state. */
 export default function GraphicSwitch({ chart, state, data: d, onEvent, onProduct }: Props) {
   switch (chart) {
-    case 'G1': return <G1 totals={d.totals.data} events={events as StoryEvent[]} facts={d.facts.data} onEvent={onEvent} state={state} />
+    case 'G1': return <G1 totals={d.totals.data} events={events as StoryEvent[]} facts={d.facts.data} concentration={d.concentration.data} products={d.products.data} onEvent={onEvent} state={state} />
     case 'G2': return <G2 sectors={d.sectors.data} state={state} />
     case 'G3': return <G3 trajectories={d.trajectories.data} products={d.products.data} onProduct={onProduct} state={state} />
     case 'G4': return <G4 series={d.series.data} trajectories={d.trajectories.data} products={d.products.data} onProduct={onProduct} state={state} />

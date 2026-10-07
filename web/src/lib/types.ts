@@ -86,6 +86,8 @@ export interface StoryEvent {
   id: string
   date: string
   year: number
+  /** YYYY-MM when the event has a known month (used on monthly charts). */
+  month?: string
   type: 'law' | 'event' | 'market' | 'data' | 'context'
   chapter: string
   title: string

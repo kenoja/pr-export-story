@@ -15,7 +15,8 @@
     "monthly": "Monthly",
     "partial": "Partial year",
     "census": "Foreign countries only (Census)",
-    "paradox": "Plants: down 34% (1995–2017, NBER). Exports: up to the peak.",
+    "paradox1": "Plants: down 34% (1995–2017, NBER)",
+    "paradox2": "Exports: up until the peak",
     "before": "before our data",
     "partialNote": "Months so far"
   },

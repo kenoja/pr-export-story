@@ -40,7 +40,7 @@ The agent's checklist and log. Your next task is the **first unchecked line that
 - [x] P4.1 C0 Hero (G1)
 - [x] P4.2 C1 Cane fields to factory floors (G5)
 - [x] P4.3 C3 Section 936 (G1 + G2)
-- [ ] P4.4 C4 Fewer plants, bigger numbers (G1)
+- [x] P4.4 C4 Fewer plants, bigger numbers (G1)
 - [ ] P4.5 C5 What vanished, what stayed (G3 + G4)
 - [ ] P4.6 C6 Debt, hurricane, new tax map (G1 monthly)
 - [ ] P4.7 C8 Tariffs and reshoring (G1 monthly)
@@ -101,3 +101,4 @@ The agent's checklist and log. Your next task is the **first unchecked line that
 - 2026-10-07 UTC | P4.1 | done | G1 implemented (annual/monthly, partial-year hollow point, event markers incl. 'before our data' edge marker, tooltip with top product from Census, keyboard arrows, Show data table); C0 hero e2e + desktop/mobile screenshots inspected (fixed label overlap, removed dashed line that implied a drop); events.json gained `month` for 7 events; vitest 23 ok | next: P4.2
 - 2026-10-07 UTC | P4.2 | done | G5 grouped bars from content/jobs.json (figures from B03, labelled secondary source), reveal by decade; C1 e2e + screenshots (desktop/mobile) inspected; e2e 8 ok | next: P4.3
 - 2026-10-07 UTC | P4.3 | done | G2 stacked area (absolute/share by state, legend isolate, tooltip) + G1 markers for C3 (B06 shown at the left edge as 'before our data', B07 at 2006); sector colour clash fixed; vitest 26, e2e 10 ok; screenshots inspected | next: P4.4
+- 2026-10-07 UTC | P4.4 | done | C4 uses G1 with peak annotation + two-line plants-vs-exports note (fixed clipping on mobile); e2e + screenshots (desktop/mobile) inspected | next: P4.5

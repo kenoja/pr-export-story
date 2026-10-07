@@ -129,7 +129,7 @@ export default function G1({ totals, events = [], concentration, products, onEve
                     <text x={x(peak.x)} y={y(peak.value) - 12} textAnchor="middle" fontWeight={700}>{`${peak.label}: ${usd(peak.value)}`}</text></g>
                 )}
                 {paradox && peak && (
-                  <text x={x(peak.x) - 10} y={ih - 12} textAnchor="end" fontSize={12} fill={INK}>{charts.G1.paradox}</text>
+                  <text x={8} y={ih - 30} fontSize={12} fill={INK}><tspan x={8}>{charts.G1.paradox1}</tspan><tspan x={8} dy={16}>{charts.G1.paradox2}</tspan></text>
                 )}
                 {/* event markers */}
                 {markers.map((e, i) => {

@@ -14,7 +14,7 @@ The agent's checklist and log. Your next task is the **first unchecked line that
 ## Phase 1: Data acquisition
 - [x] P1.1 Atlas download + row-count checks
 - [x] P1.2 Census download (2002–2025 probe, coverage.json, 2025 sanity check)
-- [ ] P1.3 IEPR totals (Exhibit 1) + parser test; try Exhibits 4/10 (postback)
+- [x] P1.3 IEPR totals (Exhibit 1) + parser test; try Exhibits 4/10 (postback)
 
 ## Phase 2: Processing
 - [ ] P2.1 HS harmonisation + coverage.json
@@ -89,3 +89,4 @@ The agent's checklist and log. Your next task is the **first unchecked line that
 - 2026-10-07 UTC | P0.1-P0.3 | done | env recorded in DECISIONS; repo already initialised (setup commit), .gitignore has all required entries; venv + deps ok; 6 pytest pass | next: P1.1
 - 2026-10-07 UTC | P1.1 | done | Atlas download; row counts within 2% (hs92 products 1248, product_year 37437, peers 142089, edges 4316, umap 865); 3002 PCI 1.277 (2024) / 0.464 (2003) | next: P1.2
 - 2026-10-07 UTC | P1.2 | done (with flagged discrepancy) | Census 2010-2025 downloaded (2002-2009 = HTTP 204, in coverage.json); 2025 DET sum $21,791.6M vs published $14,702.4M (+48%, FAILS the ±3% check; logged in DECISIONS, not "fixed") | next: P1.3
+- 2026-10-07 UTC | P1.3 | done | 04_download_iepr.py: Exhibit 1 (289 months to 2026-07; annual sums 2003 55.89B, 2016 72.35B, 2025 62.48B ok), Exhibits 4 and 10 via postback parsed to CSV; parse fns in transform.py; 3 new tests, 9 pytest pass; CKAN unreachable (skipped) | next: P2.1

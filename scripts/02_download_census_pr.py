@@ -11,10 +11,12 @@ IMPORTANT
   U.S. mainland are not "exports" in this dataset (they are in Census FT895 and in
   the PR Institute of Statistics data). See FINDINGS.md.
 - HS codes follow the HS version in force each year (HS2012/2017/2022), not HS92.
-- Not yet run against the live API (no key during setup) -> check the first run.
+- Years with no data are listed in coverage.json (unavailable_years).
 """
+import json
 import os
 import sys
+import time
 from pathlib import Path
 
 import pandas as pd
@@ -23,17 +25,42 @@ import requests
 URL = "https://api.census.gov/data/timeseries/intltrade/exports/statehs"
 OUT = Path(__file__).resolve().parents[1] / "data" / "raw" / "census"
 FIELDS = "CTY_CODE,CTY_NAME,E_COMMODITY,E_COMMODITY_SDESC,ALL_VAL_YR,SUMMARY_LVL"
-YEARS = range(2013, 2026)  # earliest year documented in the API examples is 2013; try earlier if needed
+YEARS = range(2002, 2026)  # probe from 2002; years the API has no data for are recorded as unavailable
+
+
+class NoData(Exception):
+    """The API has no data for this year (not an error)."""
 
 
 def fetch_year(year: int, key: str) -> pd.DataFrame:
     """Year-to-date value in December = annual total."""
     params = {"get": FIELDS, "STATE": "PR", "COMM_LVL": "HS4", "time": f"{year}-12", "key": key}
-    r = requests.get(URL, params=params, timeout=300)
+    r = None
+    for attempt in range(3):  # retry 5xx / network errors with backoff
+        try:
+            r = requests.get(URL, params=params, timeout=300)
+        except requests.RequestException as e:
+            # never echo the exception text: it contains the request URL (and the key)
+            if attempt == 2:
+                raise RuntimeError(f"{year}: network error {type(e).__name__}") from None
+            time.sleep(2 ** (attempt + 1))
+            continue
+        if r.status_code >= 500 and attempt < 2:
+            time.sleep(2 ** (attempt + 1))
+            continue
+        break
     if r.status_code == 204:  # Census returns 204 when a query has no rows
-        raise RuntimeError(f"No data for {year} (204). Check the year range.")
-    r.raise_for_status()
-    rows = r.json()
+        raise NoData("HTTP 204")
+    if r.status_code == 400 and "time" in r.text.lower():  # unknown time period
+        raise NoData(f"HTTP 400: {r.text[:120]}")
+    if r.status_code != 200:
+        raise RuntimeError(f"{year}: HTTP {r.status_code} {r.text[:150]}")
+    try:
+        rows = r.json()
+    except ValueError:
+        raise NoData("empty or non-JSON body") from None
+    if len(rows) < 2:
+        raise NoData("empty result")
     df = pd.DataFrame(rows[1:], columns=rows[0])
     return pd.DataFrame({
         "year": year,
@@ -51,15 +78,22 @@ def main() -> None:
     if not key:
         sys.exit("CENSUS_API_KEY is not set. Get a free key: https://api.census.gov/data/key_signup.html")
     OUT.mkdir(parents=True, exist_ok=True)
-    frames, failed = [], []
+    frames, failed, unavailable = [], [], []
     for y in YEARS:
         try:
             frames.append(fetch_year(y, key))
             print(f"  {y}: {len(frames[-1])} rows")
+        except NoData as e:
+            unavailable.append(y)
+            print(f"  {y}: unavailable ({e})")
         except Exception as e:  # keep going, but report every failed year at the end
-            failed.append((y, str(e)[:200]))
+            failed.append((y, str(e)[:200].replace(key, "***")))
     if frames:
         pd.concat(frames).to_csv(OUT / "pr_exports_hs4_by_country.csv", index=False)
+    available = [int(f["year"].iloc[0]) for f in frames]
+    (OUT / "coverage.json").write_text(json.dumps(
+        {"available_years": available, "unavailable_years": unavailable,
+         "failed_years": [y for y, _ in failed]}, indent=2))
     if failed:
         print("FAILED YEARS (data incomplete):")
         for y, err in failed:

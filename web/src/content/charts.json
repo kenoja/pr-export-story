@@ -4,7 +4,9 @@
     "hideData": "Hide data",
     "notAvailable": "Data not available yet",
     "loading": "Loading…",
-    "reason": "Reason"
+    "reason": "Reason",
+    "year": "Year",
+    "product": "Product"
   },
   "G1": {
     "title": "Goods leaving Puerto Rico",
@@ -63,13 +65,18 @@
     "definition": "iepr",
     "aria": "Grid of 100 squares showing the share of Puerto Rico's outbound shipments that go to foreign countries and to the U.S. mainland.",
     "foreign": "Foreign countries",
-    "mainland": "U.S. mainland"
+    "mainland": "U.S. mainland",
+    "squares": "Each square is one dollar in every 100.",
+    "note": "of every 100 dollars went to",
+    "unit": "squares"
   },
   "G7": {
     "title": "Where one product goes",
     "source": "Source: U.S. Census Bureau (state exports), top five foreign destinations.",
     "definition": "census",
-    "aria": "Bar chart of the top five foreign destinations for one product."
+    "aria": "Bar chart of the top five foreign destinations for one product.",
+    "empty": "No destination detail for this product in this year.",
+    "hint": "Top five foreign destinations, in US dollars."
   },
   "G8": {
     "title": "Product complexity and Puerto Rico's exports",

@@ -30,6 +30,8 @@ describe('g1Points', () => {
     expect(eventX(e, 'monthly')).toBeCloseTo(2017 + 8 / 12)
     expect(eventX({ year: 1976 } as StoryEvent, 'monthly')).toBeNull()
     expect(eventX(e, 'annual')).toBe(2017)
+    // Why: the 1996 repeal law bites in 2006 (month 2006-01); on the yearly chart it must sit where its effect starts.
+    expect(eventX({ year: 1996, month: '2006-01' } as StoryEvent, 'annual')).toBe(2006)
   })
   it('finds the nearest point', () => {
     // Why: hover and keyboard navigation snap to the closest data point.

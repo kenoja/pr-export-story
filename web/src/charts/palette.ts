@@ -9,7 +9,7 @@ export const STATUS_COLOR: Record<Trajectory, string> = {
   stable: '#64748b',
 }
 
-export const SECTOR_COLORS = ['#0f766e', '#b45309', '#7c3aed', '#be123c', '#1d4ed8', '#4d7c0f', '#a21caf', '#0e7490', '#92400e', '#475569']
+export const SECTOR_COLORS = ['#0f766e', '#b45309', '#7c3aed', '#be123c', '#1d4ed8', '#4d7c0f', '#a21caf', '#0e7490', '#15803d', '#475569']
 
 export const INK = '#1f2933'
 export const MUTED = '#5b6471'
@@ -17,8 +17,10 @@ export const BG = '#fbf8f3'
 export const ACCENT = '#0f766e'
 
 /** Stable colour per sector: sectors sorted by name get colours in order. */
+export const UNCLASSIFIED_COLOR = '#9ca3af'
 export function sectorColorMap(sectors: string[]): Record<string, string> {
-  return Object.fromEntries([...new Set(sectors)].sort().map((s, i) => [s, SECTOR_COLORS[i % SECTOR_COLORS.length]]))
+  const names = [...new Set(sectors)].filter((s) => s !== 'Unclassified').sort()
+  return { ...Object.fromEntries(names.map((s, i) => [s, SECTOR_COLORS[i % SECTOR_COLORS.length]])), Unclassified: UNCLASSIFIED_COLOR }
 }
 
 export function luminance(hex: string): number {

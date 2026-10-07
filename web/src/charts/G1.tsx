@@ -144,7 +144,7 @@ export default function G1({ totals, events = [], concentration, products, onEve
                       onKeyDown={(k) => { if (k.key === 'Enter' || k.key === ' ') { k.preventDefault(); onEvent?.(e.id) } }}>
                       {inside && <line y1={-(ih + 30 + (i % 2) * 14)} y2={-6} stroke={INK} strokeDasharray="2 3" opacity={0.5} />}
                       <circle r={6} fill="#fff" stroke={INK} strokeWidth={2} />
-                      <text x={inside ? 0 : 10} y={inside ? 20 : 4} textAnchor={inside ? 'middle' : 'start'} fontSize={11}>{inside ? e.year : label}</text>
+                      <text x={inside ? 0 : 10} y={inside ? 20 : 4} textAnchor={inside ? 'middle' : 'start'} fontSize={11}>{inside ? (mode === 'monthly' ? e.month : Math.round(ex)) : label}</text>
                     </g>
                   )
                 })}

@@ -32,7 +32,7 @@ export function eventX(e: StoryEvent, mode: 'annual' | 'monthly'): number | null
     const [y, mo] = e.month.split('-').map(Number)
     return y + (mo - 1) / 12
   }
-  return e.year
+  return e.month ? Number(e.month.slice(0, 4)) : e.year
 }
 
 /** Index of the point whose x is nearest to `x`. */

@@ -62,3 +62,7 @@ button { font: inherit; }
 
 .section--wide > h1 { padding: 0 var(--gutter); max-width: var(--max-w); margin: 0 auto 0.5rem; }
 .chart text.axis { fill: var(--muted); font-size: 11px; }
+.legend { list-style: none; display: flex; flex-wrap: wrap; gap: 0.2rem 0.6rem; padding: 0; margin: 0.5rem 0 0; font-size: 0.75rem; }
+.legend button { font: inherit; background: none; border: 1px solid transparent; border-radius: 0.3rem; padding: 0.1rem 0.35rem; cursor: pointer; color: var(--ink); display: inline-flex; align-items: center; gap: 0.3rem; }
+.legend button[aria-pressed='true'] { border-color: var(--ink); background: var(--panel); }
+.legend__sw { width: 0.7rem; height: 0.7rem; display: inline-block; border-radius: 2px; }

@@ -2,10 +2,22 @@
   "title": "Puerto Rico's export story",
   "brand": "Puerto Rico exports",
   "nav": [
-    { "id": "story", "label": "Story" },
-    { "id": "explore", "label": "Explore" },
-    { "id": "data", "label": "About the data" },
-    { "id": "project", "label": "About the project" }
+    {
+      "id": "story",
+      "label": "Story"
+    },
+    {
+      "id": "explore",
+      "label": "Explore"
+    },
+    {
+      "id": "data",
+      "label": "About the data"
+    },
+    {
+      "id": "project",
+      "label": "About the project"
+    }
   ],
   "skipLink": "Skip to content",
   "footer": {
@@ -14,9 +26,37 @@
   },
   "notAvailable": "Data not available yet",
   "sections": {
-    "story": { "heading": "The story" },
-    "explore": { "heading": "Explore the products" },
-    "data": { "heading": "About the data" },
-    "project": { "heading": "About the project" }
+    "story": {
+      "heading": "The story"
+    },
+    "explore": {
+      "heading": "Explore the products"
+    },
+    "data": {
+      "heading": "About the data"
+    },
+    "project": {
+      "heading": "About the project"
+    }
+  },
+  "story": {
+    "loading": "Loading the story…",
+    "footnoteLabel": "What the data shows, and what it can't",
+    "chapterNav": "Chapters",
+    "timelineLabel": "History of events (click one to open it)",
+    "timelineHeading": "A timeline of laws and events",
+    "cards": "Event cards",
+    "openCard": "Open card",
+    "close": "Close",
+    "howToSee": "How you can see it",
+    "sources": "Sources",
+    "step": "Step"
+  },
+  "badges": {
+    "law": "Law",
+    "event": "Event",
+    "market": "Market",
+    "data": "Data",
+    "context": "Context"
   }
 }

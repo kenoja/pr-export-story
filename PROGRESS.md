@@ -36,7 +36,7 @@ The agent's checklist and log. Your next task is the **first unchecked line that
 - [x] P3.5 Chart kit (frame, tooltip, data table, empty state) + G1–G10 skeletons
 
 ## Phase 4: Story
-- [ ] P4.0 Scrollytelling frame + progress rail + timeline + cards
+- [x] P4.0 Scrollytelling frame + progress rail + timeline + cards
 - [ ] P4.1 C0 Hero (G1)
 - [ ] P4.2 C1 Cane fields to factory floors (G5)
 - [ ] P4.3 C3 Section 936 (G1 + G2)
@@ -97,3 +97,4 @@ The agent's checklist and log. Your next task is the **first unchecked line that
 - 2026-10-07 UTC | P3.3 | done | types.ts (all JSON contracts), data.ts (load/useData, missing file -> {error:'not available'}), 3 vitest
 - 2026-10-07 UTC | P3.4 | done | chapters.json (10 M chapters C0,C1,C3,C4,C5,C6,C8,C9,C10,C11; steps <=45 words, body <=90, 1-3 cards each), facts.ts fill(), 6 new facts added to the pipeline (iepr_last_month, iepr_2017_08/09_bn, chemicals_share_first/latest_pct, atlas_last_year); vitest 14 ok (placeholders resolve, word limits, card ids exist, no causal wording). S/C chapters C7, C2 come in P4.11 | next: P3.5
 - 2026-10-07 UTC | P3.5 | done | chart kit (ChartFrame with export-definition label + Show data toggle + empty state, DataTable, Tooltip, useSize, palette with contrast test, charts.json strings) + G1-G10 SKELETONS (frame/empty state/aria only; drawing is added in the chapter tasks). vitest 19 ok, build, lint ok. NOTE: the two intermediate P3.4 commits (6ea3603, 1c19fda) had 1 failing copy test (causal-wording check); fixed in 9b6b0c4 | next: P4.0
+- 2026-10-07 UTC | P4.0 | done | Story.tsx (Scrollama offset .6, sticky graphic right on >=900px / on top on mobile, data-active-step), progress rail with years, 24-event timeline, card side panel / bottom sheet closable with Esc; lazy explorer data loads after idle; e2e: all 25 steps scroll+activate, card open/Esc, timeline 24 dots; vitest 19, build, lint ok; screenshot inspected (chart areas are still skeleton-empty until P4.1+) | next: P4.1

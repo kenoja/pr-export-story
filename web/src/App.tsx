@@ -4,6 +4,8 @@ import { formatHash, SECTIONS, useRoute } from './lib/route'
 import type { Section } from './lib/route'
 import './styles/tokens.css'
 import './styles/global.css'
+import './styles/story.css'
+import Story from './story/Story'
 
 function scrollToRoute(section: Section, param: string | null) {
   const target = (param && document.getElementById(`${section}-${param}`)) || document.getElementById(section)
@@ -32,9 +34,9 @@ export default function App() {
       </nav>
       <main id="main">
         {SECTIONS.map((s) => (
-          <section key={s} id={s} className="section" aria-labelledby={`${s}-h`}>
+          <section key={s} id={s} className={s === 'story' ? 'section section--wide' : 'section'} aria-labelledby={`${s}-h`}>
             <h1 id={`${s}-h`}>{site.sections[s].heading}</h1>
-            <p className="not-available">{site.notAvailable}</p>
+            {s === 'story' ? <Story /> : <p className="not-available">{site.notAvailable}</p>}
           </section>
         ))}
       </main>

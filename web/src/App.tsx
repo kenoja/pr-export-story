@@ -1,22 +1,39 @@
 import { useEffect } from 'react'
 import site from './content/site.json'
-import { formatHash, SECTIONS, useRoute } from './lib/route'
+import { formatHash, parseHash, SECTIONS, useRoute } from './lib/route'
 import type { Section } from './lib/route'
 import './styles/tokens.css'
 import './styles/global.css'
 import './styles/story.css'
 import Story from './story/Story'
+import Explorer from './explore/Explorer'
 
-function scrollToRoute(section: Section, param: string | null) {
+function scrollToRoute(section: Section, param: string | null, behavior: ScrollBehavior = 'auto') {
   const target = (param && document.getElementById(`${section}-${param}`)) || document.getElementById(section)
-  target?.scrollIntoView({ block: 'start' })
+  target?.scrollIntoView({ block: 'start', behavior })
 }
 
 export default function App() {
   const route = useRoute()
 
+  // Deep link on first load: the page grows while charts and data arrive, so keep the target in place
+  // (instant scroll) for a few seconds, until the reader scrolls or presses a key.
   useEffect(() => {
-    scrollToRoute(route.section, route.param)
+    if (!window.location.hash) return
+    const r = parseHash(window.location.hash)
+    const again = () => scrollToRoute(r.section, r.param, 'instant')
+    again()
+    const ro = new ResizeObserver(again)
+    ro.observe(document.body)
+    const stop = () => { ro.disconnect(); events.forEach((e) => window.removeEventListener(e, stop)) }
+    const events = ['wheel', 'touchstart', 'keydown', 'mousedown'] as const
+    events.forEach((e) => window.addEventListener(e, stop, { passive: true }))
+    const t = window.setTimeout(stop, 4000)
+    return () => { window.clearTimeout(t); stop() }
+  }, [])
+
+  useEffect(() => {
+    if (route.section !== 'story' || route.param) scrollToRoute(route.section, route.param, 'auto')
   }, [route.section, route.param])
 
   return (
@@ -36,7 +53,7 @@ export default function App() {
         {SECTIONS.map((s) => (
           <section key={s} id={s} className={s === 'story' ? 'section section--wide' : 'section'} aria-labelledby={`${s}-h`}>
             <h1 id={`${s}-h`}>{site.sections[s].heading}</h1>
-            {s === 'story' ? <Story /> : <p className="not-available">{site.notAvailable}</p>}
+            {s === 'story' ? <Story /> : s === 'explore' ? <Explorer route={route} /> : <p className="not-available">{site.notAvailable}</p>}
           </section>
         ))}
       </main>

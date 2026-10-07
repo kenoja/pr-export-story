@@ -102,7 +102,12 @@ function Map2({ w, ps, pr, nb, names, colors, selected, onProduct, wheelZoom, hi
     if (prefersReducedMotion()) s.call(z.transform, tr)
     else s.transition().duration(600).call(z.transform, tr)
   }, [pos, w, h])
-  useEffect(() => { zoomTo(selected) }, [selected, zoomTo])
+  const prevSel = useRef<string | null>(null)
+  useEffect(() => {
+    if (selected === null && prevSel.current === null) return // nothing to move on first render
+    prevSel.current = selected
+    zoomTo(selected)
+  }, [selected, zoomTo])
   const zoomBy = (f: number) => { if (svgRef.current && zoomRef.current) select(svgRef.current).call(zoomRef.current.scaleBy, f) }
 
   const label = (id: string) => `${names.get(id)?.name ?? id} (${id})`
@@ -112,7 +117,7 @@ function Map2({ w, ps, pr, nb, names, colors, selected, onProduct, wheelZoom, hi
   const kInv = 1 / t.k
   return (
     <div style={{ position: 'relative' }}>
-      <svg ref={svgRef} width={w} height={h} role="presentation" style={{ touchAction: 'pan-y', background: '#fff', border: '1px solid var(--line)', borderRadius: 6 }}>
+      <svg ref={svgRef} width={w} height={h} role="presentation" style={{ overflow: 'hidden', touchAction: 'pan-y', background: '#fff', border: '1px solid var(--line)', borderRadius: 6 }}>
         <g transform={`translate(${t.x},${t.y}) scale(${t.k})`}>
           <path d={edgePath} stroke={INK} strokeOpacity={0.07} strokeWidth={kInv * 0.8} fill="none" />
           {selEdges && <path d={selEdges} stroke={ACCENT} strokeOpacity={0.8} strokeWidth={kInv * 1.6} fill="none" />}

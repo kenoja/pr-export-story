@@ -58,5 +58,35 @@
     "market": "Market",
     "data": "Data",
     "context": "Context"
+  },
+  "explore": {
+    "intro": "Pick any product. See what Puerto Rico sold, how complex it is, where it went and what sits next to it.",
+    "searchLabel": "Search products by name, everyday word or HS code",
+    "searchPlaceholder": "Try insulin, rum, vaccines or 3002",
+    "noResults": "No product found",
+    "matchedAlias": "matches your word",
+    "start": "Or start with one of Puerto Rico's best-known products:",
+    "neighbours": "Neighbours in the Product Space",
+    "neighboursNote": "Products often exported by the same countries. These are possibilities to investigate, not recommendations.",
+    "exportsIt": "Puerto Rico exports this",
+    "notExported": "Not exported above $100,000",
+    "peers": "Peer economies",
+    "regional": "regional neighbour",
+    "noPeers": "No peer data for this product (we only compare products Puerto Rico exports above $10 million).",
+    "latest": "Latest foreign exports",
+    "status": "Since the first year",
+    "sector": "Sector",
+    "back": "Back to the map",
+    "loading": "Loading the explorer…",
+    "hs4": "HS code",
+    "mapHint": "Click a dot to open that product.",
+    "statusLabels": {
+      "grew": "Grew",
+      "declined": "Declined",
+      "disappeared": "Disappeared",
+      "new": "New",
+      "stable": "Stable",
+      "transient": "Came and went"
+    }
   }
 }

@@ -50,11 +50,11 @@ The agent's checklist and log. Your next task is the **first unchecked line that
 - [x] P4.11 C7 Vaccine economy + C2 Oil detour (S/C)
 
 ## Phase 5: Explorer
-- [ ] P5.1 Search (names, codes, aliases)
-- [ ] P5.2 Product Space map (zoom, click, neighbours, year slider)
-- [ ] P5.3 Product panel G10 a–e
-- [ ] P5.4 Neighbours + peers
-- [ ] P5.5 Story → Explore entry points
+- [x] P5.1 Search (names, codes, aliases)
+- [x] P5.2 Product Space map (zoom, click, neighbours, year slider)
+- [x] P5.3 Product panel G10 a–e
+- [x] P5.4 Neighbours + peers
+- [x] P5.5 Story → Explore entry points
 
 ## Phase 6: About
 - [ ] P6.1 About the Data
@@ -108,3 +108,4 @@ The agent's checklist and log. Your next task is the **first unchecked line that
 - 2026-10-07 UTC | P4.9 | done | G8 scatter (PCI 2024 x PR foreign exports 2024 on log y; size = world trade; sector legend isolate; 6 focus products labelled/focusable; click -> explore; data table); vitest 34; e2e + screenshots inspected (labels flip to the left near the right edge; one small label/dot overlap left) | next: P4.10
 - 2026-10-07 UTC | P4.10 | done | G9 Product Space (865 nodes, 4316 links as one path, PR products sized by value, filled when RCA>=1, year slider 2010-2024, d3-zoom with Ctrl+wheel / two-finger touch so the page still scrolls, +/-/reset buttons, selection + neighbour highlight props for the explorer); C11 e2e + screenshots; the story hands over via click -> #explore/<hs4> | next: P4.11
 - 2026-10-07 UTC | P4.11 | done | C7 vaccine economy (G8 indexed view: PR foreign exports vs world exports of 3002/3004, both = 100 in 2010; toggle between the two products) and C2 oil detour (G1 with the B05 marker 'before our data'); story now has 12 chapters in chronological order; copy tests ok (vitest 37); e2e + screenshots for all 12 chapters | next: P5.1
+- 2026-10-07 UTC | P5.1-P5.5 | done | search combobox (name, everyday alias, HS code; 4 vitest incl. insulin -> 3004), explorer with G9 map (selected product centred, neighbours highlighted, zoom buttons, wheel zoom on), product panel (header chips, G10 a-e small multiples with synced hover year, neighbour chips with 'PR exports this' badge, peers incl. Dominican Republic as regional neighbour), story marks in G4/G8/G9 open #explore/<hs4> (e2e); deep links keep their place while the page grows (instant re-scroll for 4 s); explorer desktop + mobile screenshots inspected | next: P6.1

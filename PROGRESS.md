@@ -17,16 +17,16 @@ The agent's checklist and log. Your next task is the **first unchecked line that
 - [x] P1.3 IEPR totals (Exhibit 1) + parser test; try Exhibits 4/10 (postback)
 
 ## Phase 2: Processing
-- [ ] P2.1 HS harmonisation + coverage.json
-- [ ] P2.2 products.json + aliases.json
-- [ ] P2.3 pr_series / trajectories / sectors / concentration
-- [ ] P2.4 pci.json (ranks over goods)
-- [ ] P2.5 destinations.json + peers.json
-- [ ] P2.6 product_space.json
-- [ ] P2.7 totals.json (IEPR + Census + foreign_share)
+- [x] P2.1 HS harmonisation + coverage.json
+- [x] P2.2 products.json + aliases.json
+- [x] P2.3 pr_series / trajectories / sectors / concentration
+- [x] P2.4 pci.json (ranks over goods)
+- [x] P2.5 destinations.json + peers.json
+- [x] P2.6 product_space.json
+- [x] P2.7 totals.json (IEPR + Census + foreign_share)
 - [ ] P2.8 events.json from STORY_BEATS (verify or drop VERIFY beats)
-- [ ] P2.9 facts.json + cross-check table
-- [ ] P2.10 run_pipeline.py + 06_validate_web_data.py + README
+- [x] P2.9 facts.json + cross-check table
+- [x] P2.10 run_pipeline.py + 06_validate_web_data.py + README
 
 ## Phase 3: Web scaffold
 - [ ] P3.1 Vite React TS scaffold + deps + Playwright
@@ -90,3 +90,4 @@ The agent's checklist and log. Your next task is the **first unchecked line that
 - 2026-10-07 UTC | P1.1 | done | Atlas download; row counts within 2% (hs92 products 1248, product_year 37437, peers 142089, edges 4316, umap 865); 3002 PCI 1.277 (2024) / 0.464 (2003) | next: P1.2
 - 2026-10-07 UTC | P1.2 | done (with flagged discrepancy) | Census 2010-2025 downloaded (2002-2009 = HTTP 204, in coverage.json); 2025 DET sum $21,791.6M vs published $14,702.4M (+48%, FAILS the ±3% check; logged in DECISIONS, not "fixed") | next: P1.3
 - 2026-10-07 UTC | P1.3 | done | 04_download_iepr.py: Exhibit 1 (289 months to 2026-07; annual sums 2003 55.89B, 2016 72.35B, 2025 62.48B ok), Exhibits 4 and 10 via postback parsed to CSV; parse fns in transform.py; 3 new tests, 9 pytest pass; CKAN unreachable (skipped) | next: P2.1
+- 2026-10-07 UTC | P2.1-P2.7, P2.9, P2.10 | done | transform.py + 05_build_web_data.py + 06_validate + run_pipeline.py; 16 pytest pass; pipeline OK end to end, 13 JSON files 3.1 MB; match share >=98.9%/yr; sectors==totals; PS 865 nodes/4316 edges; PCI ranks 3004=497, 3002=65, 2937=33 match; DEVIATIONS logged: census_foreign 21.8bn vs 14.7bn expected, foreign_share built from IEPR only (25.0%) | next: P2.8

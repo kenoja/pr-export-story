@@ -106,3 +106,90 @@ def top_destinations(census: pd.DataFrame, hs4: str, year: int, n: int = 5) -> p
     d = census[(census.hs4 == hs4) & (census.year == year) & (census.summary_lvl == "DET")]
     d = d[(d.cty_code != "-") & ~d.cty_name.str.contains("TOTAL", case=False, na=False)]
     return d.nlargest(n, "value_usd")[["cty_name", "value_usd"]]
+
+
+# ---------- HS harmonisation (P2.1) ----------
+
+def match_hs4(codes: set[str], atlas12: set[str], atlas92: set[str],
+              conversions: dict[str, list[str] | None]) -> pd.DataFrame:
+    """Match Census HS4 codes to the Atlas.
+
+    Order: exact code in Atlas HS12, then exact in Atlas HS92, then `conversions[code]` (HS92 targets
+    from the Atlas conversionPath; None/[] = path gave nothing). One target -> 'converted', several ->
+    'split' (kept unmatched), anything else -> 'none'.
+    Columns: hs4, match (exact|converted|split|none), hs12 (code or None), hs92 (code or None).
+    """
+    rows = []
+    for c in sorted(codes):
+        in12, in92 = c in atlas12, c in atlas92
+        if in12 or in92:
+            rows.append((c, "exact", c if in12 else None, c if in92 else None))
+            continue
+        targets = sorted(set(conversions.get(c) or []))
+        if len(targets) == 1 and targets[0] in atlas92:
+            rows.append((c, "converted", None, targets[0]))
+        elif len(targets) > 1:
+            rows.append((c, "split", None, None))
+        else:
+            rows.append((c, "none", None, None))
+    return pd.DataFrame(rows, columns=["hs4", "match", "hs12", "hs92"])
+
+
+def match_share_by_year(by_year: pd.DataFrame, matches: pd.DataFrame) -> list[dict]:
+    """Per year: share of export value whose HS4 matched ('exact' or 'converted'), plus what did not.
+
+    by_year columns: year, hs4, value_usd. Returns the `hs_match` list of coverage.json."""
+    m = by_year.merge(matches[["hs4", "match"]], on="hs4", how="left")
+    m["match"] = m["match"].fillna("none")
+    out = []
+    for year, g in m.groupby("year"):
+        total = g.value_usd.sum()
+        ok = g[g.match.isin(["exact", "converted"])].value_usd.sum()
+        un = g[~g.match.isin(["exact", "converted"])].sort_values("value_usd", ascending=False)
+        out.append({"year": int(year), "matched_share": round(float(ok / total), 4) if total else None,
+                    "unmatched": [{"hs4": r.hs4, "value_usd": int(r.value_usd), "reason": r.match}
+                                  for r in un.head(15).itertuples()]})
+    return out
+
+
+# ---------- PCI ----------
+
+def pci_ranks(py: pd.DataFrame) -> pd.DataFrame:
+    """Add rank (1 = most complex) and n per year, over the rows given (goods only; caller filters).
+
+    py columns: code, year, pci. Rows with missing PCI are dropped (not ranked)."""
+    d = py.dropna(subset=["pci"]).copy()
+    d["rank"] = d.groupby("year")["pci"].rank(ascending=False, method="min").astype(int)
+    d["n"] = d.groupby("year")["pci"].transform("size").astype(int)
+    return d
+
+
+# ---------- totals (P2.7) ----------
+
+def annual_from_monthly(monthly: pd.DataFrame, cols: list[str]) -> pd.DataFrame:
+    """Sum monthly rows into calendar years, with the number of months present.
+
+    monthly columns: month (YYYY-MM) + cols. Columns: year, <cols>, months."""
+    m = monthly.assign(year=monthly["month"].str[:4].astype(int))
+    out = m.groupby("year")[cols].sum()
+    out["months"] = m.groupby("year")["month"].nunique()
+    return out.reset_index()
+
+
+def foreign_share(total: pd.DataFrame, us: pd.DataFrame) -> pd.DataFrame:
+    """Share of outbound shipments NOT going to the U.S. mainland, for years with 12 months.
+
+    total/us columns: year, value_usd, months (IEPR Exhibit 10 'Total' and 'United States' rows)."""
+    t = total.merge(us, on="year", suffixes=("", "_us"))
+    t = t[(t.months == 12) & (t.months_us == 12)]
+    return pd.DataFrame({"year": t.year, "foreign_usd": t.value_usd - t.value_usd_us,
+                         "total_usd": t.value_usd,
+                         "share": (t.value_usd - t.value_usd_us) / t.value_usd}).reset_index(drop=True)
+
+
+# ---------- sectors ----------
+
+def sector_totals(series: pd.DataFrame, product_sector: dict[str, str]) -> pd.DataFrame:
+    """Sum PR foreign exports by Atlas sector and year. series columns: year, hs4, value_usd."""
+    s = series.assign(sector=series.hs4.map(product_sector).fillna("Unclassified"))
+    return s.groupby(["year", "sector"], as_index=False)["value_usd"].sum()

@@ -1,0 +1,40 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+h1, h2, h3 { font-family: var(--font-serif); line-height: 1.15; margin: 0 0 0.5em; }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+button { font: inherit; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip-link { position: absolute; left: -999px; top: 0; background: var(--ink); color: #fff; padding: 0.5rem 1rem; z-index: 100; }
+.skip-link:focus { left: 0; }
+
+.nav {
+  position: sticky; top: 0; z-index: 50; height: var(--nav-h);
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 0 var(--gutter); background: color-mix(in srgb, var(--bg) 92%, transparent);
+  border-bottom: 1px solid var(--line); font-family: var(--font-sans); backdrop-filter: blur(6px);
+}
+.nav__brand { font-weight: 700; font-size: 0.95rem; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.nav__links { display: flex; gap: clamp(0.5rem, 2vw, 1.5rem); margin: 0; padding: 0; list-style: none; overflow-x: auto; }
+.nav__links a { font-size: 0.875rem; text-decoration: none; color: var(--ink); padding: 0.4rem 0.2rem; border-bottom: 2px solid transparent; white-space: nowrap; }
+.nav__links a[aria-current='true'] { border-bottom-color: var(--accent); color: var(--accent); }
+
+.section { padding: 3rem var(--gutter); max-width: var(--max-w); margin: 0 auto; }
+.section--wide { max-width: none; padding-left: 0; padding-right: 0; }
+.footer { border-top: 1px solid var(--line); padding: 2rem var(--gutter); font-family: var(--font-sans); font-size: 0.85rem; color: var(--muted); }
+.footer p { max-width: 60rem; margin: 0.25rem 0; }
+.badge { display: inline-block; font-family: var(--font-sans); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; padding: 0.1rem 0.5rem; border-radius: 999px; border: 1px solid currentColor; color: var(--muted); }
+.not-available { padding: 1.5rem; border: 1px dashed var(--muted); color: var(--muted); font-family: var(--font-sans); font-size: 0.9rem; border-radius: 0.5rem; }

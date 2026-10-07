@@ -46,7 +46,7 @@ export default function App() {
         <ul className="nav__links">
           {site.nav.map((n) => (
             <li key={n.id}>
-              <a href={`#${n.id}`} aria-current={route.section === n.id ? 'true' : undefined}>{n.label}</a>
+              <a href={`#${n.id}`} aria-label={n.label} aria-current={route.section === n.id ? 'true' : undefined}><span className="nav__long">{n.label}</span><span className="nav__short" aria-hidden="true">{n.short}</span></a>
             </li>
           ))}
         </ul>

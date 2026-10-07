@@ -41,7 +41,7 @@ describe('every chart', () => {
     for (const el of full) {
       const { container, unmount } = render(el)
       expect(container.querySelector('figure[aria-label]')).toBeTruthy()
-      expect(container.querySelector('[role="img"][aria-label]')).toBeTruthy()
+      expect(container.querySelector('[role="group"][aria-label]')).toBeTruthy()
       unmount()
     }
   })

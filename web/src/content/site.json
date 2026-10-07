@@ -4,19 +4,23 @@
   "nav": [
     {
       "id": "story",
-      "label": "Story"
+      "label": "Story",
+      "short": "Story"
     },
     {
       "id": "explore",
-      "label": "Explore"
+      "label": "Explore",
+      "short": "Explore"
     },
     {
       "id": "data",
-      "label": "About the data"
+      "label": "About the data",
+      "short": "Data"
     },
     {
       "id": "project",
-      "label": "About the project"
+      "label": "About the project",
+      "short": "Project"
     }
   ],
   "skipLink": "Skip to content",

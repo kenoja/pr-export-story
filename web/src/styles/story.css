@@ -13,9 +13,9 @@
 .chapter h2 { font-size: clamp(1.6rem, 4vw, 2.4rem); max-width: 28ch; }
 .chapter__grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
 .chapter__graphic { position: sticky; top: var(--nav-h); z-index: 2; background: var(--bg); padding: 0.5rem 0; max-height: 55vh; overflow: hidden; }
-.step { min-height: 60vh; display: flex; align-items: center; opacity: 0.45; transition: opacity 0.3s; }
-.step[aria-current='step'] { opacity: 1; }
-.step p { font-size: 1.15rem; margin: 0; background: var(--panel); padding: 1rem 1.1rem; border-radius: 0.5rem; border: 1px solid var(--line); }
+.step { min-height: 60vh; display: flex; align-items: center; }
+.step p { font-size: 1.15rem; margin: 0; background: var(--panel); padding: 1rem 1.1rem; border-radius: 0.5rem; border: 1px solid var(--line); border-left: 4px solid var(--line); transition: border-color 0.3s, box-shadow 0.3s; }
+.step[aria-current='step'] p { border-left-color: var(--accent); box-shadow: 0 4px 18px rgba(15, 118, 110, 0.18); }
 .chapter__after { padding: 1rem 0 2rem; font-family: var(--font-sans); }
 .chapter__cards { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; margin: 0 0 1rem; }
 .card-chip { font-family: var(--font-sans); font-size: 0.85rem; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 0.35rem 0.8rem; cursor: pointer; color: var(--ink); text-align: left; }

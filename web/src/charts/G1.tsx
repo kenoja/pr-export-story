@@ -75,7 +75,7 @@ export default function G1({ totals, events = [], concentration, products, onEve
         const hiddenLine = reveal === 'latest'
         return (
           <div style={{ position: 'relative' }}>
-            <svg width={w} height={h} role="presentation"
+            <svg width={w} height={h} role="group"
               tabIndex={0}
               aria-label={charts.G1.aria}
               onMouseMove={(e) => move(e.clientX, e.currentTarget.getBoundingClientRect())}

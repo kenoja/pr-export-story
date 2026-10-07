@@ -88,22 +88,22 @@ export default function Story() {
                     <p>{fill(s.text, facts)}</p>
                   </div>
                 ))}
-                <div className="chapter__after">
-                  <ul className="chapter__cards" aria-label={site.story.cards}>
-                    {c.cards.map((id) => {
-                      const ev = allEvents.find((e) => e.id === id)!
-                      return (
-                        <li key={id}>
-                          <button type="button" className="card-chip" onClick={() => openCard(id)} aria-label={`${site.story.openCard}: ${ev.title}`}>
-                            <span className={`badge badge--${ev.type}`}>{site.badges[ev.type]}</span> {ev.title}
-                          </button>
-                        </li>
-                      )
-                    })}
-                  </ul>
-                  <p className="chapter__footnote"><strong>{site.story.footnoteLabel}.</strong> {fill(c.footnote, facts)}</p>
-                </div>
               </div>
+            </div>
+            <div className="chapter__after">
+              <ul className="chapter__cards" aria-label={site.story.cards}>
+                {c.cards.map((id) => {
+                  const ev = allEvents.find((e) => e.id === id)!
+                  return (
+                    <li key={id}>
+                      <button type="button" className="card-chip" onClick={() => openCard(id)} aria-label={`${site.story.openCard}: ${ev.title}`}>
+                        <span className={`badge badge--${ev.type}`}>{site.badges[ev.type]}</span> {ev.title}
+                      </button>
+                    </li>
+                  )
+                })}
+              </ul>
+              <p className="chapter__footnote"><strong>{site.story.footnoteLabel}.</strong> {fill(c.footnote, facts)}</p>
             </div>
           </section>
         )

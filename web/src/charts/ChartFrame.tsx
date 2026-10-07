@@ -39,7 +39,7 @@ export default function ChartFrame({ id, hasData, reason, title, loading, table,
         {loading ? (
           <p className="not-available">{charts.ui.loading}</p>
         ) : hasData ? (
-          <div role="img" aria-label={meta.aria}>{children(width)}</div>
+          <div role="group" aria-label={meta.aria}>{children(width)}</div>
         ) : (
           <p className="not-available" role="status">
             {charts.ui.notAvailable}

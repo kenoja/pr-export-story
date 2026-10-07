@@ -61,8 +61,8 @@ The agent's checklist and log. Your next task is the **first unchecked line that
 - [x] P6.2 About the Project
 
 ## Phase 7: Quality
-- [ ] P7.1 Accessibility
-- [ ] P7.2 Responsive (375 px, no horizontal scroll)
+- [x] P7.1 Accessibility
+- [x] P7.2 Responsive (375 px, no horizontal scroll)
 - [ ] P7.3 Performance + data size
 - [ ] P7.4 Content audit (facts, sources, causal wording, tone)
 - [ ] P7.5 Full check (pipeline, pytest, lint, build, vitest, e2e)
@@ -111,3 +111,4 @@ The agent's checklist and log. Your next task is the **first unchecked line that
 - 2026-10-07 UTC | P5.1-P5.5 | done | search combobox (name, everyday alias, HS code; 4 vitest incl. insulin -> 3004), explorer with G9 map (selected product centred, neighbours highlighted, zoom buttons, wheel zoom on), product panel (header chips, G10 a-e small multiples with synced hover year, neighbour chips with 'PR exports this' badge, peers incl. Dominican Republic as regional neighbour), story marks in G4/G8/G9 open #explore/<hs4> (e2e); deep links keep their place while the page grows (instant re-scroll for 4 s); explorer desktop + mobile screenshots inspected | next: P6.1
 - 2026-10-07 UTC | P6.1, P6.2 | done | About the data (3 sources with licences, two export definitions, 4-term glossary <=60 words, method, coverage table from coverage.json incl. HS match share, Census vs IEPR cross-check table, 11 limitations <=50 words, full facts table, JSON download links, data date) and About the project (why, partners by role, team without names, prototype notice, feedback placeholder; no personal names or emails). Rail now hides outside the story. vitest 47 + e2e ok; screenshots inspected. One unverified sentence I had written ('most people ... know little') was removed | next: P7.1
 - 2026-10-07 UTC | P6.1, P6.2 (fix) | done | the previous commit contained a broken about.json (my edit clobbered the headings line; I chained the commit after a failing check). Fixed: JSON valid, vitest 47, build, lint, e2e 35 pass. Lesson: gate commits on the checks (&&) from now on
+- 2026-10-07 UTC | P7.1, P7.2 | done | axe (wcag2a/aa, 21a/aa): 0 serious/critical on story, explore, data, project, nav+footer; fixes: chart wrapper role img -> group (nested interactive), svg role/aria on G1, step text no longer faded with opacity (contrast), keyboard + focus-visible tests; mobile: nav short labels at <560px (links have aria-label), card chips/footnote moved outside the sticky grid, no horizontal scroll at 375 px for every step/explorer/about (e2e), bottom-sheet card fits; e2e 45, vitest 47, lint, build ok | next: P7.3

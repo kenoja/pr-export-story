@@ -116,3 +116,11 @@ button { font: inherit; }
 .about__downloads { columns: 2; font-family: var(--font-sans); font-size: 0.9rem; list-style: none; padding: 0; }
 .about .data-table { max-height: 24rem; font-family: var(--font-sans); }
 .about .data-table th, .about .data-table td { text-align: left; }
+
+.nav__short { display: none; }
+@media (max-width: 559px) {
+  .nav__brand { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .nav { justify-content: center; }
+  .nav__long { display: none; }
+  .nav__short { display: inline; }
+}

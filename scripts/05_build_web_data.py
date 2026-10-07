@@ -344,6 +344,16 @@ def main() -> None:
         for k in ("largest_disappeared_name", "largest_disappeared_start_m"):
             fact(k, None, "", k, CEN, reason="no disappeared product")
     fact("atlas_last_year", atlas_last, "year", "Latest year with Atlas data", ATL)
+    # context facts for the story cards (what the foreign-export data shows about sugar, tuna and rum)
+    def peak_m(code):
+        r = series.get(code)
+        return round(max(x["value_usd"] for x in r) / 1e6, 1) if r else 0.0
+    fact("hs1604_peak_m", peak_m("1604"), "USD m", "Highest yearly foreign exports of prepared or preserved fish (HS 1604)", CEN)
+    fact("hs1701_peak_m", peak_m("1701"), "USD m", "Highest yearly foreign exports of cane sugar (HS 1701)", CEN)
+    r2208 = series.get("2208")
+    fact("hs2208_latest_m", round(r2208[-1]["value_usd"] / 1e6) if r2208 else None, "USD m", "Foreign exports of spirits (HS 2208), latest year", CEN)
+    if dis:
+        fact("largest_disappeared_share_pct", round(dis[0]["start_value"] / cen_tot[y_first] * 100, 1), "%", "The largest disappeared product as a share of all Census foreign exports in the first year", CEN)
     fact("pci_n_latest", int(ranked[ranked.year == atlas_last].shape[0]), "count", f"Goods ranked by PCI in {atlas_last}", ATL)
 
     def prk(code: str, year: int):

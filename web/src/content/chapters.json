@@ -187,7 +187,7 @@
      }
     },
     {
-     "text": "Yet total shipments kept rising until {iepr_peak_year}, when they reached ${iepr_peak_bn} billion. Fewer factories, higher numbers.",
+     "text": "Yet total shipments peaked in {iepr_peak_year}, at ${iepr_peak_bn} billion. Fewer factories, higher numbers.",
      "graphic": {
       "chart": "G1",
       "state": {
@@ -241,7 +241,7 @@
      }
     },
     {
-     "text": "{n_disappeared} fell below $100,000 a year, the biggest being {largest_disappeared_name}, worth ${largest_disappeared_start_m} million in {census_first_year}. {n_new} others appeared.",
+     "text": "{n_disappeared} fell below $100,000 a year. Even the biggest, {largest_disappeared_name}, was worth only ${largest_disappeared_start_m} million in {census_first_year}, {largest_disappeared_share_pct}% of that year's total. {n_new} others appeared.",
      "graphic": {
       "chart": "G3",
       "state": {
@@ -338,7 +338,7 @@
    "period": "{census_first_year}–{atlas_last_year}",
    "steps": [
     {
-     "text": "Serums and vaccines became a much bigger part of world trade. Between 2003 and {atlas_last_year}, world exports of these products grew {world_3002_growth_x} times.",
+     "text": "World exports of serums and vaccines grew {world_3002_growth_x} times between 2003 and {atlas_last_year}.",
      "graphic": {
       "chart": "G8",
       "state": {
@@ -381,7 +381,7 @@
    "period": "2024–2026",
    "steps": [
     {
-     "text": "On 25 September 2025, the U.S. announced a 100% tariff on branded medicines, unless the company is building a plant in America. Puerto Rico counts as America for customs.",
+     "text": "On 25 September 2025, the U.S. announced a 100% tariff on branded medicines, unless the company is building a plant in America. One reading: Puerto Rico is inside U.S. customs territory, so its medicine is not “imported”.",
      "graphic": {
       "chart": "G1",
       "state": {
@@ -395,7 +395,7 @@
      }
     },
     {
-     "text": "A month later Eli Lilly committed $1.2 billion to its Puerto Rico plants. Companies said they had committed about $2.1 billion and 4,000 jobs in ten months.",
+     "text": "A month later Eli Lilly committed $1.2 billion to its Puerto Rico plants. The island's development secretary said companies had committed about $2.1 billion and 4,000 jobs in ten months.",
      "graphic": {
       "chart": "G1",
       "state": {
@@ -492,7 +492,7 @@
      }
     },
     {
-     "text": "Rum ranks {pci_rank_2208_latest}. By this score it is a simple product, with a U.S. tax rule behind it that dates back to 1917.",
+     "text": "Rum ranks {pci_rank_2208_latest}, a simple product by this score. A U.S. rule that returns rum tax money to Puerto Rico dates back to 1917.",
      "graphic": {
       "chart": "G8",
       "state": {

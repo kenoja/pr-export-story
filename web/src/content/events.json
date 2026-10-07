@@ -7,7 +7,7 @@
   "chapter": "c5",
   "title": "Rum: the export that never left",
   "text": "A U.S. tax rule dating back to 1917 sends most of the federal rum excise tax back to Puerto Rico's treasury: about $449 million in fiscal 2011 (CRS figure for 2011, not today).",
-  "how_to_see": "Find spirits (2208) among the products. Most rum goes to the mainland, so it is mostly invisible in foreign data.",
+  "how_to_see": "Spirits (code 2208) are about ${hs2208_latest_m} million a year in foreign exports. Shipments to the U.S. mainland are not in this data.",
   "sources": [
    {
     "label": "CRS report R41028",
@@ -75,7 +75,7 @@
   "chapter": "c1",
   "title": "The end of sugar",
   "text": "Island sugar production peaked in 1952. Central Roig closed in 1998, and Central Coloso, the last operating sugarcane refinery, stopped in 2003. Most mills had already closed by the 1980s.",
-  "how_to_see": "Our export data starts in 2010, so sugar is already gone before the dots begin.",
+  "how_to_see": "Cane sugar (code 1701) never tops ${hs1701_peak_m} million a year in our data, which starts in 2010.",
   "sources": [
    {
     "label": "Wikipedia, Central Coloso",
@@ -109,7 +109,7 @@
   "chapter": "c5",
   "title": "The last tuna cannery in Mayagüez",
   "text": "Bumble Bee opened its Mayagüez tuna cannery in 1962 and employed about 325 people at its height. After cutting 120 jobs in October 2011, it announced the closure in 2012, leaving about 260 people jobless.",
-  "how_to_see": "Check the prepared-fish products in the dot chart and see what the data says.",
+  "how_to_see": "Prepared fish (code 1604) never tops ${hs1604_peak_m} million a year in foreign-export data, so the cannery's trade is not visible here.",
   "sources": [
    {
     "label": "News is my Business, 1 May 2012",
@@ -146,7 +146,7 @@
   "type": "data",
   "chapter": "c4",
   "title": "Plants closed, exports did not shrink",
-  "text": "Between 1995 and 2017 the number of pharmaceutical and medical-device plants in Puerto Rico fell 34%. About half of that decline is attributed to the Section 936 repeal. Yet export value kept rising until 2016.",
+  "text": "Between 1995 and 2017 the number of pharmaceutical and medical-device plants in Puerto Rico fell 34%. About half of that decline is attributed to the Section 936 repeal. Yet export value peaked in 2016.",
   "how_to_see": "The export line rises to its {iepr_peak_year} peak while the plant count fell.",
   "sources": [
    {
@@ -185,7 +185,7 @@
   "type": "data",
   "chapter": "c7",
   "title": "Biologics become the complex products",
-  "text": "The complexity score (PCI) of serums and vaccines rose from {pci_3002_2003} in 2003 to {pci_3002_latest} in {atlas_last_year}. World exports of these products grew {world_3002_growth_x} times. Packaged medicines rank {pci_rank_3004_latest}th.",
+  "text": "The complexity score (PCI) of serums and vaccines rose from {pci_3002_2003} in 2003 to {pci_3002_latest} in {atlas_last_year}. World exports of these products grew {world_3002_growth_x} times. Packaged medicines rank {pci_rank_3004_latest} of {pci_n_latest}.",
   "how_to_see": "See the complexity scatter and the indexed lines of Puerto Rico against the world.",
   "sources": [
    {

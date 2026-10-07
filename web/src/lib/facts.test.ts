@@ -59,7 +59,7 @@ describe('copy', () => {
   })
   it('avoids causal wording about data trends', () => {
     // Why: the data cannot support causal claims (CLAUDE.md rule 3).
-    for (const t of copyStrings) expect(t, t).not.toMatch(/\b(caused|because of|due to|led to|resulted in)\b/i)
+    for (const t of copyStrings) expect(t, t).not.toMatch(/\b(caused|because of|due to|led to|resulted in|thanks to|as a result|triggered|sparked|drove|boosted)\b/i)
   })
   it('has site strings', () => {
     expect(site.nav.length).toBe(4)

@@ -1,0 +1,20 @@
+# data downloads (large, re-creatable with scripts/run_pipeline.py)
+data/raw/
+# environments and build output
+.venv/
+__pycache__/
+.pytest_cache/
+web/node_modules/
+node_modules/
+web/dist/
+test-results/
+playwright-report/
+web/test-results/
+web/playwright-report/
+# runner logs and stop file
+logs/
+STOP
+# secrets (never commit)
+.env
+.env.*
+.claude/settings.local.json

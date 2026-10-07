@@ -1,0 +1,45 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python *)",
+      "Bash(py *)",
+      "Bash(.venv/Scripts/python.exe *)",
+      "Bash(npm *)",
+      "Bash(npx *)",
+      "Bash(node *)",
+      "Bash(git init *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git restore *)",
+      "PowerShell(python *)",
+      "PowerShell(npm *)",
+      "PowerShell(npx *)",
+      "PowerShell(git add *)",
+      "PowerShell(git commit *)",
+      "WebFetch(domain:atlas.hks.harvard.edu)",
+      "WebFetch(domain:dataverse.harvard.edu)",
+      "WebFetch(domain:api.census.gov)",
+      "WebFetch(domain:www.census.gov)",
+      "WebFetch(domain:apps.estadisticas.pr)",
+      "WebFetch(domain:www.estadisticas.pr.gov)",
+      "WebFetch(domain:datos.estadisticas.pr)",
+      "WebFetch(domain:en.wikipedia.org)",
+      "WebFetch(domain:www.gao.gov)",
+      "WebFetch(domain:www.nhc.noaa.gov)",
+      "WebSearch"
+    ],
+    "deny": [
+      "Bash(git push *)",
+      "PowerShell(git push *)",
+      "Bash(git config --global *)",
+      "Bash(npm publish *)",
+      "Bash(rm -rf /*)",
+      "Bash(rm -rf ~*)",
+      "Read(./.env)",
+      "Read(./.env.*)"
+    ]
+  }
+}

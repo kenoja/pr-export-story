@@ -63,7 +63,7 @@ The agent's checklist and log. Your next task is the **first unchecked line that
 ## Phase 7: Quality
 - [x] P7.1 Accessibility
 - [x] P7.2 Responsive (375 px, no horizontal scroll)
-- [ ] P7.3 Performance + data size
+- [x] P7.3 Performance + data size
 - [ ] P7.4 Content audit (facts, sources, causal wording, tone)
 - [ ] P7.5 Full check (pipeline, pytest, lint, build, vitest, e2e)
 
@@ -112,3 +112,4 @@ The agent's checklist and log. Your next task is the **first unchecked line that
 - 2026-10-07 UTC | P6.1, P6.2 | done | About the data (3 sources with licences, two export definitions, 4-term glossary <=60 words, method, coverage table from coverage.json incl. HS match share, Census vs IEPR cross-check table, 11 limitations <=50 words, full facts table, JSON download links, data date) and About the project (why, partners by role, team without names, prototype notice, feedback placeholder; no personal names or emails). Rail now hides outside the story. vitest 47 + e2e ok; screenshots inspected. One unverified sentence I had written ('most people ... know little') was removed | next: P7.1
 - 2026-10-07 UTC | P6.1, P6.2 (fix) | done | the previous commit contained a broken about.json (my edit clobbered the headings line; I chained the commit after a failing check). Fixed: JSON valid, vitest 47, build, lint, e2e 35 pass. Lesson: gate commits on the checks (&&) from now on
 - 2026-10-07 UTC | P7.1, P7.2 | done | axe (wcag2a/aa, 21a/aa): 0 serious/critical on story, explore, data, project, nav+footer; fixes: chart wrapper role img -> group (nested interactive), svg role/aria on G1, step text no longer faded with opacity (contrast), keyboard + focus-visible tests; mobile: nav short labels at <560px (links have aria-label), card chips/footnote moved outside the sticky grid, no horizontal scroll at 375 px for every step/explorer/about (e2e), bottom-sheet card fits; e2e 45, vitest 47, lint, build ok | next: P7.3
+- 2026-10-07 UTC | P7.3 | done | `npm run size`: dist 3.5 MB total, code 414 KB (131 KB gzip JS), data 3.1 MB in 13 files (budget 6 MB); e2e: story visible after ~0.5 s and pci/destinations/peers/product_space are only requested after idle (not before the story renders) | next: P7.4

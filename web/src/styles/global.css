@@ -61,3 +61,4 @@ button { font: inherit; }
 .chart .axis line, .chart .axis path { stroke: var(--line); }
 
 .section--wide > h1 { padding: 0 var(--gutter); max-width: var(--max-w); margin: 0 auto 0.5rem; }
+.chart text.axis { fill: var(--muted); font-size: 11px; }

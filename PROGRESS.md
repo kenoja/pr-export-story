@@ -38,7 +38,7 @@ The agent's checklist and log. Your next task is the **first unchecked line that
 ## Phase 4: Story
 - [x] P4.0 Scrollytelling frame + progress rail + timeline + cards
 - [x] P4.1 C0 Hero (G1)
-- [ ] P4.2 C1 Cane fields to factory floors (G5)
+- [x] P4.2 C1 Cane fields to factory floors (G5)
 - [ ] P4.3 C3 Section 936 (G1 + G2)
 - [ ] P4.4 C4 Fewer plants, bigger numbers (G1)
 - [ ] P4.5 C5 What vanished, what stayed (G3 + G4)
@@ -99,3 +99,4 @@ The agent's checklist and log. Your next task is the **first unchecked line that
 - 2026-10-07 UTC | P3.5 | done | chart kit (ChartFrame with export-definition label + Show data toggle + empty state, DataTable, Tooltip, useSize, palette with contrast test, charts.json strings) + G1-G10 SKELETONS (frame/empty state/aria only; drawing is added in the chapter tasks). vitest 19 ok, build, lint ok. NOTE: the two intermediate P3.4 commits (6ea3603, 1c19fda) had 1 failing copy test (causal-wording check); fixed in 9b6b0c4 | next: P4.0
 - 2026-10-07 UTC | P4.0 | done | Story.tsx (Scrollama offset .6, sticky graphic right on >=900px / on top on mobile, data-active-step), progress rail with years, 24-event timeline, card side panel / bottom sheet closable with Esc; lazy explorer data loads after idle; e2e: all 25 steps scroll+activate, card open/Esc, timeline 24 dots; vitest 19, build, lint ok; screenshot inspected (chart areas are still skeleton-empty until P4.1+) | next: P4.1
 - 2026-10-07 UTC | P4.1 | done | G1 implemented (annual/monthly, partial-year hollow point, event markers incl. 'before our data' edge marker, tooltip with top product from Census, keyboard arrows, Show data table); C0 hero e2e + desktop/mobile screenshots inspected (fixed label overlap, removed dashed line that implied a drop); events.json gained `month` for 7 events; vitest 23 ok | next: P4.2
+- 2026-10-07 UTC | P4.2 | done | G5 grouped bars from content/jobs.json (figures from B03, labelled secondary source), reveal by decade; C1 e2e + screenshots (desktop/mobile) inspected; e2e 8 ok | next: P4.3

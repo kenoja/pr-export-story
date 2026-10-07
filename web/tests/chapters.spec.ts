@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test'
 import { collectErrors } from './helpers'
 
 /** Chapters whose graphics are built. Add an id when its task is done; each gets a desktop and a mobile screenshot. */
-const BUILT = ['c0']
+const BUILT = ['c0', 'c1']
 
 for (const id of BUILT) {
   for (const [name, size] of [['desktop', { width: 1440, height: 900 }], ['mobile', { width: 375, height: 812 }]] as const) {

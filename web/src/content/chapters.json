@@ -79,6 +79,44 @@
    "footnote": "Job counts are rounded figures compiled from historical statistics (Wikipedia). They are the only pre-2002 numbers in this story. Our export data does not reach this period."
   },
   {
+   "id": "c2",
+   "priority": "C",
+   "title": "The oil detour",
+   "period": "1956–1982",
+   "steps": [
+    {
+     "text": "For a while, Puerto Rico bet on oil. The Commonwealth Oil Refining Company opened in 1956 and became a major producer of toluene, benzene and xylene.",
+     "graphic": {
+      "chart": "G1",
+      "state": {
+       "mode": "annual",
+       "reveal": "all",
+       "markers": [
+        "B05"
+       ]
+      }
+     }
+    },
+    {
+     "text": "After the 1973 oil embargo made imported crude expensive, the plant wound down from 1974. It shut in March 1982. Our data starts decades later, so the charts cannot show this.",
+     "graphic": {
+      "chart": "G1",
+      "state": {
+       "mode": "annual",
+       "reveal": "all",
+       "markers": [
+        "B05"
+       ]
+      }
+     }
+    }
+   ],
+   "cards": [
+    "B05"
+   ],
+   "footnote": "Our trade data does not reach back this far. The line shows the years we do have, for orientation only."
+  },
+  {
    "id": "c3",
    "priority": "M",
    "title": "A tax code that built a pharma hub",
@@ -292,6 +330,49 @@
     "B15"
    ],
    "footnote": "Monthly IEPR totals. The data shows the September 2017 drop and the recovery, not the reasons behind individual months."
+  },
+  {
+   "id": "c7",
+   "priority": "S",
+   "title": "The vaccine economy",
+   "period": "{census_first_year}–{atlas_last_year}",
+   "steps": [
+    {
+     "text": "Serums and vaccines became a much bigger part of world trade. Between 2003 and {atlas_last_year}, world exports of these products grew {world_3002_growth_x} times.",
+     "graphic": {
+      "chart": "G8",
+      "state": {
+       "view": "indexed",
+       "product": "3002"
+      }
+     }
+    },
+    {
+     "text": "Puerto Rico's own sales abroad are the second line. Both are set to 100 in {census_first_year}, so the chart shows growth, not size. Switch to packaged medicines to compare.",
+     "graphic": {
+      "chart": "G8",
+      "state": {
+       "view": "indexed",
+       "product": "3004"
+      }
+     }
+    },
+    {
+     "text": "Complexity tells a similar story. Serums and vaccines scored {pci_3002_2003} in 2003 and {pci_3002_latest} in {atlas_last_year}. Packaged medicines rank {pci_rank_3004_latest} of {pci_n_latest}.",
+     "graphic": {
+      "chart": "G8",
+      "state": {
+       "view": "indexed",
+       "product": "3002"
+      }
+     }
+    }
+   ],
+   "cards": [
+    "B17",
+    "B18"
+   ],
+   "footnote": "World data: Atlas, goods (to {atlas_last_year}). Puerto Rico: Census, foreign destinations only (to {census_last_year}). An index shows growth since {census_first_year}, not size."
   },
   {
    "id": "c8",

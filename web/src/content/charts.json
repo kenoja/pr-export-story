@@ -84,7 +84,10 @@
     "definition": "census",
     "aria": "Scatter plot of product complexity against Puerto Rico's exports to foreign countries.",
     "x": "Product complexity (PCI)",
-    "y": "Puerto Rico exports, US dollars (log scale)"
+    "y": "Puerto Rico exports, US dollars (log scale)",
+    "indexTitle": "Puerto Rico and the world, indexed to 100",
+    "indexPr": "Puerto Rico",
+    "indexWorld": "World"
   },
   "G9": {
     "title": "The Product Space",

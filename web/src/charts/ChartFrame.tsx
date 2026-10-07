@@ -13,6 +13,8 @@ interface Props {
   /** false/undefined data -> empty state. Pass `empty` with a reason to explain why. */
   hasData: boolean
   reason?: string
+  /** Overrides the default title from charts.json (for chart variants). */
+  title?: string
   loading?: boolean
   table?: TableData
   controls?: ReactNode
@@ -20,16 +22,16 @@ interface Props {
 }
 
 /** Title, export-definition label, chart area, "Show data" table toggle, source line, empty/error state. */
-export default function ChartFrame({ id, hasData, reason, loading, table, controls, children }: Props) {
+export default function ChartFrame({ id, hasData, reason, title, loading, table, controls, children }: Props) {
   const meta = charts[id]
   const [showTable, setShowTable] = useState(false)
   const tableId = useId()
   const { ref, width } = useSize<HTMLDivElement>()
   const def = meta.definition === 'census' ? EXPORT_DEFINITION_NOTE.census : meta.definition === 'iepr' ? EXPORT_DEFINITION_NOTE.iepr : null
   return (
-    <figure className="chart" data-chart={id} aria-label={meta.title}>
+    <figure className="chart" data-chart={id} aria-label={title ?? meta.title}>
       <figcaption className="chart__head">
-        <strong className="chart__title">{meta.title}</strong>
+        <strong className="chart__title">{title ?? meta.title}</strong>
         {def && <span className="chart__def">{def}</span>}
       </figcaption>
       {controls && <div className="chart__controls">{controls}</div>}

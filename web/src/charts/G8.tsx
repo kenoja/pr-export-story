@@ -7,6 +7,7 @@ import ChartFrame from './ChartFrame'
 import { INK, sectorColorMap } from './palette'
 import Tooltip from './Tooltip'
 import { g8Points, g8Year } from './g8data'
+import IndexedLines from './IndexedLines'
 
 export interface G8Props {
   pci?: Pci
@@ -23,6 +24,7 @@ const usd = (v: number) => (v >= 1e9 ? `$${(v / 1e9).toFixed(1)}B` : v >= 1e6 ? 
 /** Complexity scatter: PCI against Puerto Rico's foreign exports (log), sized by world trade, coloured by sector. */
 export default function G8({ pci, series, products = [], loading, onProduct, state = {} }: G8Props) {
   const highlight = (state.highlight as string[] | undefined) ?? []
+  const indexed = state.view === 'indexed'
   const [sector, setSector] = useState<string | null>(null)
   const [tip, setTip] = useState<{ x: number; y: number; text: string } | null>(null)
   const year = pci && series ? g8Year(pci, series) : 0
@@ -34,6 +36,7 @@ export default function G8({ pci, series, products = [], loading, onProduct, sta
     columns: ['Product', 'Sector', 'PCI', `PCI rank (of ${pts[0].n})`, 'Puerto Rico exports (USD)', 'World exports (USD)'],
     rows: [...pts].sort((a, b) => b.value - a.value).map((p) => [`${p.name} (${p.hs4})`, p.sector, p.pci, p.rank, p.value, p.world]),
   } : undefined
+  if (indexed) return <IndexedLines pci={pci} series={series} products={products} loading={loading} state={state} />
   return (
     <ChartFrame id="G8" hasData={pts.length > 0} loading={loading} table={table}>
       {(w) => {

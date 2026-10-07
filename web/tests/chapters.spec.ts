@@ -24,7 +24,7 @@ for (const id of BUILT) {
         await expect(chapter.locator('.chart__area svg').first()).toBeVisible()
         await expect(chapter.getByText('Data not available yet')).toHaveCount(0)
         await page.waitForTimeout(700) // let transitions finish
-        await page.screenshot({ path: `../docs/screenshots/${id}-${name}-step${i}.png` })
+        await page.screenshot({ path: `test-results/shots/${id}-${name}-step${i}.png` })
       }
       await page.screenshot({ path: `../docs/screenshots/${id}-${name}.png` })
       expect(errors).toEqual([])

@@ -31,8 +31,8 @@ The agent's checklist and log. Your next task is the **first unchecked line that
 ## Phase 3: Web scaffold
 - [x] P3.1 Vite React TS scaffold + deps + Playwright
 - [x] P3.2 Shell, tokens, hash routing, footer
-- [ ] P3.3 Typed data layer + lazy explorer data
-- [ ] P3.4 chapters.json copy (all M chapters) + facts fill + copy tests
+- [x] P3.3 Typed data layer + lazy explorer data
+- [x] P3.4 chapters.json copy (all M chapters) + facts fill + copy tests
 - [ ] P3.5 Chart kit (frame, tooltip, data table, empty state) + G1–G10 skeletons
 
 ## Phase 4: Story
@@ -94,3 +94,5 @@ The agent's checklist and log. Your next task is the **first unchecked line that
 - 2026-10-07 UTC | P2.8 | done | events.json (24 events, all verified, <=70 words, >=1 source); verified 3 VERIFY beats via web (Bumble Bee closure announced 1 May 2012, effective 30 Jun; Maria landfall 20 Sep 2017; TCJA signed 22 Dec 2017), STORY_BEATS updated; tests/test_events.py (pytest 19 ok); vitest for events comes with P3.1 | next: P3.1
 - 2026-10-07 UTC | P3.1 | done | web/ scaffolded by hand (npm create vite refused: dir not empty): Vite 8 + React 19 + TS 6 strict + d3 + scrollama + vitest + Playwright; build, vitest (1), lint, e2e smoke (1) all pass | next: P3.2
 - 2026-10-07 UTC | P3.2 | done | tokens.css (muted ink darkened to #5b6471 for contrast), global.css, sticky nav, hash routing (route.ts + 3 vitest), site.json, footer, Google Fonts link; e2e: nav clicks scroll to all 4 sections, no console errors (font-load failures filtered by URL) | next: P3.3
+- 2026-10-07 UTC | P3.3 | done | types.ts (all JSON contracts), data.ts (load/useData, missing file -> {error:'not available'}), 3 vitest
+- 2026-10-07 UTC | P3.4 | done | chapters.json (10 M chapters C0,C1,C3,C4,C5,C6,C8,C9,C10,C11; steps <=45 words, body <=90, 1-3 cards each), facts.ts fill(), 6 new facts added to the pipeline (iepr_last_month, iepr_2017_08/09_bn, chemicals_share_first/latest_pct, atlas_last_year); vitest 14 ok (placeholders resolve, word limits, card ids exist, no causal wording). S/C chapters C7, C2 come in P4.11 | next: P3.5

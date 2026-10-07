@@ -1,0 +1,477 @@
+{
+ "chapters": [
+  {
+   "id": "c0",
+   "priority": "M",
+   "title": "Every day, ${iepr_exports_per_day_latest_m} million in goods leave Puerto Rico",
+   "period": "2003–2025",
+   "steps": [
+    {
+     "text": "In {iepr_latest_full_year}, goods worth ${iepr_exports_latest_bn} billion left Puerto Rico. That is about ${iepr_exports_per_day_latest_m} million every day, counting every shipment, including those to the U.S. mainland.",
+     "graphic": {
+      "chart": "G1",
+      "state": {
+       "mode": "annual",
+       "reveal": "latest"
+      }
+     }
+    },
+    {
+     "text": "In {iepr_first_full_year} the total was ${iepr_exports_first_full_year_bn} billion. It peaked in {iepr_peak_year} at ${iepr_peak_bn} billion. Hover over the line to read any year.",
+     "graphic": {
+      "chart": "G1",
+      "state": {
+       "mode": "annual",
+       "reveal": "all",
+       "annotate": [
+        "first",
+        "peak",
+        "latest"
+       ]
+      }
+     }
+    }
+   ],
+   "cards": [
+    "B09"
+   ],
+   "footnote": "The line shows all outbound shipments of goods (IEPR), including the U.S. mainland. It does not show what is inside them, or how much is made on the island."
+  },
+  {
+   "id": "c1",
+   "priority": "M",
+   "title": "From cane fields to factory floors",
+   "period": "1940–1970s",
+   "steps": [
+    {
+     "text": "In 1940, almost half of Puerto Rico's 516,730 jobs were in agriculture. On sugarcane farms alone, 124,076 people worked.",
+     "graphic": {
+      "chart": "G5",
+      "state": {
+       "upTo": "1940s"
+      }
+     }
+    },
+    {
+     "text": "In May 1947 the legislature offered qualifying businesses a ten-year exemption from many taxes. Operation Bootstrap had begun.",
+     "graphic": {
+      "chart": "G5",
+      "state": {
+       "upTo": "1950s"
+      }
+     }
+    },
+    {
+     "text": "In one generation jobs moved. By the 1970s, factories employed about twice as many people as farms and fishing.",
+     "graphic": {
+      "chart": "G5",
+      "state": {
+       "upTo": "1970s"
+      }
+     }
+    }
+   ],
+   "cards": [
+    "B01",
+    "B02",
+    "B04"
+   ],
+   "footnote": "Job counts are rounded figures compiled from historical statistics (Wikipedia). They are the only pre-2002 numbers in this story. Our export data does not reach this period."
+  },
+  {
+   "id": "c3",
+   "priority": "M",
+   "title": "A tax code that built a pharma hub",
+   "period": "1976–2006",
+   "steps": [
+    {
+     "text": "In 1976 a change to the U.S. tax code let companies avoid federal income tax on profits earned in Puerto Rico. Drugmakers led the rush. Our trade data starts decades later.",
+     "graphic": {
+      "chart": "G1",
+      "state": {
+       "mode": "annual",
+       "reveal": "all",
+       "markers": [
+        "B06",
+        "B07"
+       ]
+      }
+     }
+    },
+    {
+     "text": "In 1996 Congress phased the break out over ten years. It expired on 1 January 2006. The export line did not collapse afterwards. It reached its highest point in {iepr_peak_year}.",
+     "graphic": {
+      "chart": "G1",
+      "state": {
+       "mode": "annual",
+       "reveal": "all",
+       "markers": [
+        "B07"
+       ],
+       "focus": "2006"
+      }
+     }
+    },
+    {
+     "text": "What we can see is the result. In {census_first_year}, the sector called chemicals, which includes medicines, was {chemicals_share_first_pct}% of goods sold to foreign countries.",
+     "graphic": {
+      "chart": "G2",
+      "state": {
+       "view": "share",
+       "highlight": "Chemicals"
+      }
+     }
+    }
+   ],
+   "cards": [
+    "B06",
+    "B07"
+   ],
+   "footnote": "Our data cannot show the 1976 or 1996 decisions directly. The sector chart shows the export mix, which does not tell us why it looks that way."
+  },
+  {
+   "id": "c4",
+   "priority": "M",
+   "title": "Fewer plants, bigger numbers",
+   "period": "2006–2016",
+   "steps": [
+    {
+     "text": "Between 1995 and 2017, the number of pharmaceutical and medical-device plants in Puerto Rico fell by 34%.",
+     "graphic": {
+      "chart": "G1",
+      "state": {
+       "mode": "annual",
+       "reveal": "all",
+       "markers": [
+        "B08"
+       ]
+      }
+     }
+    },
+    {
+     "text": "Yet total shipments kept rising until {iepr_peak_year}, when they reached ${iepr_peak_bn} billion. Fewer factories, higher numbers.",
+     "graphic": {
+      "chart": "G1",
+      "state": {
+       "mode": "annual",
+       "reveal": "all",
+       "annotate": [
+        "peak"
+       ],
+       "paradox": true
+      }
+     }
+    },
+    {
+     "text": "One reading is that value and jobs have come apart. The price put on a shipment can reflect accounting as much as manufacturing.",
+     "graphic": {
+      "chart": "G1",
+      "state": {
+       "mode": "annual",
+       "reveal": "all",
+       "annotate": [
+        "peak"
+       ],
+       "paradox": true
+      }
+     }
+    }
+   ],
+   "cards": [
+    "B08",
+    "B09",
+    "B10"
+   ],
+   "footnote": "The plant count comes from research (NBER); the export line from IEPR. They cover different things, so the contrast is a puzzle, not proof of a link."
+  },
+  {
+   "id": "c5",
+   "priority": "M",
+   "title": "What vanished, what stayed",
+   "period": "{census_first_year}–{census_last_year}",
+   "steps": [
+    {
+     "text": "Every dot is a product sold to foreign countries. Between {census_first_year} and {census_last_year}, {n_grew} products grew and {n_declined} shrank.",
+     "graphic": {
+      "chart": "G3",
+      "state": {
+       "reveal": [
+        "grew",
+        "declined"
+       ]
+      }
+     }
+    },
+    {
+     "text": "{n_disappeared} fell below $100,000 a year, the biggest being {largest_disappeared_name}, worth ${largest_disappeared_start_m} million in {census_first_year}. {n_new} others appeared.",
+     "graphic": {
+      "chart": "G3",
+      "state": {
+       "reveal": [
+        "grew",
+        "declined",
+        "disappeared",
+        "new"
+       ]
+      }
+     }
+    },
+    {
+     "text": "Zoom out to the biggest products. In {census_last_year}, the top three made up {top3_share_latest_pct}% of foreign sales. Faded lines show what used to be.",
+     "graphic": {
+      "chart": "G4",
+      "state": {
+       "top": 15
+      }
+     }
+    }
+   ],
+   "cards": [
+    "B11",
+    "B12",
+    "B04"
+   ],
+   "footnote": "Counts use products above $100,000 a year. Some changes may come from changes in how products are coded. Shipments to the U.S. mainland are not included."
+  },
+  {
+   "id": "c6",
+   "priority": "M",
+   "title": "Debt, a hurricane and a new tax map",
+   "period": "2016–2019",
+   "steps": [
+    {
+     "text": "In June 2016, Congress passed PROMESA and put an oversight board in charge of the island's budget. The same year, total shipments reached their highest annual level.",
+     "graphic": {
+      "chart": "G1",
+      "state": {
+       "mode": "monthly",
+       "start": "2016-01",
+       "end": "2019-12",
+       "markers": [
+        "B13"
+       ]
+      }
+     }
+    },
+    {
+     "text": "Hurricane Maria hit on 20 September 2017. Shipments were ${iepr_2017_09_bn} billion that month, against ${iepr_2017_08_bn} billion in August. Plants that make IV bags were among those shut for a while.",
+     "graphic": {
+      "chart": "G1",
+      "state": {
+       "mode": "monthly",
+       "start": "2016-01",
+       "end": "2019-12",
+       "markers": [
+        "B13",
+        "B14"
+       ],
+       "focus": "2017-09"
+      }
+     }
+    },
+    {
+     "text": "In December 2017 a U.S. tax reform began treating Puerto Rico as a foreign jurisdiction for tax purposes. A line chart cannot show the effect of a tax rule.",
+     "graphic": {
+      "chart": "G1",
+      "state": {
+       "mode": "monthly",
+       "start": "2016-01",
+       "end": "2019-12",
+       "markers": [
+        "B13",
+        "B14",
+        "B15"
+       ]
+      }
+     }
+    }
+   ],
+   "cards": [
+    "B13",
+    "B14",
+    "B15"
+   ],
+   "footnote": "Monthly IEPR totals. The data shows the September 2017 drop and the recovery, not the reasons behind individual months."
+  },
+  {
+   "id": "c8",
+   "priority": "M",
+   "title": "Tariffs and the reshoring rush",
+   "period": "2024–2026",
+   "steps": [
+    {
+     "text": "On 25 September 2025, the U.S. announced a 100% tariff on branded medicines, unless the company is building a plant in America. Puerto Rico counts as America for customs.",
+     "graphic": {
+      "chart": "G1",
+      "state": {
+       "mode": "monthly",
+       "start": "2024-01",
+       "end": "2026-12",
+       "markers": [
+        "B19"
+       ]
+      }
+     }
+    },
+    {
+     "text": "A month later Eli Lilly committed $1.2 billion to its Puerto Rico plants. Companies said they had committed about $2.1 billion and 4,000 jobs in ten months.",
+     "graphic": {
+      "chart": "G1",
+      "state": {
+       "mode": "monthly",
+       "start": "2024-01",
+       "end": "2026-12",
+       "markers": [
+        "B19",
+        "B20"
+       ]
+      }
+     }
+    },
+    {
+     "text": "The monthly data runs to {iepr_last_month}. Plants take years to build, so any effect of these announcements is too early to see.",
+     "graphic": {
+      "chart": "G1",
+      "state": {
+       "mode": "monthly",
+       "start": "2024-01",
+       "end": "2026-12",
+       "markers": [
+        "B19",
+        "B20",
+        "B21"
+       ]
+      }
+     }
+    }
+   ],
+   "cards": [
+    "B19",
+    "B20",
+    "B21"
+   ],
+   "footnote": "Monthly IEPR totals. We do not claim that the tariff or the investments caused any change in a month's value."
+  },
+  {
+   "id": "c9",
+   "priority": "M",
+   "title": "The invisible three quarters",
+   "period": "{iepr_latest_full_year}",
+   "steps": [
+    {
+     "text": "Of every 100 dollars of goods leaving Puerto Rico in {iepr_latest_full_year}, about {not_foreign_share_latest_pct} went to the U.S. mainland. World trade data does not count that as exports.",
+     "graphic": {
+      "chart": "G6",
+      "state": {
+       "year": "latest"
+      }
+     }
+    },
+    {
+     "text": "The other {foreign_share_latest_pct} went abroad. That part comes with product and destination detail. Pick a product to see where it goes.",
+     "graphic": {
+      "chart": "G7",
+      "state": {
+       "year": "latest"
+      }
+     }
+    }
+   ],
+   "cards": [
+    "B22"
+   ],
+   "footnote": "Total and share: IEPR. Products and destinations: Census, foreign countries only. The two sources differ in method, so treat the shares as approximate."
+  },
+  {
+   "id": "c10",
+   "priority": "M",
+   "title": "Is what Puerto Rico makes complex?",
+   "period": "{atlas_last_year}",
+   "steps": [
+    {
+     "text": "Economists score each product by how few countries can make it, and how advanced those countries are. This is the Product Complexity Index, or PCI.",
+     "graphic": {
+      "chart": "G8",
+      "state": {
+       "highlight": []
+      }
+     }
+    },
+    {
+     "text": "Serums and vaccines score {pci_3002_latest} and rank {pci_rank_3002_latest} of {pci_n_latest} goods in {atlas_last_year}. Packaged medicines rank {pci_rank_3004_latest}.",
+     "graphic": {
+      "chart": "G8",
+      "state": {
+       "highlight": [
+        "3002",
+        "3004",
+        "2937"
+       ]
+      }
+     }
+    },
+    {
+     "text": "Rum ranks {pci_rank_2208_latest}. By this score it is a simple product, with a U.S. tax rule behind it that dates back to 1917.",
+     "graphic": {
+      "chart": "G8",
+      "state": {
+       "highlight": [
+        "2208",
+        "9018",
+        "9021"
+       ]
+      }
+     }
+    }
+   ],
+   "cards": [
+    "B17",
+    "B18"
+   ],
+   "footnote": "PCI is recalculated every year, so compare ranks, not raw values. It describes the world's trade, not what is made on the island."
+  },
+  {
+   "id": "c11",
+   "priority": "M",
+   "title": "Next door in the Product Space",
+   "period": "{atlas_last_year}",
+   "steps": [
+    {
+     "text": "The Product Space links goods that the same countries often export. Each dot is one of {ps_nodes} goods. Close dots are related.",
+     "graphic": {
+      "chart": "G9",
+      "state": {
+       "year": "latest",
+       "highlight": []
+      }
+     }
+    },
+    {
+     "text": "Dots with a ring are products where Puerto Rico's share of its exports beats the world's share (RCA above 1): {n_rca_gt1_latest} product groups in {atlas_last_year}.",
+     "graphic": {
+      "chart": "G9",
+      "state": {
+       "year": "latest",
+       "highlight": "rca"
+      }
+     }
+    },
+    {
+     "text": "Click any dot to open it in the explorer: its history, destinations and neighbours. Neighbours are possibilities to investigate, not recommendations.",
+     "graphic": {
+      "chart": "G9",
+      "state": {
+       "year": "latest",
+       "handover": true
+      }
+     }
+    }
+   ],
+   "cards": [
+    "B23",
+    "B24"
+   ],
+   "footnote": "Related means exported by the same countries, not made with the same skills. The map shows {ps_nodes} of {ps_goods} goods, and only the strongest links."
+  }
+ ]
+}

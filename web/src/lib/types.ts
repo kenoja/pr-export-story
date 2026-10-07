@@ -114,3 +114,17 @@ export interface DataFiles {
 export type DataName = keyof DataFiles
 /** Loaded lazily, only when the explorer or a chapter that needs them opens. */
 export const LAZY_EXPLORER_FILES: DataName[] = ['product_space', 'pci', 'destinations', 'peers']
+
+export interface ChapterStep {
+  text: string
+  graphic: { chart: `G${number}`; state: Record<string, unknown> }
+}
+export interface Chapter {
+  id: string
+  priority: 'M' | 'S' | 'C'
+  title: string
+  period: string
+  steps: ChapterStep[]
+  cards: string[]
+  footnote: string
+}

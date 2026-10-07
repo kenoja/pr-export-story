@@ -366,6 +366,15 @@ def main() -> None:
     fact("ps_edges", len(edges), "count", "Product Space links (top links)", ATL)
     ms = next(h for h in hs_match if h["year"] == y_last)["matched_share"]
     fact("hs_match_share_latest_pct", round(ms * 100, 1) if ms is not None else None, "%", "Share of Census export value matched to an Atlas product code", CEN)
+    mm = iepr1.set_index("month")["exports_usd"]
+    fact("iepr_last_month", iepr1.month.max(), "month", "Latest month in the IEPR data", IEPR)
+    fact("iepr_2017_08_bn", round(mm["2017-08"] / 1e9, 1), "USD bn", "IEPR exports, August 2017", IEPR)
+    fact("iepr_2017_09_bn", round(mm["2017-09"] / 1e9, 1), "USD bn", "IEPR exports, September 2017", IEPR)
+    sec = sector_totals(by_prod, sector_map)
+    for yr, key in ((y_first, "first"), (y_last, "latest")):
+        sy = sec[sec.year == yr]
+        fact(f"chemicals_share_{key}_pct", round(float(sy[sy.sector == "Chemicals"].value_usd.sum() / sy.value_usd.sum() * 100)), "%",
+             f"Share of the Atlas sector 'Chemicals' (includes medicines) in Census foreign exports, {yr}", CEN)
     write("facts.json", facts)
     print("done")
 

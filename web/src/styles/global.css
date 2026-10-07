@@ -66,3 +66,5 @@ button { font: inherit; }
 .legend button { font: inherit; background: none; border: 1px solid transparent; border-radius: 0.3rem; padding: 0.1rem 0.35rem; cursor: pointer; color: var(--ink); display: inline-flex; align-items: center; gap: 0.3rem; }
 .legend button[aria-pressed='true'] { border-color: var(--ink); background: var(--panel); }
 .legend__sw { width: 0.7rem; height: 0.7rem; display: inline-block; border-radius: 2px; }
+.chart__hint { font-size: 0.75rem; color: var(--muted); margin: 0.25rem 0 0; }
+.legend li { display: inline-flex; align-items: center; gap: 0.3rem; }

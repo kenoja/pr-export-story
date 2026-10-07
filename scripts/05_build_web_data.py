@@ -208,6 +208,8 @@ def main() -> None:
 
     def traj(s: int) -> list[dict]:
         t = trajectories(long, s, end)
+        # products above MIN_VALUE in some year but not at either end of the window: "transient"
+        t.loc[(t.status == "never significant") & t.index.isin(pr_codes), "status"] = "transient"
         t = t[t.status != "never significant"]
         return [{"hs4": c, "start_value": usd(r.start_value), "end_value": usd(r.end_value), "status": r.status,
                  "start_year": int(s), "end_year": int(end)} for c, r in t.iterrows()]

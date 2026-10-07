@@ -11,8 +11,8 @@ describe('palette', () => {
     expect(contrast(INK, BG)).toBeGreaterThanOrEqual(4.5)
     expect(contrast(MUTED, BG)).toBeGreaterThanOrEqual(4.5)
   })
-  it('status colours (except the deliberately faded "disappeared") reach 3:1', () => {
-    // Why: "disappeared" is drawn faded and dashed on purpose; the others must stay readable.
-    for (const [k, c] of Object.entries(STATUS_COLOR)) if (k !== 'disappeared') expect(contrast(c, BG), k).toBeGreaterThanOrEqual(3)
+  it('status colours (except the deliberately faded "disappeared" and "transient") reach 3:1', () => {
+    // Why: "disappeared"/"transient" are drawn faded and dashed on purpose; the others must stay readable.
+    for (const [k, c] of Object.entries(STATUS_COLOR)) if (k !== 'disappeared' && k !== 'transient') expect(contrast(c, BG), k).toBeGreaterThanOrEqual(3)
   })
 })

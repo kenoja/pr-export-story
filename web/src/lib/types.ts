@@ -1,6 +1,6 @@
 /** Types for every JSON contract written by scripts/05_build_web_data.py. */
 
-export type Trajectory = 'grew' | 'declined' | 'disappeared' | 'new' | 'stable'
+export type Trajectory = 'grew' | 'declined' | 'disappeared' | 'new' | 'stable' | 'transient'
 
 export interface Product {
   hs4: string

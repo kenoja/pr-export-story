@@ -7,6 +7,7 @@ export const STATUS_COLOR: Record<Trajectory, string> = {
   disappeared: '#9ca3af',
   new: '#7c3aed',
   stable: '#64748b',
+  transient: '#94a3b8',
 }
 
 export const SECTOR_COLORS = ['#0f766e', '#b45309', '#7c3aed', '#be123c', '#1d4ed8', '#4d7c0f', '#a21caf', '#0e7490', '#15803d', '#475569']

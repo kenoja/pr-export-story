@@ -37,7 +37,10 @@
     "declined": "Declined",
     "disappeared": "Disappeared",
     "new": "New",
-    "stable": "Stable"
+    "stable": "Stable",
+    "transient": "Came and went",
+    "axis": "Highest yearly value, log scale",
+    "hint": "Click a dot to explore it"
   },
   "G4": {
     "title": "The biggest products over time",

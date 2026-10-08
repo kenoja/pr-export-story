@@ -131,3 +131,9 @@ button { font: inherit; }
 .in-list li > span:last-child { position: relative; }
 .panel__in { margin-top: 1.5rem; }
 .panel__in h3 { font-family: var(--font-sans); font-size: 1rem; margin-bottom: 0.2rem; }
+
+.lang { display: flex; gap: 0.2rem; }
+.lang__btn { font-family: var(--font-sans); font-size: 0.75rem; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 0.3rem; padding: 0.2rem 0.45rem; cursor: pointer; }
+.lang__btn[aria-pressed='true'] { background: var(--ink); color: #fff; }
+.lang__banner { margin: 0; padding: 0.5rem var(--gutter); background: #fef3c7; color: #1f2933; font-family: var(--font-sans); font-size: 0.85rem; text-align: center; }
+@media (max-width: 559px) { .nav { gap: 0.4rem; padding: 0 0.5rem; } .nav__links { gap: 0.3rem; } }

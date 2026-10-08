@@ -17,6 +17,23 @@
   "status": "verified"
  },
  {
+  "id": "B25",
+  "date": "1920",
+  "year": 1920,
+  "type": "law",
+  "chapter": "c9",
+  "title": "The Jones Act and the mainland route",
+  "text": "Cargo that sails between two U.S. points, such as Puerto Rico and the mainland, falls under the Jones Act of 1920. Ships must be owned by U.S. citizens, built in the U.S. and mostly crewed by U.S. citizens. Cargo to foreign countries travels on many foreign-flag ships (GAO, 2013).",
+  "how_to_see": "This is a rule about the route. Our data cannot show what it does to exports.",
+  "sources": [
+   {
+    "label": "GAO-13-260, March 2013",
+    "url": "https://www.gao.gov/products/gao-13-260"
+   }
+  ],
+  "status": "verified"
+ },
+ {
   "id": "B01",
   "date": "1940",
   "year": 1940,

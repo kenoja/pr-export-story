@@ -103,5 +103,13 @@
     "exit": "Exit (Esc)",
     "counter": "Step {n} of {total}",
     "hint": "Arrow keys or Space to move, Esc to leave."
+  },
+  "lang": {
+    "label": "Language",
+    "en": "EN",
+    "es": "ES",
+    "enFull": "English",
+    "esFull": "Español",
+    "esBanner": "Versión en español en preparación. Por ahora los textos siguen en inglés."
   }
 }

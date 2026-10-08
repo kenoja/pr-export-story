@@ -78,10 +78,10 @@ ALL PHASES COMPLETE
 - [x] S2 G7 world map with flows
 - [x] S3 IEPR Exhibits 4/10 retry + U.S.-mainland toggle
 - [x] S4 HS6 detail (insulin etc.)
-- [ ] S5 Spanish toggle skeleton
-- [ ] S6 Polish (fonts, meta)
-- [ ] S7 GitHub Pages build (no push)
-- [ ] S8 Verify more beats (Jones Act, dates)
+- [x] S5 Spanish toggle skeleton
+- [x] S6 Polish (fonts, meta)
+- [x] S7 GitHub Pages build (no push)
+- [x] S8 Verify more beats (Jones Act, dates)
 
 ## Blocked
 (none yet)
@@ -122,3 +122,7 @@ ALL PHASES COMPLETE
 - 2026-10-07 UTC | S1 | done | #present: full-screen presentation of all 33 steps (chapter title, period, big text + the step's chart), ArrowRight/Down/PageDown/Space next, ArrowLeft/Up/PageUp back, Home/End, Esc exits to #story; e2e present.spec; screenshot inspected | next: S2
 - 2026-10-07 UTC | S2 | done | G7 world map (Natural Earth 50m from world-atlas, fetched lazily, committed as web/public/data/world-50m.json) with great-circle flow lines from Puerto Rico to the top ten destinations, width = value; year slider (also for bars); works for one product (Census) and for all shipments (IEPR); names not on the map (e.g. none placed wrongly: Guadeloupe, Martinique, French Guiana, Netherlands Antilles use fixed points) are listed under it; geo tests; e2e 49, vitest 49, data+map 3.8 MB total | next: S4
 - 2026-10-08 UTC | S4 | done | Census HS6 totals for the latest year (02 script, 1,787 codes) -> hs6.json (49 products with >= 2 sub-products above $1M, top 6 with shares); product panel section 'Inside this product'; finding: insulin (300431) has NO value in Census foreign exports for 2025 (the 3004 value is 97% '300490 medicaments nesoi'), so the panel says so plainly instead of implying a figure; pytest 20, vitest 50, e2e 50 | next: S5
+- 2026-10-08 UTC | S5 | done | EN/ES toggle in the nav: Spanish shows a notice in Spanish (lang="es") that texts are still English; the page language stays English (honest skeleton); e2e
+- 2026-10-08 UTC | S6 | done | meta description, Open Graph/Twitter tags, theme colour, SVG favicon, noscript text; fonts use display=swap with preconnect; e2e checks title/meta/favicon and no console errors
+- 2026-10-08 UTC | S7 | done | `npm run deploy` builds to docs/site/ (relative base, or VITE_BASE=/repo/); checked it serves index and data from a plain static server; docs/site/ is gitignored; NOT pushed or published
+- 2026-10-08 UTC | S8 | done | Jones Act verified from the GAO product page (GAO-13-260) and added as beat B25 (law, card in C9); Maria and tax-reform dates were already verified in P2.8; Microsoft anecdote and 'largest exporter' stay out (unverified). Events now 25; vitest 50, pytest 20, e2e 52 | next: DONE (all stretch items checked)

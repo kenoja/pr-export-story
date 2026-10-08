@@ -185,6 +185,13 @@ This is the **only** allowed source of historical facts for the website copy. Ev
 - **Status:** verified on 7 Oct 2026
 - **Data hook:** G6 waffle (100 squares).
 
+### B25 · 1920 · law · The Jones Act and the route to the mainland
+- **Fact:** Section 27 of the Merchant Marine Act of 1920 (the "Jones Act") requires that maritime transport of cargo between points in the United States be carried by vessels that are (1) owned by U.S. citizens and registered in the United States, (2) built in the United States, and (3) operated with predominantly U.S.-citizen crews. It applies to Puerto Rico. Cargo moving between Puerto Rico and foreign destinations is carried by numerous foreign-flag vessels. GAO said the effects of changing the Act for Puerto Rico are highly uncertain and made no recommendations.
+- **Source:** GAO-13-260, "Puerto Rico: Characteristics of the Island's Maritime Trade and Potential Effects of Modifying the Jones Act" (March 2013): https://www.gao.gov/products/gao-13-260
+- **Status:** verified 8 Oct 2026 (GAO product page; was in the "Do NOT use unless verified" list). Use only the rule and the foreign-flag fact; do not repeat shippers' claims about freight rates (GAO found no data to verify them).
+- **Data hook:** none. It explains why the route to the mainland is different from the route abroad; the data cannot show its effect.
+- **Draft card:** "Goods that sail between Puerto Rico and the mainland fall under the Jones Act of 1920: ships must be U.S.-built, U.S.-owned and mostly U.S.-crewed. Cargo to foreign ports can travel on foreign-flag ships."
+
 ## Chapter C11: Next door in the Product Space
 
 ### B23 · 2022 · law/policy · The government's own priority list
@@ -205,7 +212,7 @@ This is the **only** allowed source of historical facts for the website copy. Ev
 ---
 
 ## Do NOT use unless verified first (drop if you can't verify)
-- **Jones Act (Merchant Marine Act of 1920):** shipping between U.S. ports, including PR ↔ mainland, must use U.S.-built, U.S.-flagged, U.S.-crewed ships. Only use it with an official source (for example a GAO report). Otherwise drop it.
+- **Jones Act (Merchant Marine Act of 1920):** now verified with a GAO report and used as beat B25. (Kept here as a reminder: use only what GAO states.)
 - **Microsoft anecdote:** under Section 936, Microsoft counted software copied onto discs in PR as island profit while employing fewer than 200 workers. This comes from Wikipedia "Manufacturing in Puerto Rico" (secondary). Only use it after finding the original source.
 - **"Largest U.S. exporter of medical supplies":** unverified. Don't use it.
 - **"Medicine cabinet of the U.S.":** a common nickname, not a fact. It's fine as a chapter metaphor, but never present it as a statistic.

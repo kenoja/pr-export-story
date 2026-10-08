@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import site from './content/site.json'
 import { formatHash, parseHash, SECTIONS, usePresent, useRoute } from './lib/route'
+import { setLang, useLang } from './lib/lang'
 import type { Section } from './lib/route'
 import './styles/tokens.css'
 import './styles/global.css'
@@ -19,6 +20,7 @@ function scrollToRoute(section: Section, param: string | null, behavior: ScrollB
 export default function App() {
   const route = useRoute()
   const present = usePresent()
+  const lang = useLang()
 
   // Deep link on first load: the page grows while charts and data arrive, so keep the target in place
   // (instant scroll) for a few seconds, until the reader scrolls or presses a key.
@@ -53,7 +55,13 @@ export default function App() {
             </li>
           ))}
         </ul>
+        <div className="lang" role="group" aria-label={site.lang.label}>
+          {(['en', 'es'] as const).map((l) => (
+            <button key={l} type="button" className="lang__btn" aria-pressed={lang === l} onClick={() => setLang(l)} aria-label={site.lang[`${l}Full` as const]} lang={l}>{site.lang[l]}</button>
+          ))}
+        </div>
       </nav>
+      {lang === 'es' && <p className="lang__banner" lang="es" role="status">{site.lang.esBanner}</p>}
       <main id="main">
         {SECTIONS.map((s) => (
           <section key={s} id={s} className={s === 'story' ? 'section section--wide' : 'section'} aria-labelledby={`${s}-h`}>

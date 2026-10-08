@@ -39,7 +39,7 @@ test('timeline lists every event and opens its card', async ({ page }) => {
   await page.goto('/')
   const dots = page.locator('.timeline__dot')
   await dots.first().waitFor()
-  expect(await dots.count()).toBe(24)
+  expect(await dots.count()).toBe(25)
   await dots.nth(5).click()
   await expect(page.getByRole('dialog')).toBeVisible()
 })

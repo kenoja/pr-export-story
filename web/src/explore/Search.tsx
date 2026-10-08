@@ -1,7 +1,7 @@
 import { useId, useMemo, useState } from 'react'
 import site from '../content/site.json'
 import type { Product } from '../lib/types'
-import { searchProducts } from './search'
+import { searchProducts } from './searchProducts'
 
 interface Props { products: Product[]; weight: (hs4: string) => number; onSelect: (hs4: string) => void }
 

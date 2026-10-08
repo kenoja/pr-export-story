@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { searchProducts } from './search'
+import { searchProducts } from './searchProducts'
 import type { Product } from '../lib/types'
 
 const p = (hs4: string, name: string, aliases?: string[]): Product => ({ hs4, name, sector: 'x', hs92_match: 'exact', in_product_space: true, aliases })

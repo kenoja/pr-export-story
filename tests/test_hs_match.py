@@ -66,3 +66,18 @@ def test_sector_totals_sum_back_to_the_total():
     s = pd.DataFrame({"year": [2024, 2024, 2024], "hs4": ["a", "b", "z"], "value_usd": [1, 2, 3]})
     t = sector_totals(s, {"a": "X", "b": "X"})
     assert t.value_usd.sum() == 6 and set(t.sector) == {"X", "Unclassified"}
+
+
+def test_hs6_inside_lists_big_sub_products_with_shares():
+    # Why: the "inside this product" list must show where the HS4 value really sits (e.g. insulin inside medicaments), with honest shares.
+    from transform import hs6_inside
+    d = pd.DataFrame({"hs6": ["300431", "300490", "300439", "300212", "999999"],
+                      "hs6_desc": ["INSULIN", "MEDICAMENTS NESOI", "HORMONES", "TINY", "ALONE"],
+                      "value_usd": [2e6, 8e6, 0.5e6, 100.0, 5e6]})
+    r = hs6_inside(d)
+    assert [x["hs6"] for x in r["3004"]] == ["300490", "300431"]
+    assert r["3004"][0]["share"] == pytest.approx(8e6 / (8e6 + 2e6 + 0.5e6 + 100), abs=1e-4)
+    assert "9999" not in r  # one sub-product only: nothing "inside" to show
+
+
+import pytest  # noqa: E402

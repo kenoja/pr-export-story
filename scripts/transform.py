@@ -193,3 +193,23 @@ def sector_totals(series: pd.DataFrame, product_sector: dict[str, str]) -> pd.Da
     """Sum PR foreign exports by Atlas sector and year. series columns: year, hs4, value_usd."""
     s = series.assign(sector=series.hs4.map(product_sector).fillna("Unclassified"))
     return s.groupby(["year", "sector"], as_index=False)["value_usd"].sum()
+
+
+# ---------- HS6 detail (S4) ----------
+
+def hs6_inside(hs6: pd.DataFrame, min_value: float = 1_000_000, top: int = 6) -> dict[str, list[dict]]:
+    """Largest HS6 sub-products inside each HS4 product, with their share of the HS4 total.
+
+    hs6 columns: hs6, hs6_desc, value_usd (one year, all-country totals). A product is listed only when it has
+    at least two sub-products above `min_value`, otherwise 'inside' would just repeat the product."""
+    d = hs6.assign(hs4=hs6.hs6.str[:4])
+    out: dict[str, list[dict]] = {}
+    for hs4, g in d.groupby("hs4"):
+        total = g.value_usd.sum()
+        big = g[g.value_usd >= min_value].sort_values("value_usd", ascending=False)
+        if len(big) < 2 or total <= 0:
+            continue
+        out[hs4] = [{"hs6": r.hs6, "name": r.hs6_desc.capitalize() if r.hs6_desc.isupper() else r.hs6_desc,
+                     "value_usd": int(round(r.value_usd)), "share": round(float(r.value_usd / total), 4)}
+                    for r in big.head(top).itertuples()]
+    return out

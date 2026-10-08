@@ -61,6 +61,9 @@ export interface Totals {
   census_vs_iepr_nonus: { year: number; census_usd: number; iepr_nonus_usd: number; ratio: number }[]
 }
 
+export interface Hs6Row { hs6: string; name: string; value_usd: number; share: number }
+export interface Hs6File { year: number; products: Record<string, Hs6Row[]> }
+
 export interface Fact {
   value: number | string | null
   unit: string
@@ -110,6 +113,7 @@ export interface DataFiles {
   pci: Pci
   destinations: Destinations
   destinations_all: Record<string, Destination[]>
+  hs6: Hs6File
   peers: Peers
   product_space: ProductSpace
   totals: Totals

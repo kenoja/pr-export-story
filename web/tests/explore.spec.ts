@@ -103,3 +103,13 @@ test('G7 map draws flow lines from Puerto Rico and the year slider changes the y
   await page.screenshot({ path: '../docs/screenshots/g7-map-desktop.png' })
   expect(errors).toEqual([])
 })
+
+test('#explore/3004 shows the HS6 sub-products and the insulin note', async ({ page }) => {
+  // Why: S4 — the 4-digit product hides its detail; the panel must show what is inside, and say plainly when insulin is absent.
+  await page.goto('/#explore/3004')
+  const inside = page.locator('section.panel__in')
+  await expect(inside).toBeVisible({ timeout: 15000 })
+  await expect(inside).toContainText('Medicaments nesoi')
+  await expect(inside).toContainText('300431')
+  await expect(inside.locator('li')).not.toHaveCount(0)
+})

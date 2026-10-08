@@ -61,6 +61,10 @@ describe('copy', () => {
     // Why: the data cannot support causal claims (CLAUDE.md rule 3).
     for (const t of copyStrings) expect(t, t).not.toMatch(/\b(caused|because of|due to|led to|resulted in|thanks to|as a result|triggered|sparked|drove|boosted)\b/i)
   })
+  it('resolves every placeholder used in the site strings', () => {
+    // Why: explorer notes like {hs6_year} must exist in facts.json or they would print literally.
+    for (const k of placeholders(JSON.stringify(site))) if (k !== 'n' && k !== 'total') expect(F[k], k).toBeDefined() // {n}/{total}: presentation counter, filled in code
+  })
   it('has site strings', () => {
     expect(site.nav.length).toBe(4)
   })

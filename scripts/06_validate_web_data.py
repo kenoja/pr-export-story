@@ -5,7 +5,7 @@ from pathlib import Path
 
 DATA = Path(__file__).resolve().parents[1] / "web" / "public" / "data"
 REQUIRED = ["coverage", "products", "pr_series", "trajectories", "trajectories_2013", "sectors", "concentration",
-            "pci", "destinations", "peers", "product_space", "totals", "facts", "destinations_all"]
+            "pci", "destinations", "peers", "product_space", "totals", "facts", "destinations_all", "hs6"]
 MAX_BYTES = 6 * 1024 * 1024
 errors: list[str] = []
 

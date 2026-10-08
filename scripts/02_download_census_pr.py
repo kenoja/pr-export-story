@@ -73,6 +73,17 @@ def fetch_year(year: int, key: str) -> pd.DataFrame:
     })
 
 
+def fetch_hs6_totals(year: int, key: str) -> pd.DataFrame:
+    """HS6 detail for one year, all-country totals only (S4: 'inside this product' lists)."""
+    params = {"get": "E_COMMODITY,E_COMMODITY_SDESC,ALL_VAL_YR", "STATE": "PR", "COMM_LVL": "HS6", "time": f"{year}-12", "CTY_CODE": "-", "key": key}
+    r = requests.get(URL, params=params, timeout=300)
+    if r.status_code != 200:
+        raise RuntimeError(f"HS6 {year}: HTTP {r.status_code}")
+    rows = r.json()
+    df = pd.DataFrame(rows[1:], columns=rows[0])
+    return pd.DataFrame({"year": year, "hs6": df["E_COMMODITY"], "hs6_desc": df["E_COMMODITY_SDESC"], "value_usd": pd.to_numeric(df["ALL_VAL_YR"])})
+
+
 def main() -> None:
     key = os.environ.get("CENSUS_API_KEY")
     if not key:
@@ -91,6 +102,13 @@ def main() -> None:
     if frames:
         pd.concat(frames).to_csv(OUT / "pr_exports_hs4_by_country.csv", index=False)
     available = [int(f["year"].iloc[0]) for f in frames]
+    if available:
+        try:
+            h6 = fetch_hs6_totals(max(available), key)
+            h6.to_csv(OUT / "pr_exports_hs6_total_latest.csv", index=False)
+            print(f"  HS6 totals {max(available)}: {len(h6)} rows")
+        except Exception as e:  # optional detail: say so, keep going
+            print(f"  HS6 totals skipped: {str(e)[:100].replace(key, '***')}")
     (OUT / "coverage.json").write_text(json.dumps(
         {"available_years": available, "unavailable_years": unavailable,
          "failed_years": [y for y, _ in failed]}, indent=2))

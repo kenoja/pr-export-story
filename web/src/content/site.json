@@ -91,7 +91,10 @@
       "new": "New",
       "stable": "Stable",
       "transient": "Came and went"
-    }
+    },
+    "inside": "Inside this product",
+    "insideNote": "Largest 6-digit sub-products by foreign exports in {hs6_year}, and their share of the 4-digit total. Source: Census.",
+    "insulin": "Insulin (code 300431) has no value in the foreign-export data for {hs6_year}. It is part of the packaged medicines above, and any shipments to the U.S. mainland are not in this data."
   },
   "present": {
     "label": "Presentation mode",

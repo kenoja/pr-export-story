@@ -20,6 +20,8 @@ export default function Explorer({ route }: { route: Route }) {
   const pci = useData('pci', on)
   const destinations = useData('destinations', on)
   const peers = useData('peers', on)
+  const facts = useData('facts', on)
+  const hs6 = useData('hs6', on)
   const [last, setLast] = useState<string | null>(null)
   const fromRoute = route.section === 'explore' ? route.param : null
   if (fromRoute && fromRoute !== last) setLast(fromRoute)
@@ -27,7 +29,7 @@ export default function Explorer({ route }: { route: Route }) {
   const select = useCallback((hs4: string) => { window.location.hash = `#explore/${hs4}` }, [])
   const list = products.data
   const weight = useCallback((hs4: string) => series.data?.[hs4]?.[series.data[hs4].length - 1]?.value_usd ?? 0, [series.data])
-  const data: ExplorerData = { trajectories, series, products, productSpace, pci, destinations, peers }
+  const data: ExplorerData = { facts, hs6, trajectories, series, products, productSpace, pci, destinations, peers }
   const names = new Map((list ?? []).map((p) => [p.hs4, p.name]))
   return (
     <div className="explorer">

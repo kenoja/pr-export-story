@@ -14,7 +14,7 @@ import pandas as pd
 import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from transform import (FOCUS, MIN_VALUE, annual_from_monthly, concentration, foreign_share,  # noqa: E402
+from transform import (FOCUS, MIN_VALUE, annual_from_monthly, concentration, foreign_share, hs6_inside,  # noqa: E402
                        match_hs4, match_share_by_year, pci_ranks, rca, sector_totals, trajectories)
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -274,6 +274,16 @@ def main() -> None:
               "cluster": r.product_space_cluster_name} for c, r in ps.iterrows()]
     write("product_space.json", {"nodes": nodes, "edges": edges.values.tolist()})
 
+    # ---- S4 HS6 detail (latest year, all-country totals) ----
+    h6f = RAW / "census" / "pr_exports_hs6_total_latest.csv"
+    if h6f.exists():
+        h6 = pd.read_csv(h6f, dtype={"hs6": str})
+        write("hs6.json", {"year": int(h6.year.iloc[0]), "products": {k: v for k, v in hs6_inside(h6).items() if k in prod_by}})
+        hs6_year = int(h6.year.iloc[0])
+        insulin = float(h6[h6.hs6 == "300431"].value_usd.sum())
+    else:
+        print("  !! no HS6 file: hs6.json not written (run 02_download_census_pr.py)")
+
     # ---- P2.7 totals ----
     ex10 = pd.read_csv(RAW / "iepr" / "exhibit10_monthly.csv")
 
@@ -397,6 +407,9 @@ def main() -> None:
         sy = sec[sec.year == yr]
         fact(f"chemicals_share_{key}_pct", round(float(sy[sy.sector == "Chemicals"].value_usd.sum() / sy.value_usd.sum() * 100)), "%",
              f"Share of the Atlas sector 'Chemicals' (includes medicines) in Census foreign exports, {yr}", CEN)
+    if h6f.exists():
+        fact("hs6_year", hs6_year, "year", "Year of the HS6 detail", CEN)
+        fact("insulin_300431_latest_usd", int(round(insulin)), "USD", "Foreign exports of insulin (HS 300431), HS6 year", CEN)
     write("facts.json", facts)
     print("done")
 

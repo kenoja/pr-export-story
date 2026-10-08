@@ -77,7 +77,7 @@ ALL PHASES COMPLETE
 - [x] S1 Presentation mode #present
 - [x] S2 G7 world map with flows
 - [x] S3 IEPR Exhibits 4/10 retry + U.S.-mainland toggle
-- [ ] S4 HS6 detail (insulin etc.)
+- [x] S4 HS6 detail (insulin etc.)
 - [ ] S5 Spanish toggle skeleton
 - [ ] S6 Polish (fonts, meta)
 - [ ] S7 GitHub Pages build (no push)
@@ -121,3 +121,4 @@ ALL PHASES COMPLETE
 - 2026-10-07 UTC | S3 | done | Exhibits 4/10 already worked (P1.3); new `destinations_all.json` (top 10 destinations of all shipments incl. the United States, full years) and a G7 toggle 'One product (foreign only)' / 'All shipments (incl. U.S. mainland)' labelled IEPR; e2e 47 | next: S1
 - 2026-10-07 UTC | S1 | done | #present: full-screen presentation of all 33 steps (chapter title, period, big text + the step's chart), ArrowRight/Down/PageDown/Space next, ArrowLeft/Up/PageUp back, Home/End, Esc exits to #story; e2e present.spec; screenshot inspected | next: S2
 - 2026-10-07 UTC | S2 | done | G7 world map (Natural Earth 50m from world-atlas, fetched lazily, committed as web/public/data/world-50m.json) with great-circle flow lines from Puerto Rico to the top ten destinations, width = value; year slider (also for bars); works for one product (Census) and for all shipments (IEPR); names not on the map (e.g. none placed wrongly: Guadeloupe, Martinique, French Guiana, Netherlands Antilles use fixed points) are listed under it; geo tests; e2e 49, vitest 49, data+map 3.8 MB total | next: S4
+- 2026-10-08 UTC | S4 | done | Census HS6 totals for the latest year (02 script, 1,787 codes) -> hs6.json (49 products with >= 2 sub-products above $1M, top 6 with shares); product panel section 'Inside this product'; finding: insulin (300431) has NO value in Census foreign exports for 2025 (the 3004 value is 97% '300490 medicaments nesoi'), so the panel says so plainly instead of implying a figure; pytest 20, vitest 50, e2e 50 | next: S5

@@ -124,3 +124,10 @@ button { font: inherit; }
   .nav__long { display: none; }
   .nav__short { display: inline; }
 }
+
+.in-list { list-style: none; padding: 0; margin: 0.4rem 0; font-size: 0.85rem; }
+.in-list li { position: relative; padding: 0.3rem 0.5rem; margin-bottom: 0.25rem; border-radius: 0.3rem; overflow: hidden; background: var(--panel); border: 1px solid var(--line); }
+.in-list__bar { position: absolute; inset: 0 auto 0 0; background: color-mix(in srgb, var(--accent) 18%, transparent); }
+.in-list li > span:last-child { position: relative; }
+.panel__in { margin-top: 1.5rem; }
+.panel__in h3 { font-family: var(--font-sans); font-size: 1rem; margin-bottom: 0.2rem; }

@@ -21,3 +21,6 @@ STOP
 
 # GitHub Pages build output (npm run deploy). Remove this line if the team serves Pages from /docs.
 docs/site/
+
+# personal drafts that contain names (never commit)
+local/

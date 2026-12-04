@@ -1,0 +1,10 @@
+{
+  "source": "Wikipedia, \"Operation Bootstrap\" (table compiled from historical statistics)",
+  "unit": "thousand jobs",
+  "decades": [
+    { "decade": "1940s", "agriculture": 230, "manufacturing": 56 },
+    { "decade": "1950s", "agriculture": 216, "manufacturing": 55 },
+    { "decade": "1960s", "agriculture": 125, "manufacturing": 81 },
+    { "decade": "1970s", "agriculture": 68, "manufacturing": 132 }
+  ]
+}

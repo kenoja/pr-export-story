@@ -92,7 +92,7 @@ This is the **only** allowed source of historical facts for the website copy. Ev
 ### B11 · 1962 → 2012 · market · The last tuna cannery in Mayagüez
 - **Fact:** Bumble Bee opened its Mayagüez tuna cannery in 1962. It employed about 325 people at its height. In October 2011 it cut 120 jobs, citing overseas competition with lower labor costs. It closed about 50 years after opening, leaving about 260 people jobless. Western Puerto Rico was once a major tuna-packing hub.
 - **Source:** News is my Business: https://newsismybusiness.com/es/bumble-bee-closing-mayaguez-plant-after-40-years-leaving-200-jobless
-- **Status:** VERIFY the closing year. The article implies 2012 but doesn't print the year, so confirm it with a second source or write "about 50 years after opening".
+- **Status:** verified 7 Oct 2026 (was VERIFY): News is my Business article dated 1 May 2012 reports the plant closing, effective 30 June (2012), leaving about 260 jobless; in October 2011 it had cut 120 jobs; about 325 employed at its height.
 - **Data hook:** HS 1604 (prepared or preserved fish). Check its trajectory in the data. Only call it "disappeared" if the data says so.
 - **Draft card:** "The west coast used to smell of tuna. Bumble Bee's Mayagüez cannery opened in 1962 and closed about half a century later, unable to compete with cheaper overseas plants."
 
@@ -115,14 +115,14 @@ This is the **only** allowed source of historical facts for the website copy. Ev
 ### B14 · 2017-09-20 · event · Hurricane Maria
 - **Fact:** Puerto Rico has more than 100 drug and medical-device manufacturers, and the storm damaged many of them. According to the FDA, the island produces about $40 billion in pharmaceuticals for the U.S. market, "more than any other state or territory". Baxter's three plants shut temporarily. Baxter makes most of the U.S. market's IV "minibags" there, and it limited hospitals to 50% of their usual orders. The FDA allowed imports from Baxter plants in Ireland, Australia, Canada, Mexico and England.
 - **Source:** NPR (15 Nov 2017): https://www.npr.org/sections/health-shots/2017/11/15/564203110/hurricane-damage-to-manufacturers-in-puerto-rico-affects-mainland-hospitals-too
-- **Status:** facts verified. **VERIFY the landfall date** (20 Sep 2017) with NOAA or Wikipedia before printing it.
+- **Status:** verified. Landfall date verified 7 Oct 2026 (was VERIFY): Wikipedia "Hurricane Maria" — landfall near Yabucoa on Wednesday 20 September 2017, high-end Category 4: https://en.wikipedia.org/wiki/Hurricane_Maria
 - **Data hook:** G1 monthly view, Sep 2017 to Mar 2018. Describe what the monthly data actually shows. If there is no visible dip, say "the annual numbers barely flinched, but hospitals on the mainland felt it".
 - **Draft card:** "When Maria hit, U.S. hospitals felt it within weeks. Baxter's Puerto Rico plants make most of the small IV bags American hospitals use. With the plants on generators, orders were rationed to half."
 
 ### B15 · 2017-12 · law · The 2017 tax reform makes Puerto Rico "foreign"
 - **Fact:** Under the 2017 Tax Cuts and Jobs Act, Puerto Rico is treated as a foreign jurisdiction for U.S. tax purposes. That exposes U.S. companies' Puerto Rican subsidiaries to the new GILTI tax. Before the Act, such income faced a 4% Puerto Rican tax, with U.S. tax due only on distribution. The island now competes with Ireland and Singapore rather than with U.S. states. Amgen chose Rhode Island for a $165 million plant, citing the lower effective tax rate.
 - **Source:** The American Prospect (28 Jun 2018): https://prospect.org/2018/06/28/tax-cut-sacks-puerto-rico/
-- **Status:** verified. VERIFY the signing date (22 Dec 2017) before printing an exact day, or print only "December 2017".
+- **Status:** verified. Signing date verified 7 Oct 2026 (was VERIFY): Wikipedia "Tax Cuts and Jobs Act of 2017" — signed 22 December 2017: https://en.wikipedia.org/wiki/Tax_Cuts_and_Jobs_Act_of_2017
 - **Data hook:** peer comparison (Ireland, Singapore) in the explorer and chapter C10. No causal claim from the export line.
 - **Draft card:** "In December 2017, a U.S. tax reform quietly reclassified Puerto Rico. For tax purposes it now counts as foreign, putting the island in direct competition with Ireland and Singapore."
 
@@ -185,6 +185,13 @@ This is the **only** allowed source of historical facts for the website copy. Ev
 - **Status:** verified on 7 Oct 2026
 - **Data hook:** G6 waffle (100 squares).
 
+### B25 · 1920 · law · The Jones Act and the route to the mainland
+- **Fact:** Section 27 of the Merchant Marine Act of 1920 (the "Jones Act") requires that maritime transport of cargo between points in the United States be carried by vessels that are (1) owned by U.S. citizens and registered in the United States, (2) built in the United States, and (3) operated with predominantly U.S.-citizen crews. It applies to Puerto Rico. Cargo moving between Puerto Rico and foreign destinations is carried by numerous foreign-flag vessels. GAO said the effects of changing the Act for Puerto Rico are highly uncertain and made no recommendations.
+- **Source:** GAO-13-260, "Puerto Rico: Characteristics of the Island's Maritime Trade and Potential Effects of Modifying the Jones Act" (March 2013): https://www.gao.gov/products/gao-13-260
+- **Status:** verified 8 Oct 2026 (GAO product page; was in the "Do NOT use unless verified" list). Use only the rule and the foreign-flag fact; do not repeat shippers' claims about freight rates (GAO found no data to verify them).
+- **Data hook:** none. It explains why the route to the mainland is different from the route abroad; the data cannot show its effect.
+- **Draft card:** "Goods that sail between Puerto Rico and the mainland fall under the Jones Act of 1920: ships must be U.S.-built, U.S.-owned and mostly U.S.-crewed. Cargo to foreign ports can travel on foreign-flag ships."
+
 ## Chapter C11: Next door in the Product Space
 
 ### B23 · 2022 · law/policy · The government's own priority list
@@ -205,7 +212,7 @@ This is the **only** allowed source of historical facts for the website copy. Ev
 ---
 
 ## Do NOT use unless verified first (drop if you can't verify)
-- **Jones Act (Merchant Marine Act of 1920):** shipping between U.S. ports, including PR ↔ mainland, must use U.S.-built, U.S.-flagged, U.S.-crewed ships. Only use it with an official source (for example a GAO report). Otherwise drop it.
+- **Jones Act (Merchant Marine Act of 1920):** now verified with a GAO report and used as beat B25. (Kept here as a reminder: use only what GAO states.)
 - **Microsoft anecdote:** under Section 936, Microsoft counted software copied onto discs in PR as island profit while employing fewer than 200 workers. This comes from Wikipedia "Manufacturing in Puerto Rico" (secondary). Only use it after finding the original source.
 - **"Largest U.S. exporter of medical supplies":** unverified. Don't use it.
 - **"Medicine cabinet of the U.S.":** a common nickname, not a fact. It's fine as a chapter metaphor, but never present it as a statistic.

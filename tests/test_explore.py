@@ -1,4 +1,4 @@
-"""Tests for scripts/03_explore.py. Each test states WHY the behaviour matters.
+"""Tests for the analysis functions in scripts/transform.py. Each test states WHY the behaviour matters.
 Run: python -m pytest tests -q
 """
 import importlib.util
@@ -8,7 +8,7 @@ import pandas as pd
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-spec = importlib.util.spec_from_file_location("explore", ROOT / "scripts" / "03_explore.py")
+spec = importlib.util.spec_from_file_location("explore", ROOT / "scripts" / "transform.py")
 ex = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ex)
 

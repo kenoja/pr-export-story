@@ -1,0 +1,115 @@
+{
+  "title": "Puerto Rico's export story",
+  "brand": "Puerto Rico exports",
+  "nav": [
+    {
+      "id": "story",
+      "label": "Story",
+      "short": "Story"
+    },
+    {
+      "id": "explore",
+      "label": "Explore",
+      "short": "Explore"
+    },
+    {
+      "id": "data",
+      "label": "About the data",
+      "short": "Data"
+    },
+    {
+      "id": "project",
+      "label": "About the project",
+      "short": "Project"
+    }
+  ],
+  "skipLink": "Skip to content",
+  "footer": {
+    "prototype": "Prototype, October 2026. A student project of Data Wise (University of Groningen) with Northeastern University and V2A (San Juan). Numbers and texts may change.",
+    "sources": "Sources: IEPR (Puerto Rico Institute of Statistics); U.S. Census Bureau; Atlas of Economic Complexity (Harvard Growth Lab). See About the data for definitions and limits."
+  },
+  "notAvailable": "Data not available yet",
+  "sections": {
+    "story": {
+      "heading": "The story"
+    },
+    "explore": {
+      "heading": "Explore the products"
+    },
+    "data": {
+      "heading": "About the data"
+    },
+    "project": {
+      "heading": "About the project"
+    }
+  },
+  "story": {
+    "loading": "Loading the story…",
+    "footnoteLabel": "What the data shows, and what it can't",
+    "chapterNav": "Chapters",
+    "timelineLabel": "History of events (click one to open it)",
+    "timelineHeading": "A timeline of laws and events",
+    "cards": "Event cards",
+    "openCard": "Open card",
+    "close": "Close",
+    "howToSee": "How you can see it",
+    "sources": "Sources",
+    "step": "Step"
+  },
+  "badges": {
+    "law": "Law",
+    "event": "Event",
+    "market": "Market",
+    "data": "Data",
+    "context": "Context"
+  },
+  "explore": {
+    "intro": "Pick any product. See what Puerto Rico sold, how complex it is, where it went and what sits next to it.",
+    "searchLabel": "Search products by name, everyday word or HS code",
+    "searchPlaceholder": "Try insulin, rum, vaccines or 3002",
+    "noResults": "No product found",
+    "matchedAlias": "matches your word",
+    "start": "Or start with one of Puerto Rico's best-known products:",
+    "neighbours": "Neighbours in the Product Space",
+    "neighboursNote": "Products often exported by the same countries. These are possibilities to investigate, not recommendations.",
+    "exportsIt": "Puerto Rico exports this",
+    "notExported": "Not exported above $100,000",
+    "peers": "Peer economies",
+    "regional": "regional neighbour",
+    "noPeers": "No peer data for this product (we only compare products Puerto Rico exports above $10 million).",
+    "latest": "Latest foreign exports",
+    "status": "Since the first year",
+    "sector": "Sector",
+    "back": "Back to the map",
+    "loading": "Loading the explorer…",
+    "hs4": "HS code",
+    "mapHint": "Click a dot to open that product.",
+    "statusLabels": {
+      "grew": "Grew",
+      "declined": "Declined",
+      "disappeared": "Disappeared",
+      "new": "New",
+      "stable": "Stable",
+      "transient": "Came and went"
+    },
+    "inside": "Inside this product",
+    "insideNote": "Largest 6-digit sub-products by foreign exports in {hs6_year}, and their share of the 4-digit total. Source: Census.",
+    "insulin": "Insulin (code 300431) has no value in the foreign-export data for {hs6_year}. It is part of the packaged medicines above, and any shipments to the U.S. mainland are not in this data."
+  },
+  "present": {
+    "label": "Presentation mode",
+    "prev": "Previous",
+    "next": "Next",
+    "exit": "Exit (Esc)",
+    "counter": "Step {n} of {total}",
+    "hint": "Arrow keys or Space to move, Esc to leave."
+  },
+  "lang": {
+    "label": "Language",
+    "en": "EN",
+    "es": "ES",
+    "enFull": "English",
+    "esFull": "Español",
+    "esBanner": "Versión en español en preparación. Por ahora los textos siguen en inglés."
+  }
+}

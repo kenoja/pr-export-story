@@ -1,0 +1,127 @@
+{
+  "ui": {
+    "showData": "Show data",
+    "hideData": "Hide data",
+    "notAvailable": "Data not available yet",
+    "loading": "Loading…",
+    "reason": "Reason",
+    "year": "Year",
+    "product": "Product"
+  },
+  "G1": {
+    "title": "Goods leaving Puerto Rico",
+    "source": "Source: Puerto Rico Institute of Statistics (IEPR), external trade of goods.",
+    "definition": "iepr",
+    "aria": "Line chart of Puerto Rico's yearly or monthly exports of goods, in US dollars.",
+    "annual": "Yearly",
+    "monthly": "Monthly",
+    "partial": "Partial year",
+    "census": "Foreign countries only (Census)",
+    "paradox1": "Plants: down 34% (1995–2017, NBER)",
+    "paradox2": "Exports: at their peak",
+    "before": "before our data",
+    "partialNote": "Months so far"
+  },
+  "G2": {
+    "title": "What Puerto Rico sells to foreign countries, by sector",
+    "source": "Source: U.S. Census Bureau (state exports); sectors from the Atlas of Economic Complexity.",
+    "definition": "census",
+    "aria": "Stacked area chart of Puerto Rico's exports to foreign countries by product sector.",
+    "absolute": "Dollars",
+    "share": "Share"
+  },
+  "G3": {
+    "title": "Every product is a dot",
+    "source": "Source: U.S. Census Bureau (state exports), HS 4-digit products above $100,000 a year.",
+    "definition": "census",
+    "aria": "Dot chart of every product Puerto Rico sold to foreign countries, coloured by what happened to it.",
+    "grew": "Grew",
+    "declined": "Declined",
+    "disappeared": "Disappeared",
+    "new": "New",
+    "stable": "Stable",
+    "transient": "Came and went",
+    "axis": "Highest yearly value, log scale",
+    "hint": "Click a dot to explore it"
+  },
+  "G4": {
+    "title": "The biggest products over time",
+    "source": "Source: U.S. Census Bureau (state exports). Dashed lines continue at the last value for products that disappeared.",
+    "definition": "census",
+    "aria": "Line chart of the 15 largest products Puerto Rico sells to foreign countries.",
+    "hint": "Click a line to explore that product. Dashed orange lines: products that disappeared."
+  },
+  "G5": {
+    "title": "Jobs: fields and factories",
+    "source": "Source: Wikipedia, \"Operation Bootstrap\", compiled from historical statistics. Thousands of jobs by decade.",
+    "definition": "none",
+    "aria": "Grouped bar chart of jobs in fishing and agriculture against manufacturing, by decade from the 1940s to the 1970s.",
+    "agriculture": "Fishing and agriculture",
+    "manufacturing": "Manufacturing",
+    "unit": "thousand jobs"
+  },
+  "G6": {
+    "title": "Where the shipments go",
+    "source": "Source: IEPR, Exhibit 10 (exports by destination), all outbound shipments.",
+    "definition": "iepr",
+    "aria": "Grid of 100 squares showing the share of Puerto Rico's outbound shipments that go to foreign countries and to the U.S. mainland.",
+    "foreign": "Foreign countries",
+    "mainland": "U.S. mainland",
+    "squares": "Each square is one dollar in every 100.",
+    "note": "of every 100 dollars went to",
+    "unit": "squares"
+  },
+  "G7": {
+    "title": "Where one product goes",
+    "source": "Source: U.S. Census Bureau (state exports), foreign destinations. The all-shipments view uses IEPR Exhibit 10.",
+    "definition": "census",
+    "aria": "Bar chart of the top five foreign destinations for one product.",
+    "empty": "No destination detail for this product in this year.",
+    "hint": "Top five foreign destinations, in US dollars.",
+    "scopeProduct": "One product (foreign only)",
+    "scopeAll": "All shipments (incl. U.S. mainland)",
+    "allTitle": "Where all shipments go",
+    "allHint": "Top destinations of all outbound shipments, in US dollars. The U.S. mainland is the biggest by far.",
+    "viewBars": "Bars",
+    "viewMap": "Map",
+    "year": "Year",
+    "mapHint": "Lines run from Puerto Rico to each of the top ten destinations. Width shows value."
+  },
+  "G8": {
+    "title": "Product complexity and Puerto Rico's exports",
+    "source": "Sources: Atlas of Economic Complexity (PCI, world trade); U.S. Census Bureau (Puerto Rico exports).",
+    "definition": "census",
+    "aria": "Scatter plot of product complexity against Puerto Rico's exports to foreign countries.",
+    "x": "Product complexity (PCI)",
+    "y": "Puerto Rico exports, US dollars (log scale)",
+    "indexTitle": "Puerto Rico and the world, indexed to 100",
+    "indexPr": "Puerto Rico",
+    "indexWorld": "World"
+  },
+  "G9": {
+    "title": "The Product Space",
+    "source": "Sources: Atlas of Economic Complexity (layout, links); U.S. Census Bureau (Puerto Rico exports).",
+    "definition": "census",
+    "aria": "Map of related products. Dots are products; Puerto Rico's exports are teal and larger, filled when its share beats the world's.",
+    "reset": "Reset view",
+    "year": "Year",
+    "neighbours": "Neighbours",
+    "legend_filled": "Puerto Rico exports it, share above the world's (RCA ≥ 1)",
+    "legend_hollow": "Puerto Rico exports it, share below the world's",
+    "legend_other": "Other goods in the Atlas",
+    "hint": "Ctrl + scroll or pinch to zoom, drag to move, click a dot to open it.",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out"
+  },
+  "G10": {
+    "title": "One product in detail",
+    "source": "Sources: U.S. Census Bureau; Atlas of Economic Complexity.",
+    "definition": "census",
+    "aria": "Five small charts about one product: exports, complexity rank, Puerto Rico against the world, destinations and peer economies.",
+    "a": "Puerto Rico exports by year",
+    "b": "Complexity rank over time",
+    "c": "Puerto Rico against the world (indexed)",
+    "d": "Top destinations",
+    "e": "Peer economies: advantage (RCA)"
+  }
+}

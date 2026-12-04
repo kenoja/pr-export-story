@@ -1,0 +1,454 @@
+[
+ {
+  "id": "B12",
+  "date": "Since 1917",
+  "year": 1917,
+  "type": "law",
+  "chapter": "c5",
+  "title": "Rum: the export that never left",
+  "text": "A U.S. tax rule dating back to 1917 sends most of the federal rum excise tax back to Puerto Rico's treasury: about $449 million in fiscal 2011 (CRS figure for 2011, not today).",
+  "how_to_see": "Spirits (code 2208) are about ${hs2208_latest_m} million a year in foreign exports. Shipments to the U.S. mainland are not in this data.",
+  "sources": [
+   {
+    "label": "CRS report R41028",
+    "url": "https://www.everycrsreport.com/reports/R41028.html"
+   }
+  ],
+  "status": "verified"
+ },
+ {
+  "id": "B25",
+  "date": "1920",
+  "year": 1920,
+  "type": "law",
+  "chapter": "c9",
+  "title": "The Jones Act and the mainland route",
+  "text": "Cargo that sails between two U.S. points, such as Puerto Rico and the mainland, falls under the Jones Act of 1920. Ships must be owned by U.S. citizens, built in the U.S. and mostly crewed by U.S. citizens. Cargo to foreign countries travels on many foreign-flag ships (GAO, 2013).",
+  "how_to_see": "This is a rule about the route. Our data cannot show what it does to exports.",
+  "sources": [
+   {
+    "label": "GAO-13-260, March 2013",
+    "url": "https://www.gao.gov/products/gao-13-260"
+   }
+  ],
+  "status": "verified"
+ },
+ {
+  "id": "B01",
+  "date": "1940",
+  "year": 1940,
+  "type": "context",
+  "chapter": "c1",
+  "title": "A sugar economy",
+  "text": "In 1940, Puerto Rico ran on sugar. Of 516,730 jobs, almost half were in agriculture, and 124,076 people worked on sugarcane farms alone.",
+  "how_to_see": "First bar group of the jobs chart: farm jobs far outnumber factory jobs.",
+  "sources": [
+   {
+    "label": "Wikipedia, Operation Bootstrap",
+    "url": "https://en.wikipedia.org/wiki/Operation_Bootstrap"
+   }
+  ],
+  "status": "verified"
+ },
+ {
+  "id": "B03",
+  "date": "1940s–1970s",
+  "year": 1940,
+  "type": "data",
+  "chapter": "c1",
+  "title": "Jobs move from fields to factories",
+  "text": "In the 1940s farms and fishing employed about 230,000 people and factories about 56,000. By the 1970s it was the other way round: 68,000 on farms, 132,000 in factories.",
+  "how_to_see": "Grouped bars by decade. Source: Wikipedia, compiled from historical statistics.",
+  "sources": [
+   {
+    "label": "Wikipedia, Operation Bootstrap (table)",
+    "url": "https://en.wikipedia.org/wiki/Operation_Bootstrap"
+   }
+  ],
+  "status": "verified"
+ },
+ {
+  "id": "B02",
+  "date": "May 1947",
+  "year": 1947,
+  "type": "law",
+  "chapter": "c1",
+  "title": "The Industrial Incentives Act",
+  "text": "In May 1947 the legislature passed the Industrial Incentives Act. Qualifying businesses got a ten-year exemption from many taxes. The pitch: build your factory here and pay almost no taxes. The program became known as Operation Bootstrap.",
+  "how_to_see": "The jobs chart shows factory jobs overtaking farm jobs by the 1970s.",
+  "sources": [
+   {
+    "label": "Wikipedia, Operation Bootstrap",
+    "url": "https://en.wikipedia.org/wiki/Operation_Bootstrap"
+   }
+  ],
+  "status": "verified"
+ },
+ {
+  "id": "B04",
+  "date": "1952–2003",
+  "year": 1952,
+  "type": "market",
+  "chapter": "c1",
+  "title": "The end of sugar",
+  "text": "Island sugar production peaked in 1952. Central Roig closed in 1998, and Central Coloso, the last operating sugarcane refinery, stopped in 2003. Most mills had already closed by the 1980s.",
+  "how_to_see": "Cane sugar (code 1701) never tops ${hs1701_peak_m} million a year in our data, which starts in 2010.",
+  "sources": [
+   {
+    "label": "Wikipedia, Central Coloso",
+    "url": "https://en.wikipedia.org/wiki/Central_Coloso"
+   }
+  ],
+  "status": "verified"
+ },
+ {
+  "id": "B05",
+  "date": "1956–1982",
+  "year": 1956,
+  "type": "market",
+  "chapter": "c2",
+  "title": "CORCO and the petrochemical dream",
+  "text": "The Commonwealth Oil Refining Company opened in 1956 and became a major producer of toluene, benzene and xylene. After the 1973 oil embargo raised crude prices, it wound down from 1974 and shut in March 1982.",
+  "how_to_see": "Our data starts decades later, so this chapter cannot be seen in the charts.",
+  "sources": [
+   {
+    "label": "Wikipedia, Commonwealth Oil Refining Company",
+    "url": "https://en.wikipedia.org/wiki/Commonwealth_Oil_Refining_Company"
+   }
+  ],
+  "status": "verified"
+ },
+ {
+  "id": "B11",
+  "date": "1962–2012",
+  "year": 1962,
+  "type": "market",
+  "chapter": "c5",
+  "title": "The last tuna cannery in Mayagüez",
+  "text": "Bumble Bee opened its Mayagüez tuna cannery in 1962 and employed about 325 people at its height. After cutting 120 jobs in October 2011, it announced the closure in 2012, leaving about 260 people jobless.",
+  "how_to_see": "Prepared fish (code 1604) never tops ${hs1604_peak_m} million a year in foreign-export data, so the cannery's trade is not visible here.",
+  "sources": [
+   {
+    "label": "News is my Business, 1 May 2012",
+    "url": "https://newsismybusiness.com/es/bumble-bee-closing-mayaguez-plant-after-40-years-leaving-200-jobless"
+   }
+  ],
+  "status": "verified"
+ },
+ {
+  "id": "B06",
+  "date": "1976",
+  "year": 1976,
+  "type": "law",
+  "chapter": "c3",
+  "title": "Section 936",
+  "text": "The Tax Reform Act of 1976 created Section 936 of the U.S. tax code. U.S. manufacturers could avoid federal income tax on profits earned in territories like Puerto Rico. Drugmakers led the rush of manufacturers to the island.",
+  "how_to_see": "Our data starts later, but the export mix by sector shows the result: pharmaceuticals dominate.",
+  "sources": [
+   {
+    "label": "CNBC, 26 Sep 2017",
+    "url": "https://www.cnbc.com/2017/09/26/heres-how-an-obscure-tax-change-sank-puerto-ricos-economy.html"
+   },
+   {
+    "label": "CRS report RS20695",
+    "url": "https://www.everycrsreport.com/reports/RS20695.html"
+   }
+  ],
+  "status": "verified"
+ },
+ {
+  "id": "B08",
+  "date": "1995–2017",
+  "year": 1995,
+  "type": "data",
+  "chapter": "c4",
+  "title": "Plants closed, exports did not shrink",
+  "text": "Between 1995 and 2017 the number of pharmaceutical and medical-device plants in Puerto Rico fell 34%. About half of that decline is attributed to the Section 936 repeal. Yet export value peaked in 2016.",
+  "how_to_see": "The export line rises to its {iepr_peak_year} peak while the plant count fell.",
+  "sources": [
+   {
+    "label": "NBER Working Paper 29107",
+    "url": "https://nber.org/papers/w29107"
+   }
+  ],
+  "status": "verified"
+ },
+ {
+  "id": "B07",
+  "date": "1996–2006",
+  "year": 1996,
+  "type": "law",
+  "chapter": "c3",
+  "title": "Repeal and a ten-year goodbye",
+  "text": "The Small Business Job Protection Act of 1996 phased Section 936 out over ten years. The credit expired completely on 1 January 2006. A modified credit lived on under Section 30A.",
+  "how_to_see": "The 2006 marker on the export line: exports did not fall afterwards. They peaked in 2016.",
+  "sources": [
+   {
+    "label": "CRS report RS20695",
+    "url": "https://www.everycrsreport.com/reports/RS20695.html"
+   },
+   {
+    "label": "CNBC, 26 Sep 2017",
+    "url": "https://www.cnbc.com/2017/09/26/heres-how-an-obscure-tax-change-sank-puerto-ricos-economy.html"
+   }
+  ],
+  "status": "verified",
+  "month": "2006-01"
+ },
+ {
+  "id": "B17",
+  "date": "2003–2024",
+  "year": 2003,
+  "type": "data",
+  "chapter": "c7",
+  "title": "Biologics become the complex products",
+  "text": "The complexity score (PCI) of serums and vaccines rose from {pci_3002_2003} in 2003 to {pci_3002_latest} in {atlas_last_year}. World exports of these products grew {world_3002_growth_x} times. Packaged medicines rank {pci_rank_3004_latest} of {pci_n_latest}.",
+  "how_to_see": "See the complexity scatter and the indexed lines of Puerto Rico against the world.",
+  "sources": [
+   {
+    "label": "Atlas of Economic Complexity",
+    "url": "https://atlas.hks.harvard.edu/"
+   }
+  ],
+  "status": "verified"
+ },
+ {
+  "id": "B10",
+  "date": "2004–2017",
+  "year": 2004,
+  "type": "context",
+  "chapter": "c4",
+  "title": "People left too",
+  "text": "Puerto Rico's population fell from a peak of 3.8 million in 2004 to about 3.4 million in 2017, a decline of nearly 11%.",
+  "how_to_see": "Our data does not show population. This is context only.",
+  "sources": [
+   {
+    "label": "CNBC, 26 Sep 2017",
+    "url": "https://www.cnbc.com/2017/09/26/heres-how-an-obscure-tax-change-sank-puerto-ricos-economy.html"
+   }
+  ],
+  "status": "verified"
+ },
+ {
+  "id": "B13",
+  "date": "30 Jun 2016",
+  "year": 2016,
+  "type": "law",
+  "chapter": "c6",
+  "title": "PROMESA",
+  "text": "On 30 June 2016 President Obama signed PROMESA. It created the Financial Oversight and Management Board, which Puerto Ricans call la junta. In May 2017 the government filed for a bankruptcy-like restructuring.",
+  "how_to_see": "The marker sits at the 2016 export peak. The chart shows both happening in the same year, not a link.",
+  "sources": [
+   {
+    "label": "Wikipedia, PROMESA",
+    "url": "https://en.wikipedia.org/wiki/PROMESA"
+   }
+  ],
+  "status": "verified",
+  "month": "2016-06"
+ },
+ {
+  "id": "B14",
+  "date": "20 Sep 2017",
+  "year": 2017,
+  "type": "event",
+  "chapter": "c6",
+  "title": "Hurricane Maria",
+  "text": "Hurricane Maria made landfall on 20 September 2017. Baxter's Puerto Rico plants, which make most of the IV minibags U.S. hospitals use, shut temporarily. Hospitals were limited to half their usual orders.",
+  "how_to_see": "Look at the monthly line from September 2017 and judge for yourself what it shows.",
+  "sources": [
+   {
+    "label": "NPR, 15 Nov 2017",
+    "url": "https://www.npr.org/sections/health-shots/2017/11/15/564203110/hurricane-damage-to-manufacturers-in-puerto-rico-affects-mainland-hospitals-too"
+   },
+   {
+    "label": "Wikipedia, Hurricane Maria",
+    "url": "https://en.wikipedia.org/wiki/Hurricane_Maria"
+   }
+  ],
+  "status": "verified",
+  "month": "2017-09"
+ },
+ {
+  "id": "B15",
+  "date": "Dec 2017",
+  "year": 2017,
+  "type": "law",
+  "chapter": "c6",
+  "title": "The 2017 tax reform",
+  "text": "The Tax Cuts and Jobs Act, signed on 22 December 2017, treats Puerto Rico as a foreign jurisdiction for U.S. tax purposes. Its Puerto Rican subsidiaries became exposed to a new GILTI tax, and the island now competes with places like Ireland and Singapore.",
+  "how_to_see": "The export line cannot show a tax change. Compare peer economies in the explorer.",
+  "sources": [
+   {
+    "label": "The American Prospect, 28 Jun 2018",
+    "url": "https://prospect.org/2018/06/28/tax-cut-sacks-puerto-rico/"
+   },
+   {
+    "label": "Wikipedia, Tax Cuts and Jobs Act of 2017",
+    "url": "https://en.wikipedia.org/wiki/Tax_Cuts_and_Jobs_Act_of_2017"
+   }
+  ],
+  "status": "verified",
+  "month": "2017-12"
+ },
+ {
+  "id": "B16",
+  "date": "2019 and 2022",
+  "year": 2022,
+  "type": "law",
+  "chapter": "c6",
+  "title": "Puerto Rico rewrites its incentives",
+  "text": "Act 60-2019 consolidated earlier incentive laws. Act 52-2022 lets companies choose a 10.5% tax on industrial development income instead of the 4% excise tax on foreign corporations. The rate rises to 15% in some cases.",
+  "how_to_see": "The data cannot show the effect of a tax change. This is context only.",
+  "sources": [
+   {
+    "label": "EY Global Tax News, 8 Jul 2022",
+    "url": "https://globaltaxnews.ey.com/news/2022-5643-puerto-rico-enacts-legislation-allowing-companies-to-replace-4-percent-excise-tax-on-foreign-corporations-with-new-possibly-creditable-tax-on-industrial-development-income"
+   }
+  ],
+  "status": "verified"
+ },
+ {
+  "id": "B23",
+  "date": "2022",
+  "year": 2022,
+  "type": "law",
+  "chapter": "c11",
+  "title": "The government's own priority list",
+  "text": "The 2022 PRopósito framework of the economic development department names focus sectors: bioscience, aerospace, agro-industry, tourism, IT, local businesses and emerging sectors. Tourism and IT are services, not goods.",
+  "how_to_see": "Highlighted products are our own mapping, for illustration only.",
+  "sources": [
+   {
+    "label": "News is my Business",
+    "url": "https://newsismybusiness.com/ddec-unveils-economic-development-framework-for-puerto-rico/"
+   }
+  ],
+  "status": "verified"
+ },
+ {
+  "id": "B18",
+  "date": "2023",
+  "year": 2023,
+  "type": "data",
+  "chapter": "c7",
+  "title": "How concentrated the basket is",
+  "text": "The CNE estimates that pharmaceutical and chemical products are about 83% of Puerto Rico's exports, and three categories made up over 75% in 2023. Insulin has a 20.7% world market share. Our foreign-only numbers differ.",
+  "how_to_see": "Compare with the top-3 share computed from our own foreign export data.",
+  "sources": [
+   {
+    "label": "CNE economic complexity brief, Nov 2025",
+    "url": "https://grupocne.org/wp-content/uploads/2025/11/2025.11-Economic-Complexity-Brief.pdf"
+   }
+  ],
+  "status": "verified"
+ },
+ {
+  "id": "B24",
+  "date": "Latest",
+  "year": 2024,
+  "type": "data",
+  "chapter": "c11",
+  "title": "How to read the Product Space",
+  "text": "The map shows {ps_nodes} of {ps_goods} goods, with only the top links drawn. Related means often exported by the same countries. Packaged medicines sit near dairy machinery, because almost every kind of economy exports medicine.",
+  "how_to_see": "Zoom in and click a dot to see its neighbours.",
+  "sources": [
+   {
+    "label": "Atlas Dataverse",
+    "url": "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/FCDZBN"
+   }
+  ],
+  "status": "verified"
+ },
+ {
+  "id": "B09",
+  "date": "Context",
+  "year": 2025,
+  "type": "context",
+  "chapter": "c4",
+  "title": "Value is not the same as jobs",
+  "text": "Puerto Rico's economic statistics are known to be distorted by income shifting and transfer pricing, and in pharmaceuticals the distortions are amplified (CNE, 2025). A big export number does not necessarily mean big local production.",
+  "how_to_see": "Every chart on pharmaceutical exports should be read with this warning.",
+  "sources": [
+   {
+    "label": "CNE economic complexity brief, Nov 2025",
+    "url": "https://grupocne.org/wp-content/uploads/2025/11/2025.11-Economic-Complexity-Brief.pdf"
+   }
+  ],
+  "status": "verified"
+ },
+ {
+  "id": "B19",
+  "date": "25 Sep 2025",
+  "year": 2025,
+  "type": "law",
+  "chapter": "c8",
+  "title": "A 100% tariff on branded medicines",
+  "text": "On 25 September 2025 President Trump announced a 100% tariff on branded or patented pharmaceuticals from 1 October, unless the company is building a plant in America. Puerto Rico is inside U.S. customs territory (an interpretation).",
+  "how_to_see": "Look at the monthly line from 2024. The line alone cannot show what a tariff changed.",
+  "sources": [
+   {
+    "label": "Accounting Today / Bloomberg, 26 Sep 2025",
+    "url": "https://www.accountingtoday.com/articles/trump-plans-new-tariff-push-with-100-rate-on-patented-drugs"
+   }
+  ],
+  "status": "verified",
+  "month": "2025-09"
+ },
+ {
+  "id": "B20",
+  "date": "29 Oct 2025",
+  "year": 2025,
+  "type": "market",
+  "chapter": "c8",
+  "title": "Reshoring money arrives",
+  "text": "On 29 October 2025 Eli Lilly committed $1.2 billion to expand its Puerto Rico plants. The island's development secretary said companies had committed about $2.1 billion and 4,000 jobs in ten months.",
+  "how_to_see": "Any effect on exports is too recent to be in the data yet.",
+  "sources": [
+   {
+    "label": "Bloomberg Government, 29 Oct 2025",
+    "url": "https://news.bgov.com/health-law-and-business/eli-lilly-vows-1-2-billion-for-puerto-rico-in-reshoring-boom"
+   }
+  ],
+  "status": "verified",
+  "month": "2025-10"
+ },
+ {
+  "id": "B22",
+  "date": "Latest full year",
+  "year": 2025,
+  "type": "data",
+  "chapter": "c9",
+  "title": "Most shipments are not exports in world data",
+  "text": "Puerto Rico's total outbound shipments were about ${iepr_exports_latest_bn} billion in {iepr_latest_full_year}. About {not_foreign_share_latest_pct}% went to the U.S. mainland, which world trade data does not count as exports.",
+  "how_to_see": "One hundred squares: foreign destinations against the U.S. mainland.",
+  "sources": [
+   {
+    "label": "IEPR Exhibit 1",
+    "url": "http://apps.estadisticas.pr/iepr/Publicaciones/Proyectosespeciales/ComercioExterno/Resumen.aspx"
+   },
+   {
+    "label": "Census state exports",
+    "url": "https://www.census.gov/foreign-trade/statistics/state/origin_movement/exh2s_2512.pdf"
+   }
+  ],
+  "status": "verified"
+ },
+ {
+  "id": "B21",
+  "date": "10 Feb 2026",
+  "year": 2026,
+  "type": "context",
+  "chapter": "c8",
+  "title": "Slowing, not sinking",
+  "text": "At the Oversight Board's 2026 forecast symposium on 10 February, analysts expected flat or slightly positive growth and no recession. Manufacturing and professional services were described as completely flat.",
+  "how_to_see": "Compare with the latest months of the export line.",
+  "sources": [
+   {
+    "label": "Oversight Board (FOMB)",
+    "url": "https://oversightboard.pr.gov/slowing-not-sinking-what-puerto-ricos-economic-forecast-really-tells-us/"
+   }
+  ],
+  "status": "verified",
+  "month": "2026-02"
+ }
+]

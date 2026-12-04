@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puerto Rico Export Brief</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE: a research brief for a partner meeting, newspaper graphics desk, every number traceable
+   IDEA: an analyst's case file, findings first, then the evidence charts, then the working tables
+   PICTURE: the year-on-year drop chart, five shocks standing out, carries the first screen
+   COLOUR and TYPE: V2A palette (bahia blue, coral), Inter body, Georgia headings, white / deep navy
+   LAYOUT: sticky section links, findings + chart band, product case files, tables, overview, routes */
+:root {
+  --bg: #f5f6f4; --card: #ffffff; --fg: #1d2a33; --muted: #5f6b73; --line: #dde1e5;
+  --dark: #0D2145; --bahia: #1D4289; --celeste: #41B5E5; --orange: #FF8C6B; --rust: #BE6A50; --grey: #8b96a0;
+  --ok: #2f7d55; --warn: #a8641f; --reach: #6a4fa3;
+  --font: "Inter", Helvetica, Arial, sans-serif; --head: Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f1620; --card: #17212c; --fg: #e5ebf0; --muted: #9aa7b2; --line: #2a3644;
+  --dark: #8fb0e8; --bahia: #6f95e0; --celeste: #5cc4ee; --orange: #ff9b7e; --rust: #d98a70; --grey: #7d8a96;
+  --ok: #6fcf97; --warn: #f2b56b; --reach: #b9a2ec; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0f1620; --card: #17212c; --fg: #e5ebf0; --muted: #9aa7b2; --line: #2a3644;
+  --dark: #8fb0e8; --bahia: #6f95e0; --celeste: #5cc4ee; --orange: #ff9b7e; --rust: #d98a70; --grey: #7d8a96;
+  --ok: #6fcf97; --warn: #f2b56b; --reach: #b9a2ec; color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 64px; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15.5px/1.55 var(--font); overflow-x: clip; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 max(16px, 3vw); }
+header.top { padding: 30px 0 10px; }
+h1 { font: 400 clamp(28px, 4vw, 40px)/1.1 var(--head); margin: 0 0 8px; text-wrap: balance; }
+h2 { font: 400 clamp(22px, 2.6vw, 28px)/1.2 var(--head); margin: 0 0 6px; text-wrap: balance; }
+h3 { font: 600 16px/1.35 var(--font); margin: 0; }
+p { margin: 0; }
+.lede { color: var(--muted); max-width: 80ch; }
+nav.links { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+nav.links .wrap { display: flex; gap: 4px 18px; overflow-x: auto; padding-block: 10px; font-size: 14px; }
+nav.links a { color: var(--fg); text-decoration: none; white-space: nowrap; flex: none; padding: 4px 0; }
+nav.links a:hover { color: var(--bahia); text-decoration: underline; }
+section.band { padding: 34px 0 10px; display: grid; gap: 16px; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+#g-top table, #g-spec table { font-size: 12.5px; } #g-top th, #g-top td, #g-spec th, #g-spec td { padding: 5px 6px; }
+@media (max-width: 900px) { .grid2, .grid3 { grid-template-columns: 1fr; } }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: grid; gap: 8px; align-content: start; }
+.card.wide { grid-column: 1 / -1; }
+.note { color: var(--muted); font-size: 13.5px; max-width: 90ch; }
+.chart { width: 100%; height: 320px; }
+.chart.tall { height: 400px; }
+.tag { display: inline-block; font: 600 11.5px var(--font); padding: 2px 8px; border-radius: 99px; border: 1px solid currentColor; white-space: nowrap; vertical-align: 1px; }
+.tag.ok { color: var(--ok); } .tag.warn { color: var(--warn); } .tag.reach { color: var(--reach); } .tag.na { color: var(--muted); }
+ol.plots { margin: 0; padding-left: 22px; display: grid; gap: 8px; }
+ol.plots a { color: var(--bahia); }
+.finding { display: grid; gap: 4px; padding: 12px 0; border-top: 1px solid var(--line); }
+.finding:first-child { border-top: 0; padding-top: 0; }
+.finding .num { font: 600 22px var(--font); font-variant-numeric: tabular-nums; }
+/* product case file */
+.pick { display: flex; flex-wrap: wrap; gap: 8px; }
+.pick button { font: 500 14px var(--font); color: var(--fg); background: var(--card); border: 1px solid var(--line); border-radius: 99px; padding: 8px 14px; min-height: 40px; cursor: pointer; }
+.pick button[aria-pressed="true"] { background: var(--bahia); border-color: var(--bahia); color: #fff; }
+.pick button:focus-visible, select:focus-visible { outline: 2px solid var(--celeste); outline-offset: 2px; }
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 760px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.kpi { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; display: grid; gap: 1px; }
+.kpi b { font: 600 clamp(18px, 2.4vw, 24px) var(--font); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.kpi span { font-size: 12.5px; color: var(--muted); }
+.step { font: 600 12px var(--font); color: var(--muted); }
+.interp { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 900px) { .interp { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .interp { grid-template-columns: 1fr; } }
+.interp ul { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 5px; font-size: 14px; }
+.placeholder { border: 1px dashed var(--line); border-radius: 8px; padding: 14px; color: var(--muted); font-size: 14px; }
+/* tables */
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+th { font-weight: 600; color: var(--muted); font-size: 12.5px; background: var(--card); }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+select { font: inherit; font-size: 16px; color: var(--fg); background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; max-width: 100%; }
+.multiples { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 900px) { .multiples { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.mini { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px 2px; }
+.mini h3 { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mini .meta { font-size: 12px; color: var(--muted); }
+.mini .spark { height: 90px; }
+.mapgrid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: 14px; }
+@media (max-width: 900px) { .mapgrid { grid-template-columns: 1fr; } }
+.controls { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; font-size: 14px; color: var(--muted); }
+.controls label { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+input[type=range] { width: min(320px, 70vw); accent-color: var(--bahia); }
+.toplist { margin: 6px 0 0; padding-left: 22px; font-size: 13.5px; display: grid; gap: 3px; }
+.toplist span { color: var(--muted); float: right; font-variant-numeric: tabular-nums; }
+iframe.routes { width: 100%; height: 1180px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+footer { color: var(--muted); font-size: 13px; padding: 30px 0 50px; display: grid; gap: 6px; }
+@media (max-width: 600px) {
+  .stack thead { display: none; } .stack tr { display: grid; padding-block: 10px; border-bottom: 1px solid var(--line); }
+  .stack td { display: flow-root; border: 0; padding: 3px 0 3px 8.5em; }
+  .stack td::before { content: attr(data-l); float: left; width: 8em; margin-left: -8.5em; color: var(--muted); font-size: 12px; }
+  .stack td.n { text-align: left; } .stack td:empty { display: none; }
+  iframe.routes { height: 1500px; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top wrap">
+  <h1>Five shocks, three collapses, one swap: what Puerto Rico's export data shows</h1>
+  <p class="lede">Meeting brief for the partner meeting. Every number on this page is computed from our two datasets (pr_exports.csv, 1995 to 2024 with PCI and RCA, and pr_exports_by_country.csv, 1989 to 2025). Labels say how strong each claim is: <span class="tag ok">Evidence</span> the data shows it, <span class="tag warn">Check</span> the data shows it but the cause may be technical, <span class="tag reach">Reach</span> a plausible explanation the data cannot prove, <span class="tag na">Not checked</span> our data cannot test it.</p>
+</header>
+<nav class="links" aria-label="Sections"><div class="wrap">
+  <a href="#brief">Brief</a><a href="#dropoffs">Drop-offs</a><a href="#products">Product stories</a><a href="#combos">Story combinations</a><a href="#tables">Checked tables</a><a href="#questions">Questions</a><a href="#overview">Overview charts</a><a href="#map">Map</a><a href="#routes">Routes</a>
+</div></nav>
+
+<main class="wrap">
+<section class="band" id="brief">
+  <div class="grid2">
+    <div class="card">
+      <h2>The clearest drop-offs</h2>
+      <div id="findings"></div>
+    </div>
+    <div class="card">
+      <h2>Plots to look at, in this order</h2>
+      <ol class="plots">
+        <li><a href="#dropoffs">Year-on-year change</a>: five shocks stand out (2011, 2017, 2020, 2024, foreign 2025). Sets up the timeline.</li>
+        <li><a href="#dropoffs">What fell in each shock</a> (pick 2011, 2017, 2020): every shock is pharma. Shows how concentrated the economy is.</li>
+        <li><a href="#products" data-story="fish">Prepared fish</a>: the cleanest loss with a dated event ($140.7M in 2011 to $0.44M in 2013).</li>
+        <li><a href="#products" data-story="fruit">Fruit</a>: answers the partner's question with data, the world market grew 14 times while Puerto Rico's exports halved.</li>
+        <li><a href="#products" data-story="meddev">Medical devices</a>: the established high-complexity strength (RCA 9.6, PCI in the top quarter).</li>
+        <li><a href="#products" data-story="chocolate">Chocolate</a>: 16 times growth, still no specialization (RCA 0.22).</li>
+        <li><a href="#products" data-story="pharma">Medicaments vs vaccines</a>: the 2012 to 2013 swap, our main question for the CNE analyst.</li>
+        <li><a href="#products" data-story="meddev">Step 5 for medical devices vs fruit</a>: relatedness ranks medical devices above 99% of products, fruit and fish only above 42%. The product space points where Puerto Rico already is: pharma and medical.</li>
+        <li><a href="#routes">Routes</a> with Serums and vaccines: where the money goes (41% to the Netherlands in 2024).</li>
+      </ol>
+      <p class="note">Do not build a story on 2002 to 2003: foreign exports jump 57% exactly where our source changes from Census files to IEPR, and the overlap cannot be checked (IEPR 2002 covers half a year).</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="dropoffs">
+  <h2>Drop-offs: when exports fell, and what fell</h2>
+  <div class="grid2">
+    <div class="card wide">
+      <h3>Year-on-year change in exports, US$ billions</h3>
+      <p class="note">Bars below zero are drops. The grey band marks the Census years before IEPR; the 2003 bar is the source switch, not a real change. U.S. mainland shipments start in 1995; 2025 has no PCI but full trade data.</p>
+      <div class="chart tall" id="c-yoy"></div>
+    </div>
+    <div class="card wide">
+      <div class="controls">
+        <label>Year <select id="d-year"></select></label>
+        <label>Destination <select id="d-dest"><option value="total">All destinations</option><option value="foreign">Foreign only</option></select></label>
+      </div>
+      <h3 id="d-title"></h3>
+      <div class="chart" id="c-drivers"></div>
+      <p class="note">Products with the largest change against the year before. A large fall in one product next to a similar rise in a related product (2009, 2011, 2013) can be a code change rather than a real loss.</p>
+    </div>
+    <div class="card wide">
+      <h3>Products that collapsed: peak of at least $100M, 2024 below 20% of the peak</h3>
+      <div class="scroll"><table class="stack" id="t-collapse"><thead><tr><th>Product</th><th>HS</th><th class="n">Peak</th><th class="n">Peak year</th><th class="n">2024</th><th class="n">2025</th><th>Reading</th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="products">
+  <h2>Product stories: the partner's six steps for each candidate</h2>
+  <p class="lede">Same charts for every product. Groups (9018 + 9021, 3004 + 2937, cocoa) add values; their RCA is the group's RCA and their PCI is value weighted. Pick a product:</p>
+  <div class="pick" id="pick" role="group" aria-label="Product"></div>
+  <div class="card">
+    <h2 id="p-title"></h2>
+    <p class="note" id="p-q"></p>
+    <div class="kpis" id="p-kpis"></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><span class="step">Step 1. Export pattern</span><h3>Exports by destination group, US$ millions</h3><div class="chart" id="c-p-exp"></div></div>
+    <div class="card"><span class="step">Step 1. Where it goes</span><h3>Foreign buyers, US$ millions</h3><div class="chart" id="c-p-dest"></div></div>
+    <div class="card"><span class="step">Step 2. PCI</span><h3>Complexity and its rank among all products</h3><div class="chart" id="c-p-pci"></div><p class="note">PCI describes the product in world trade, not Puerto Rico's ability to make it. Percentile: share of all products that are less complex that year.</p></div>
+    <div class="card"><span class="step">Step 3. RCA</span><h3>Specialization (RCA, log scale; above 1 = specialized)</h3><div class="chart" id="c-p-rca"></div><p class="note">Total RCA counts U.S. mainland shipments (matches the partner's figures); foreign RCA counts only foreign buyers, as world trade statistics do.</p></div>
+    <div class="card wide"><span class="step">Step 4. Global comparison</span><h3 id="g-title">Puerto Rico's place among the world's exporters</h3>
+      <div class="grid3"><div class="chart" id="c-p-rank" style="grid-column: span 1"></div><div id="g-top"></div><div id="g-spec"></div></div>
+      <p class="note" id="p-step4">Rank: Puerto Rico's exports (including shipments to the U.S. mainland, as in total RCA) placed among every country's exports in the Atlas. The Atlas figure for the United States already includes Puerto Rico's foreign exports, so the U.S. is slightly overstated. Specialists: countries with the highest RCA among those exporting at least $10M.</p></div>
+    <div class="card wide"><span class="step">Step 5. Product neighbours</span><h3 id="n-title"></h3><div id="p-step5"></div>
+      <p class="note">Proximity (0 to 1): how often the world's exporters are specialized in both products (Hidalgo et al. 2007), computed by us from the Atlas RCA of 162 countries with at least $1B of exports in 2022. One year only, so some links are noise (maps, railway vehicles); the Atlas's own product space averages several years. Relatedness: the share of a product's links that lead to products Puerto Rico exports with RCA at least 1. A close neighbour shows a possibility worth investigating, not that an industry would be viable.</p></div>
+    <div class="card wide"><span class="step">Step 6. Interpretation</span><div class="interp" id="p-interp"></div></div>
+  </div>
+</section>
+
+<section class="band" id="combos">
+  <h2>Three story combinations</h2>
+  <div class="grid3">
+    <div class="card"><h3>A. Lose, keep, try</h3><p>Prepared fish (a specialization that disappeared), medical devices (a complex strength that held), chocolate (a small export growing without specialization).</p><p class="note">Covers decline, stability and opportunity with three different RCA paths: 12.7 to 0.01, 9.6 in 2024, 0.04 to 0.22. Each step of the partner's backbone gives a different answer, which is what makes the trio teach the tools.</p></div>
+    <div class="card"><h3>B. The pharma engine</h3><p>Packaged medicaments and hormones, serums and vaccines, antibiotics, sulfonamides.</p><p class="note">Explains concentration (top three products 77% of exports in 2024, 45% in 1995), the 2012 to 2013 swap, the largest collapse in the data (antibiotics $6.1B to $0.2B) and a single-buyer product (97% of foreign sulfonamides to the Netherlands). Needs the CNE analyst's view on transfer pricing before we publish values.</p></div>
+    <div class="card"><h3>C. Land and identity</h3><p>Coffee, rum and spirits, fruit.</p><p class="note">Small values, high recognition. Shows that dollars and specialization differ: fruit exports recovered but RCA did not (world market 14 times larger), rum keeps RCA near 1, coffee hit a record $5.0M in 2024 and fell to $1.9M in 2025.</p></div>
+  </div>
+  <p class="note">Our suggestion: A for the main storyline, one product from B as the pharma chapter, C as the closing chapter for local readers. To be decided with the partner.</p>
+</section>
+
+<section class="band" id="tables">
+  <h2>The partner's tables, checked against our data</h2>
+  <div class="card wide">
+    <h3>Candidate products</h3>
+    <div class="scroll"><table class="stack" id="t-cand"><thead><tr><th>Product (HS)</th><th>Partner's figure</th><th>Our check</th><th>What the data adds</th><th>Story strength</th></tr></thead><tbody></tbody></table></div>
+  </div>
+  <div class="card wide">
+    <h3>Historical events, policy changes and HS revisions</h3>
+    <p class="note">Policy facts checked against official or professional sources (linked below). The data column is computed from our datasets. A change around an event does not show the event caused it.</p>
+    <div class="scroll"><table class="stack" id="t-events"><thead><tr><th>Year</th><th>Event, as checked</th><th>What our data shows</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+  </div>
+</section>
+
+<section class="band" id="questions">
+  <h2>Open questions for the meeting</h2>
+  <div class="grid2">
+    <div class="card"><h3>For the CNE analyst</h3><ol class="plots" id="q-enrique"></ol></div>
+    <div class="card"><h3>For the partner and the team</h3><ol class="plots" id="q-tina"></ol></div>
+  </div>
+</section>
+
+<section class="band" id="overview">
+  <h2>Overview charts</h2>
+  <div class="grid2">
+    <div class="card wide"><h3>Total exports: U.S. mainland shipments and foreign exports, US$ billions</h3><div class="chart tall" id="c-volume"></div></div>
+    <div class="card"><h3>Sector shares of total exports</h3><div class="chart" id="c-sectors"></div></div>
+    <div class="card"><h3>Competitive products (RCA at least 1) and top three share</h3><div class="chart" id="c-conc"></div></div>
+    <div class="card"><h3>Export-weighted average PCI</h3><div class="chart" id="c-wpci"></div></div>
+    <div class="card"><h3>Share of export value per PCI band</h3><div class="chart" id="c-dist"></div></div>
+    <div class="card wide"><h3>Foreign exports by destination, US$ billions</h3><div class="chart tall" id="c-dest"></div></div>
+    <div class="card"><h3>Five largest products, US$ billions</h3><div class="chart" id="c-top"></div></div>
+    <div class="card"><h3>Biggest winners and losers, 1995 to 2024, US$ billions</h3><div class="chart" id="c-movers"></div></div>
+    <div class="card wide"><h3>Twelve largest products, each on its own scale (US$ billions)</h3><div class="multiples" id="multiples"></div></div>
+  </div>
+</section>
+
+<section class="band" id="map">
+  <h2>Where does a product go?</h2>
+  <div class="card">
+    <p class="note">Foreign exports by destination country. Shipments to the U.S. mainland are not on the map. Small places without a shape (Singapore, Hong Kong, Barbados, Aruba, together about 5% of value) are in the list but not on the map.</p>
+    <div class="controls"><label>Product or group <select id="m-sel"></select></label><label>Year <b id="m-year"></b> <input type="range" id="m-range" aria-label="Map year"></label></div>
+    <div class="mapgrid"><div class="chart tall" id="c-map"></div><div><div class="step" id="m-total"></div><ol class="toplist" id="m-list"></ol></div></div>
+  </div>
+</section>
+
+<section class="band" id="routes">
+  <h2>Routes over time</h2>
+  <p class="note">The animated routes page, unchanged. Choose a product, press Play.</p>
+  <iframe class="routes" src="routes.html" title="Animated export routes" loading="lazy"></iframe>
+</section>
+</main>
+
+<footer class="wrap">
+  <p><b>Sources.</b> Puerto Rico Institute of Statistics (IEPR, from 2003), U.S. Census Bureau export files and FT895 reports (1989 to 2002), Atlas of Economic Complexity, Harvard Growth Lab (world trade and PCI, 1995 to 2024). Policy checks: <a href="https://hacienda.pr.gov/node/548">Hacienda on Act 154 and Act 2-2013</a>, <a href="https://www.mcvpr.com/media/publication/242_Bill_741_Ammends_Excise_Tax_of_Act_154-2010.pdf">McV tax alert 2013</a>, <a href="https://globaltaxnews.ey.com/news/2022-5643-puerto-rico-enacts-legislation-allowing-companies-to-replace-4-percent-excise-tax-on-foreign-corporations-with-new-possibly-creditable-tax-on-industrial-development-income">EY on Act 52-2022</a>, <a href="https://webarchive.library.unt.edu/eot2008/20080916184033/http:/www.irs.gov/irm/part4/ch46s09.html">IRS manual on the Section 936 phase-out</a>, <a href="https://www.everycrsreport.com/reports/RS20695.html">CRS report RS20695</a>.</p>
+  <p><b>Limits.</b> Values are current US$. Pharma values can reflect transfer prices between related companies. Foreign exports include re-exports. Product-years under $0.1M are left out of pr_exports.csv. Exploration only, not investment or policy advice.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
+<script>
+{
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const C = () => ({ fg: css("--fg"), muted: css("--muted"), line: css("--line"), card: css("--card"), dark: css("--dark"), bahia: css("--bahia"),
+  celeste: css("--celeste"), orange: css("--orange"), rust: css("--rust"), grey: css("--grey"), ok: css("--ok"), warn: css("--warn"), reach: css("--reach") });
+const CFG = { responsive: true, displayModeBar: false };
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+const tag = k => ({ E: '<span class="tag ok">Evidence</span>', C: '<span class="tag warn">Check</span>', R: '<span class="tag reach">Reach</span>', N: '<span class="tag na">Not checked</span>' }[k]);
+const mB = v => v == null ? "n/a" : Math.abs(v) >= 1000 ? "$" + (v / 1000).toFixed(2) + "B" : Math.abs(v) >= 1 ? "$" + v.toFixed(1) + "M" : "$" + (v * 1000).toFixed(0) + "K";
+const EVENTS = [[2006, "936 ends"], [2011, "Act 154"], [2012, "Cannery closes"], [2016, "PROMESA"], [2017, "Maria"], [2020, "COVID-19"]];
+function base(c, extra) {
+  return Object.assign({ paper_bgcolor: c.card, plot_bgcolor: c.card, font: { family: "Inter, Helvetica, Arial, sans-serif", color: c.fg, size: 12 },
+    margin: { l: 52, r: 16, t: 12, b: 40 }, hovermode: "x unified",
+    xaxis: { gridcolor: "rgba(0,0,0,0)", linecolor: c.line, tickfont: { color: c.muted } },
+    yaxis: { gridcolor: c.line, zeroline: false, tickfont: { color: c.muted } },
+    legend: { orientation: "h", y: -0.2, font: { color: c.muted, size: 11 } } }, extra);
+}
+const eventShapes = (c, from) => EVENTS.filter(e => e[0] >= from).map(([x]) => ({ type: "line", x0: x, x1: x, y0: 0, y1: 1, yref: "paper", line: { color: c.muted, width: 1, dash: "dot" } }));
+const eventLabels = (c, from) => EVENTS.filter(e => e[0] >= from).map(([x, t], i) => ({ x, y: 1, yref: "paper", text: t, showarrow: false, yanchor: "bottom", font: { size: 10.5, color: c.muted }, yshift: i % 2 ? 13 : 0 }));
+
+// ---------- written content (numbers checked against the data files) ----------
+const FINDINGS = [
+  ["2011", "-13.9%", "Largest fall in total exports: -$9.0B. Serums and vaccines -$3.7B, packaged medicaments -$3.0B, nucleic acids -$1.8B. Foreign -20.4%.", "E", "Act 154's excise tax took effect in 2011; the 2009 to 2010 vaccine surge (H1N1 years) ending is an equally good fit.", "R"],
+  ["2017", "-11.0%", "Total -$7.9B, foreign -18.9%. Vaccines -$2.8B, medicaments -$2.0B. Average PCI rose (0.67 to 0.76).", "E", "Hurricane Maria hit in September; we only have yearly data, so we cannot see the September break.", "N"],
+  ["2020", "-22.9%", "Largest fall in foreign exports: -$3.7B. Hormones -$1.95B to foreign buyers. Chemicals reach their highest share, 81.8%.", "E", "COVID-19 timing fits; serums and vaccines rose +$1.7B in the same year (all destinations).", "R"],
+  ["2024", "-10.3%", "U.S. mainland shipments fell 14.8%: medicaments -$3.5B, vaccines -$3.0B. Not in the partner's table yet.", "E", "No event linked yet; question for the partners.", "N"],
+  ["2025", "-19%", "Foreign exports $18.8B to $15.2B (vaccines -$3.4B), while U.S. mainland shipments rose 14% ($41.5B to $47.3B). No PCI for 2025.", "E", "Tariff announcements and stockpiling could explain both directions.", "R"],
+  ["Collapses", "-96%", "Antibiotics $6.09B (2001) to $0.22B (2024). Office machine parts $4.15B (2003) to $0.05B. Prepared fish $346M (1995) to $0.4M.", "E", "Antibiotics fell during the Section 936 phase-out (1996 to 2005), but patent expiries or plant moves fit too.", "R"],
+  ["Swap", "2012-13", "Packaged medicaments -$7.6B and serums and vaccines +$8.2B in the same year: the biggest value turnover in the data (36%).", "C", "No HS revision in 2013, so not a new code list; could be a reclassification or a real shift to biologics.", "C"],
+];
+const COLLAPSE_NOTE = {
+  "2941": "Fell 2001 to 2005, during the 936 phase-out (reach).", "8473": "Electronics leaving the island (reach).",
+  "2106": "Fell 2017 to 2018, back to $3.3B to the U.S. in 2025: check classification.", "2933": "Pharma intermediate, peak 2013.",
+  "2934": "Peaks in 2008 to 2010, volatile.", "3003": "Bulk medicaments, peak 2006.", "3302": "Appeared 2013 to 2017 only: check classification.",
+  "1604": "Bumble Bee Mayaguez closure 2012 (evidence of timing)." };
+const STORY_TEXT = {
+  chocolate: { seen: ["$1.4M (1995) to $32.3M (2023, peak), $23.6M in 2024, $20.7M in 2025.", "60% goes to the U.S. mainland ($14.2M of $23.6M in 2024).", "RCA 0.22 in 2024: still not specialized after 16 times growth.", "Foreign buyers are neighbours: Sint Maarten 38%, BVI 24%, Dominican Republic 19%."],
+    maybe: ["Growth since 2019 is mostly U.S. mainland shipments ($7.6M to $24.5M in 2022).", "World chocolate trade grew 5 times (1995 to 2024), so Puerto Rico had to grow faster than the world to raise RCA, and did after 2018."],
+    reach: ["One or two firms may explain most of the value; we cannot see firms."], ask: ["Who makes it, and are the cocoa inputs imported?", "Is the drop in 2024 a one-off?"] },
+  fish: { seen: ["$346.4M in 1995, 98% shipped to the U.S. mainland, RCA 12.7.", "$140.7M (2011), $69.5M (2012), $0.44M (2013).", "Low complexity: PCI -1.45, in the bottom 10% of products."],
+    maybe: ["Exports fell 67% between 1995 and 2002, a decade before the closure: the decline started earlier."],
+    reach: ["Rising competition and the end of 936 benefits may explain the earlier decline; not testable here."], ask: ["Which earlier plant closures happened in the 1990s and 2001?", "What happened to the workers? (A 2012 DOL grant covered more than 750 workers across several plant closures.)"] },
+  meddev: { seen: ["$6.38B in 2024 (instruments $2.40B, orthopedic appliances $3.99B); peak $7.71B in 2018.", "Orthopedic appliances: $0.17B (1995) to $5.33B (2015).", "RCA 9.6 in 2024; PCI in the top quarter (76th percentile)."],
+    maybe: ["A high-complexity strength that held through 936's end, Maria and COVID-19.", "Foreign buyers are Belgium 33%, Netherlands 22%, Ireland 15%, likely company sites."],
+    reach: ["Neighbours of these products could point to related opportunities (needs step 5)."], ask: ["Is the 2005 to 2006 spike ($5.3B, then $2.2B in 2008) a code or a real change?"] },
+  fruit: { seen: ["Peak $24.6M (1997); 2001 fell to $4.0M (-73%), foreign to $1.8M.", "Recovered to $12M to $16M (2011 to 2015); $10.7M in 2024.", "RCA 3.53 (1997) to 0.21 (2024)."],
+    maybe: ["Why RCA did not return: world trade in this product grew 14 times ($1.3B to $18.1B), Puerto Rico's exports halved."],
+    reach: ["The 2001 fall has no matching event in our table (Hurricane Georges was 1998)."], ask: ["What happened in 2000 to 2001: a buyer, a farm, a code change?"] },
+  sulfa: { seen: ["Peak $661.9M (2013), $96.6M (2024), $143.4M (2025).", "Very volatile: $586M (2019), $65M (2021).", "97% of foreign exports go to the Netherlands; PCI in the top 2% of all products."],
+    maybe: ["A single plant shipping to a single buyer would look exactly like this."],
+    reach: ["Intra-company trade, values possibly set by transfer pricing."], ask: ["Can we show this product without revealing one company's data?"] },
+  rum: { seen: ["$87.6M (1995), peak $200.4M (2007), $131.9M (2024), $153.1M (2025).", "RCA stays near 1 (1.19 in 2024).", "Foreign: Italy 74% in 2024."],
+    maybe: ["U.S. mainland shipments halved in 2012 ($148M to $72M) and nearly vanished in 2023 ($11.8M)."],
+    reach: ["Federal rum excise returned to Puerto Rico (cover-over) links rum to public revenue; not in our data."], ask: ["Is 2023 a reporting gap? Bulk vs bottled rum codes?"] },
+  coffee: { seen: ["$5.0M in 2024, the highest in 1995 to 2024 (previous high $2.3M in 2022).", "Fell to $1.9M in 2025.", "Lows in 2017 to 2018 ($0.36M, $0.20M); RCA 0.04."],
+    maybe: ["2024 was a spike, not a trend: 61% to Mexico, 30% to the Dominican Republic."],
+    reach: ["The 2017 to 2018 low fits Hurricane Maria's damage to farms."], ask: ["Is exported coffee grown locally or re-exported?"] },
+  cocoa: { seen: ["Almost nothing: highest year $0.36M (2011); none in 2024.", "Chocolate exports $23.6M in the same year."],
+    maybe: ["The production chain is not visible in exports: chocolate is made without exporting its inputs."],
+    reach: ["Inputs are probably imported; our data has no imports."], ask: ["Do we want import data for chain stories?"] },
+  pharma: { seen: ["Together peak $35.9B (2010), $15.6B (2024), -57%.", "Packaged medicaments alone: $33.8B (2007) to $13.4B (2024).", "Hormones: peak $4.0B (2019), $2.2B (2024); foreign sales -$1.95B in 2020."],
+    maybe: ["Part of the fall moved to serums and vaccines: in 2013 medicaments -$7.6B, vaccines +$8.2B."],
+    reach: ["A shift from chemical drugs to biologics (antibodies, vaccines)."], ask: ["Reclassification or real change in 2013? (CNE analyst)"] },
+  vaccines: { seen: ["$0.08B (1995) to $30.2B (2016); $27.2B in 2024.", "2009 +$3.6B, 2011 -$3.7B, 2012 +$4.8B.", "Foreign 2025: -$3.4B."],
+    maybe: ["Now the largest product: 41% of foreign sales to the Netherlands in 2024."],
+    reach: ["2009 to 2010 matches H1N1 pandemic demand."], ask: ["Which value is real production and which is transfer pricing?"] },
+  antibio: { seen: ["$6.09B (2001), $1.29B (2004), $0.22B (2024).", "RCA 101.6 (2001) to 8.3 (2024)."],
+    maybe: ["The steepest collapse in the data, in four years."],
+    reach: ["Timing matches the end of the 936 phase-out window and patent expiries; not testable here."], ask: ["Which products/plants were behind the 2001 peak?"] },
+  officeparts: { seen: ["$4.15B (2003) to $0.05B (2024); RCA 3.6 to 0.1."],
+    maybe: ["Electronics left while pharma grew."],
+    reach: ["Linked to the end of 936 and global electronics moving to Asia."], ask: ["Is this one company?"] },
+};
+const CAND = [
+  ["Chocolate (1806)", "$23.56M in 2024, RCA 0.22", "Confirmed ($23.56M; total RCA 0.22, foreign RCA 0.28)", "Peak $32.3M in 2023; 60% to the U.S. mainland; 2025 $20.7M", "Medium"],
+  ["Prepared fish (1604)", "$346.4M (1995) to less than $1M (2013)", "Confirmed ($346.4M; $0.44M in 2013)", "Most of the fall is 2012 to 2013 ($69.5M to $0.44M); 98% went to the U.S. mainland; the decline began in the 1990s", "Strong"],
+  ["Medical instruments and orthopedic appliances (9018/9021)", "About $6.38B in 2024", "Confirmed ($2.40B + $3.99B = $6.38B)", "Peak $7.71B (2018); RCA 9.6; PCI 76th percentile", "Strong"],
+  ["Fruit (0804)", "Sharp decline in 2001", "Confirmed ($14.7M to $4.0M)", "RCA 3.53 to 0.21 because world trade grew 14 times", "Strong"],
+  ["Sulfonamides (2935)", "Peak $661.9M (2013), $96.6M (2024)", "Confirmed", "97% of foreign sales to one country; 2025 $143.4M; disclosure risk", "Medium"],
+  ["Rum and spirits (2208)", "$131.9M in 2024", "Confirmed", "Peak $200.4M (2007); U.S. shipments $11.8M in 2023 needs checking", "Medium"],
+  ["Coffee (0901)", "$5M in 2024, highest since 1995", "Confirmed ($4.96M; previous high $2.28M)", "Fell to $1.9M in 2025: a spike, not a trend", "Medium"],
+  ["Cacao beans and intermediates (1801, 1803 to 1805)", "Companion to chocolate", "Corrected: almost no exports (max $0.36M)", "The chain cannot be shown with export data alone", "Weak"],
+  ["Packaged medicaments and hormones (3004/2937)", "How concentrated, change since peaks", "Confirmed", "Peak $35.9B (2010) to $15.6B (2024); 2013 swap with 3002", "Strong"],
+];
+const EV = [
+  ["1947", "Operation Bootstrap, Industrial Incentives Act.", "Before our data. the partner's \"chemicals 64% to 82% of exports\" holds from 2000 to 2024; in 1995 chemicals were 45%.", "C"],
+  ["1976", "Section 936 enacted (Tax Reform Act of 1976).", "Before our data.", "N"],
+  ["1993", "Revenue Reconciliation Act limits the 936 credit (IRS manual).", "Our series starts in 1995 (1989 for foreign).", "N"],
+  ["1996", "Small Business Job Protection Act ends 936 for new claimants; existing ones keep it for ten years, ending in 2005 (IRS, CRS).", "Total exports grew from $22.2B (1996) to $58.8B (2006) during the phase-out; antibiotics peaked in 2001 then collapsed.", "E"],
+  ["1997", "Act 135 (Tax Incentives Act of 1998) signed December 1997.", "No visible break.", "N"],
+  ["2002 HS", "HS2002 revision.", "Foreign +57% in 2003 is our source switch (Census files to IEPR), not the HS revision; IEPR 2002 covers half a year.", "C"],
+  ["2006", "936 phase-out over.", "Partner table: products with RCA above 1 fell 54 to 45 (2006 to 2010). Ours: 53 to 45 (total RCA), 57 to 39 (foreign). Foreign exports rose $11.6B to $19.1B.", "E"],
+  ["2007 HS", "HS2007 revision.", "No break: 53 products above $1M appear and 44 disappear, normal for any year (26 to 70).", "E"],
+  ["2010-11", "Act 154 (October 2010): 4% excise in 2011, scheduled to decline to 1% by 2016.", "Largest total fall: -13.9% in 2011 (-$9.0B), foreign -20.4%.", "R"],
+  ["2012", "Acts 20 and 22; Bumble Bee Mayaguez closure (DOL release 12-1306-NEW).", "Prepared fish $140.7M (2011), $69.5M (2012), $0.44M (2013). The partner table's \"to zero\": not zero, under $0.5M a year since.", "E"],
+  ["2013", "Act 2-2013 fixes the excise at 4% from July 2013 to 2017 (Hacienda); later extended to 2027 (Act 3-2017).", "Medicaments -$7.6B, vaccines +$8.2B, value turnover 36%, the highest in the data.", "C"],
+  ["2016", "PROMESA.", "Total exports peak at $71.7B; foreign already fell 8.9%.", "E"],
+  ["2017", "Title III filing, Irma and Maria (September), Tax Cuts and Jobs Act.", "Total -11.0%, foreign -18.9%, average PCI 0.67 to 0.76. Monthly fall from September not checked (yearly data only).", "N"],
+  ["2019", "Act 60 Incentives Code.", "Foreign +15.9%.", "N"],
+  ["2020", "COVID-19.", "Foreign -22.9% (largest foreign fall), chemicals 81.8% (highest share), average PCI 0.72 to 0.77.", "E"],
+  ["2022", "Act 52 (June 2022): optional 10.5% income tax instead of the 4% excise (EY). Hurricane Fiona.", "Total +4.9%; no visible drop.", "E"],
+  ["2024", "New row: end of our PCI period.", "Total -10.3%: U.S. mainland -14.8% (medicaments -$3.5B, vaccines -$3.0B).", "E"],
+  ["2025", "Pharmaceutical tariff proposals.", "Foreign -19% ($18.8B to $15.2B), U.S. mainland +14% ($41.5B to $47.3B). Food preparations to the U.S. +$2.7B.", "C"],
+];
+const Q_ENRIQUE = [
+  "Packaged medicaments fell $7.6B and serums and vaccines rose $8.2B in 2013. Reclassification by the companies, or a real shift to biologics?",
+  "Food preparations (2106) fell from $2.3B (2017) to $0.4B (2018) and returned to $3.3B in 2025, all to the U.S.; odoriferous mixtures (3302) only exist 2013 to 2017. Are these drink concentrates, and are their values transfer prices?",
+  "How much of the pharma values (vaccines $27.2B, medicaments $13.4B) reflect transfer pricing rather than production? Which value should the public see?",
+  "Rum shipments to the U.S. mainland: $93.8M in 2022, $11.8M in 2023, $96.0M in 2024. Reporting gap?",
+  "2025: foreign exports -19%, U.S. mainland +14%. Tariff stockpiling, reshoring, or reporting?",
+  "Can Census confirm the full-year 2002 foreign total for Puerto Rico ($5.7B in the Census files), so we can bridge the 2002 to 2003 source break?",
+];
+const Q_TINA = [
+  "Which combination (A, B or C) should carry the website, and how many products per story?",
+  "Sulfonamides and chocolate may be one or two companies. May we show them, and at what detail?",
+  "Steps 4 and 5 now mix Atlas RCA for other countries with our own RCA for Puerto Rico, and our proximity uses one year (2022). Good enough for exploration, or should the website use the Atlas's published product space?",
+  "Should the website show 2025 (trade data, no PCI) and the partial 2026 (nine months in IEPR)?",
+  "Do we add imports to tell production chain stories (cocoa to chocolate)?",
+];
+
+// ---------- render static parts ----------
+document.getElementById("findings").innerHTML = FINDINGS.map(([y, n, t, tk, why, wk]) =>
+  `<div class="finding"><div><span class="num">${esc(n)}</span> <b>${esc(y)}</b> ${tag(tk)}</div><p>${esc(t)}</p><p class="note">${tag(wk)} ${esc(why)}</p></div>`).join("");
+document.querySelector("#t-cand tbody").innerHTML = CAND.map(r => `<tr>${r.map(v => `<td>${esc(v)}</td>`).join("")}</tr>`).join("");
+document.querySelector("#t-events tbody").innerHTML = EV.map(([y, e, d, s]) => `<tr><td><b>${esc(y)}</b></td><td>${esc(e)}</td><td>${esc(d)}</td><td>${tag(s)}</td></tr>`).join("");
+document.getElementById("q-enrique").innerHTML = Q_ENRIQUE.map(q => `<li>${esc(q)}</li>`).join("");
+document.getElementById("q-tina").innerHTML = Q_TINA.map(q => `<li>${esc(q)}</li>`).join("");
+
+// ---------- data ----------
+let OV, MP, ST, DR, GL, NB, cur = "fish";
+Promise.all(["overview.json", "map.json", "stories.json", "dropoffs.json", "world_110m.json", "global.json", "neighbours.json"].map(f => fetch(f).then(r => r.json())))
+  .then(([ov, mp, st, dr, topo, gl, nb]) => { OV = ov; MP = mp; ST = st; DR = dr; GL = gl; NB = nb; window.PlotlyGeoAssets = { topojson: { world_110m: topo } }; init(); })
+  .catch(e => { document.getElementById("findings").insertAdjacentHTML("beforeend", `<p class="note">Charts could not load: ${esc(e.message)}</p>`); });
+
+function init() {
+  const yearSel = document.getElementById("d-year");
+  yearSel.innerHTML = Object.keys(DR.drivers).reverse().map(y => `<option${y === "2011" ? " selected" : ""}>${y}</option>`).join("");
+  yearSel.onchange = drawDrivers; document.getElementById("d-dest").onchange = drawDrivers;
+  const pick = document.getElementById("pick");
+  pick.innerHTML = Object.entries(ST).map(([k, s]) => `<button type="button" data-k="${k}" aria-pressed="${k === cur}">${esc(s.label)}</button>`).join("");
+  pick.onclick = e => { const b = e.target.closest("button"); if (b) { cur = b.dataset.k; drawStory(); } };
+  document.querySelectorAll("a[data-story]").forEach(a => a.addEventListener("click", () => { cur = a.dataset.story; drawStory(); }));
+  collapseTable(); setupMap(); drawAll();
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", drawAll);
+  new MutationObserver(drawAll).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+}
+function drawAll() { drawYoY(); drawDrivers(); drawStory(); drawOverview(); drawMap(); }
+
+// ---------- drop-offs ----------
+function drawYoY() {
+  const c = C(), Y = DR.years, x = [], tot = [], fo = [];
+  for (let i = 1; i < Y.length; i++) {
+    x.push(Y[i]);
+    fo.push(+(DR.foreign[i] - DR.foreign[i - 1]).toFixed(2));
+    tot.push(DR.us[i] != null && DR.us[i - 1] != null ? +((DR.foreign[i] + DR.us[i]) - (DR.foreign[i - 1] + DR.us[i - 1])).toFixed(2) : null);
+  }
+  Plotly.react("c-yoy", [
+    { x, y: tot, name: "All destinations", type: "bar", marker: { color: tot.map(v => v < 0 ? c.orange : c.bahia) }, hovertemplate: "%{x}: %{y:+.2f}B<extra>All</extra>" },
+    { x, y: fo, name: "Foreign only", type: "scatter", mode: "lines+markers", line: { color: c.dark, width: 1.5 }, marker: { size: 5 }, hovertemplate: "%{x}: %{y:+.2f}B<extra>Foreign</extra>" },
+  ], base(c, { hovermode: "closest", margin: { l: 52, r: 16, t: 36, b: 40 }, barmode: "overlay",
+    shapes: [{ type: "rect", x0: 1989.5, x1: 2002.5, y0: 0, y1: 1, yref: "paper", fillcolor: c.line, opacity: 0.4, line: { width: 0 }, layer: "below" }].concat(eventShapes(c, 2000)),
+    annotations: eventLabels(c, 2000).concat([{ x: 1996, y: 0.98, yref: "paper", text: "Census files", showarrow: false, font: { size: 10.5, color: c.muted } },
+      { x: 2003, y: 7.5, text: "source switch", showarrow: true, ax: 0, ay: -26, font: { size: 10.5, color: c.muted }, arrowcolor: c.muted }]),
+    yaxis: { gridcolor: c.line, zeroline: true, zerolinecolor: c.muted, ticksuffix: "B", tickfont: { color: c.muted } } }), CFG);
+}
+function drawDrivers() {
+  const c = C(), y = document.getElementById("d-year").value, k = document.getElementById("d-dest").value, d = DR.drivers[y][k];
+  document.getElementById("d-title").textContent = `${y}: net change ${d.net >= 0 ? "+" : ""}$${d.net.toFixed(2)}B (${k === "total" ? "all destinations" : "foreign only"}), largest falls and rises`;
+  const rows = d.falls.concat(d.rises).filter(r => r[2] !== 0).sort((a, b) => a[2] - b[2]);
+  const lab = r => (r[1].length > 32 ? r[1].slice(0, 31) + "…" : r[1]) + " " + r[0];
+  Plotly.react("c-drivers", [{ type: "bar", orientation: "h", y: rows.map(lab), x: rows.map(r => r[2]), marker: { color: rows.map(r => r[2] < 0 ? c.orange : c.bahia) },
+    hovertemplate: "%{y}: %{x:+.2f}B<extra></extra>" }],
+    base(c, { hovermode: "closest", showlegend: false, margin: { l: 250, r: 16, t: 8, b: 36 }, xaxis: { gridcolor: c.line, zeroline: true, zerolinecolor: c.muted, ticksuffix: "B", tickfont: { color: c.muted } },
+      yaxis: { tickfont: { size: 11, color: c.fg }, automargin: true } }), CFG);
+}
+function collapseTable() {
+  const rows = [["Antibiotics", "2941", 6085.2, 2001, 218.0, 228.5], ["Parts for office machines", "8473", 4145.1, 2003, 48.8, 49.9], ["Food preparations n.e.c.", "2106", 3835.2, 2008, 611.5, 3280.2],
+    ["Heterocyclic compounds (nitrogen)", "2933", 2853.4, 2013, 206.2, 164.0], ["Nucleic acids", "2934", 2312.8, 2010, 55.9, 150.4], ["Medicaments, not packaged", "3003", 1973.0, 2006, 46.1, 15.1],
+    ["Odoriferous mixtures", "3302", 1505.3, 2016, 1.1, 1.1], ["Computers", "8471", 1127.2, 2004, 21.6, 19.3], ["Prepared or preserved fish", "1604", 346.4, 1995, 0.4, 0.4]];
+  document.querySelector("#t-collapse tbody").innerHTML = rows.map(r => `<tr><td>${esc(r[0])}</td><td>${r[1]}</td><td class="n">${mB(r[2])}</td><td class="n">${r[3]}</td><td class="n">${mB(r[4])}</td><td class="n">${mB(r[5])}</td><td>${esc(COLLAPSE_NOTE[r[1]] || "")}</td></tr>`).join("");
+}
+
+// ---------- product stories ----------
+function drawStory() {
+  const c = C(), s = ST[cur], R = s.rows, Y = R.map(r => r.y);
+  document.querySelectorAll("#pick button").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === cur));
+  document.getElementById("p-title").textContent = `${s.label} (HS ${s.hs})`;
+  document.getElementById("p-q").textContent = s.q;
+  const pk = s.peak, ls = s.last, ch = pk.t ? (ls.t / pk.t - 1) * 100 : 0;
+  const pctTxt = v => { if (v == null) return "n/a"; const n = Math.round(v), s = n % 100 > 10 && n % 100 < 14 ? "th" : ({ 1: "st", 2: "nd", 3: "rd" }[n % 10] || "th"); return n + s + " pct"; };
+  document.getElementById("p-kpis").innerHTML = [
+    [mB(pk.t), `Peak (${pk.y})`], [mB(ls.t), `2024, ${ch >= 0 ? "+" : ""}${ch.toFixed(0)}% vs peak; 2025 ${mB(s.v2025)}`],
+    [`${pk.rt == null ? "n/a" : pk.rt.toFixed(2)} → ${ls.rt == null ? "n/a" : ls.rt.toFixed(2)}`, "Total RCA, peak year → 2024"],
+    [`${pctTxt(pk.pct)} → ${pctTxt(ls.pct)}`, "PCI rank among products, peak → 2024"],
+  ].map(([v, l]) => `<div class="kpi"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
+  const shapes = eventShapes(c, 1995).concat([{ type: "rect", x0: 1994.5, x1: 2002.5, y0: 0, y1: 1, yref: "paper", fillcolor: c.line, opacity: 0.35, line: { width: 0 }, layer: "below" }]);
+  Plotly.react("c-p-exp", [
+    { x: Y, y: R.map(r => r.u), name: "U.S. mainland", type: "scatter", mode: "lines", stackgroup: "a", line: { color: c.bahia, width: 1.5 }, hovertemplate: "%{y:$,.2f}M" },
+    { x: Y, y: R.map(r => r.f), name: "Foreign", type: "scatter", mode: "lines", stackgroup: "a", line: { color: c.orange, width: 1.5 }, hovertemplate: "%{y:$,.2f}M" },
+  ], base(c, { shapes, annotations: [{ x: pk.y, y: pk.t, text: `peak ${mB(pk.t)}`, showarrow: true, ay: -24, ax: 0, font: { size: 11, color: c.fg }, arrowcolor: c.muted }] }), CFG);
+  const dpal = [c.orange, c.bahia, c.celeste, c.rust, c.dark, "#768DB7", c.grey];
+  Plotly.react("c-p-dest", Object.entries(s.dest).map(([k, v], i) => ({ x: s.cyears, y: v, name: k, type: "bar", marker: { color: dpal[i % dpal.length] }, hovertemplate: "%{y:$,.2f}M" })),
+    base(c, { barmode: "stack", legend: { orientation: "h", y: -0.22, font: { color: c.muted, size: 10.5 } } }), CFG);
+  Plotly.react("c-p-pci", [
+    { x: Y, y: R.map(r => r.pci), name: "PCI (left)", type: "scatter", mode: "lines+markers", marker: { size: 4 }, line: { color: c.dark, width: 2 }, hovertemplate: "%{y:.2f}" },
+    { x: Y, y: R.map(r => r.pct), name: "Percentile (right)", yaxis: "y2", type: "scatter", mode: "lines", line: { color: c.celeste, width: 2, dash: "dot" }, hovertemplate: "%{y:.0f}th" },
+  ], base(c, { shapes: eventShapes(c, 1995), margin: { l: 44, r: 44, t: 12, b: 40 },
+    yaxis2: { overlaying: "y", side: "right", range: [0, 100], dtick: 25, showgrid: false, tickfont: { color: c.muted } } }), CFG);
+  const pos = v => v != null && v > 0 ? v : null;
+  Plotly.react("c-p-rca", [
+    { x: Y, y: R.map(r => pos(r.rt)), name: "Total RCA", type: "scatter", mode: "lines+markers", marker: { size: 4 }, line: { color: c.bahia, width: 2.2 }, hovertemplate: "%{y:.2f}" },
+    { x: Y, y: R.map(r => pos(r.rf)), name: "Foreign RCA", type: "scatter", mode: "lines", line: { color: c.orange, width: 1.6, dash: "dot" }, hovertemplate: "%{y:.2f}" },
+  ], base(c, { shapes: eventShapes(c, 1995).concat([{ type: "line", x0: 1995, x1: 2024, y0: 1, y1: 1, line: { color: c.ok, width: 1.5 } }]),
+    yaxis: { type: "log", gridcolor: c.line, tickfont: { color: c.muted } } }), CFG);
+  const t = STORY_TEXT[cur];
+  const col = (h, list, k) => `<div><h3>${h} ${tag(k)}</h3><ul>${list.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`;
+  document.getElementById("p-interp").innerHTML = col("What the data shows", t.seen, "E") + col("What it may suggest", t.maybe, "C") + col("Possible explanations", t.reach, "R") + col("What we still need to know", t.ask, "N");
+  const n = NB.stories[cur];
+  document.getElementById("n-title").textContent = n ? `Relatedness ${n.density}%: closer to Puerto Rico's current specializations than ${n.dpct}% of all products (median ${NB.median}%); ${n.nrca} of the 10 nearest neighbours already have RCA at least 1` : "No product space data for this product";
+  document.getElementById("p-step5").innerHTML = n ? `<div class="scroll"><table class="stack"><thead><tr><th>Neighbour</th><th>HS</th><th class="n">Proximity</th><th class="n">Puerto Rico RCA 2022</th><th class="n">Puerto Rico exports 2022</th></tr></thead><tbody>${n.nb.map(r =>
+    `<tr><td>${r[3] != null && r[3] >= 1 ? "<b>" + esc(r[1]) + "</b>" : esc(r[1])}</td><td>${r[0]}</td><td class="n">${r[2].toFixed(2)}</td><td class="n">${r[3] == null ? "none" : r[3] >= 1 ? "<b>" + r[3] + "</b>" : r[3]}</td><td class="n">${r[4] == null ? "none" : mB(r[4])}</td></tr>`).join("")}</tbody></table></div><p class="note">Bold: Puerto Rico already specialized (RCA at least 1). "none": below $0.1M or not exported.</p>` : "";
+  const g = GL[cur];
+  if (!g) {
+    document.getElementById("g-title").textContent = "No Atlas comparison for this product (not in the downloaded list)";
+    document.getElementById("g-top").innerHTML = document.getElementById("g-spec").innerHTML = ""; Plotly.purge("c-p-rank");
+  } else {
+    const best = g.ranks.filter(r => r[1]).reduce((a, r) => r[1] < a[1] ? r : a, [0, 1e9]);
+    document.getElementById("g-title").textContent = `World rank: #${g.ranks[0][1] ?? "-"} in 1995, best #${best[1]} in ${best[0]} (${best[2]}% of world exports), #${g.ranks[29][1] ?? "-"} in 2024`;
+    Plotly.react("c-p-rank", [
+      { x: g.ranks.map(r => r[0]), y: g.ranks.map(r => r[1]), name: "World rank (left)", type: "scatter", mode: "lines+markers", marker: { size: 4 }, line: { color: c.bahia, width: 2 }, hovertemplate: "#%{y}" },
+      { x: g.ranks.map(r => r[0]), y: g.ranks.map(r => r[2]), name: "Share of world exports % (right)", yaxis: "y2", type: "scatter", mode: "lines", line: { color: c.orange, width: 1.6, dash: "dot" }, hovertemplate: "%{y:.2f}%" },
+    ], base(c, { shapes: eventShapes(c, 1995), margin: { l: 40, r: 44, t: 12, b: 40 }, yaxis: { autorange: "reversed", type: "log", tickvals: [1, 3, 10, 30, 100, 300], gridcolor: c.line, tickfont: { color: c.muted }, title: { text: "rank (1 = largest)", font: { size: 11, color: c.muted } } },
+      yaxis2: { overlaying: "y", side: "right", rangemode: "tozero", nticks: 5, showgrid: false, ticksuffix: "%", tickfont: { color: c.muted } } }), CFG);
+    const tbl = (head, rows) => `<div class="scroll"><table><thead><tr>${head.map((x, i) => `<th${i ? ' class="n"' : ""}>${x}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
+    document.getElementById("g-top").innerHTML = `<h3>Largest exporters, 2024</h3>` + tbl(["Country", "Exports", "Share", "RCA"],
+      g.top.map(r => `<tr><td>${esc(r[0])}</td><td class="n">${mB(r[1])}</td><td class="n">${r[2]}%</td><td class="n">${r[3]}</td></tr>`).concat([`<tr><td><b>Puerto Rico</b></td><td class="n"><b>${mB(g.pr2024[0])}</b></td><td class="n"><b>${g.pr2024[1] > 0 && g.pr2024[1] < 0.01 ? "&lt;0.01" : g.pr2024[1]}%</b></td><td class="n"><b>${ls.rt == null ? "n/a" : ls.rt.toFixed(2)}</b></td></tr>`]));
+    document.getElementById("g-spec").innerHTML = `<h3>Most specialized, 2024</h3>` + tbl(["Country", "RCA", "Exports"], g.spec.map(r => `<tr><td>${esc(r[0])}</td><td class="n">${r[1]}</td><td class="n">${mB(r[2])}</td></tr>`));
+  }
+}
+
+// ---------- overview (from the first dashboard) ----------
+function drawOverview() {
+  const c = C(), D = OV, Y = D.years, last = Y.length - 1;
+  const SECTOR = { Chemicals: c.orange, Machinery: c.bahia, Electronics: c.celeste, Agriculture: c.rust, Minerals: c.dark, Metals: "#768DB7", Textiles: "#3188AC", Stone: "#FFBAA5", Vehicles: "#8CD2EF", Other: c.grey };
+  Plotly.react("c-volume", [
+    { x: Y, y: D.us, name: "U.S. mainland", type: "scatter", mode: "lines", stackgroup: "a", line: { color: c.bahia, width: 1.5 }, hovertemplate: "%{y:$.1f}B" },
+    { x: Y, y: D.foreign, name: "Foreign", type: "scatter", mode: "lines", stackgroup: "a", line: { color: c.orange, width: 1.5 }, hovertemplate: "%{y:$.1f}B" },
+  ], base(c, { margin: { l: 52, r: 16, t: 36, b: 40 }, shapes: eventShapes(c, 1995).concat([{ type: "rect", x0: 1994.5, x1: 2002.5, y0: 0, y1: 1, yref: "paper", fillcolor: c.line, opacity: 0.35, line: { width: 0 }, layer: "below" }]),
+    annotations: eventLabels(c, 1995) }), CFG);
+  Plotly.react("c-sectors", Object.entries(D.sectors).map(([s, v]) => ({ x: Y, y: v, name: s, type: "scatter", mode: "lines", stackgroup: "s", groupnorm: "percent", line: { width: 0.5, color: SECTOR[s] || c.grey }, fillcolor: SECTOR[s] || c.grey, hovertemplate: "%{y:.1f}%" })),
+    base(c, { yaxis: { gridcolor: c.line, ticksuffix: "%", range: [0, 100], tickfont: { color: c.muted } } }), CFG);
+  Plotly.react("c-conc", [
+    { x: Y, y: D.nrca, name: "Competitive products (left)", type: "scatter", mode: "lines+markers", marker: { size: 4 }, line: { color: c.bahia, width: 2 } },
+    { x: Y, y: D.top3, name: "Top 3 share % (right)", type: "scatter", mode: "lines+markers", marker: { size: 4 }, yaxis: "y2", line: { color: c.orange, width: 2 }, hovertemplate: "%{y:.0f}%" },
+  ], base(c, { margin: { l: 44, r: 44, t: 12, b: 40 }, yaxis: { gridcolor: c.line, rangemode: "tozero", tickfont: { color: c.muted } }, yaxis2: { overlaying: "y", side: "right", range: [0, 100], dtick: 25, ticksuffix: "%", showgrid: false, tickfont: { color: c.muted } } }), CFG);
+  Plotly.react("c-wpci", [{ x: Y, y: D.wpci, type: "scatter", mode: "lines+markers", marker: { size: 4 }, line: { color: c.dark, width: 2.5 }, fill: "tozeroy", fillcolor: "rgba(65,181,229,0.12)", hovertemplate: "%{y:.2f}" }],
+    base(c, { showlegend: false, shapes: eventShapes(c, 1995), yaxis: { gridcolor: c.line, rangemode: "tozero", tickfont: { color: c.muted } } }), CFG);
+  const dcol = [c.grey, c.celeste, c.bahia, c.orange];
+  Plotly.react("c-dist", Object.keys(D.pciDist).map((y, i) => ({ x: D.pciBins, y: D.pciDist[y], name: y, type: "bar", marker: { color: dcol[i] }, hovertemplate: "%{y:.1f}%" })),
+    base(c, { barmode: "group", hovermode: "closest", xaxis: { tickfont: { color: c.muted, size: 10 }, linecolor: c.line }, yaxis: { gridcolor: c.line, ticksuffix: "%", tickfont: { color: c.muted } } }), CFG);
+  const dpal = [c.orange, c.bahia, c.celeste, c.rust, c.dark, "#768DB7", "#3188AC", "#FFBAA5", c.grey];
+  Plotly.react("c-dest", Object.entries(D.dest).map(([k, v], i) => ({ x: D.destYears, y: v, name: k, type: "bar", marker: { color: dpal[i % dpal.length] }, hovertemplate: "%{y:$.2f}B" })), base(c, { barmode: "stack" }), CFG);
+  const tpal = [c.orange, c.rust, c.bahia, c.celeste, c.dark];
+  Plotly.react("c-top", D.products.slice(0, 5).map((p, i) => ({ x: Y, y: p.values, name: p.name, type: "scatter", mode: "lines", line: { color: tpal[i], width: 2.2 }, hovertemplate: "%{y:$.2f}B" })), base(c, {}), CFG);
+  const mv = [...D.movers].sort((a, b) => a.change - b.change);
+  Plotly.react("c-movers", [{ type: "bar", orientation: "h", y: mv.map(m => m.name.length > 30 ? m.name.slice(0, 29) + "…" : m.name), x: mv.map(m => m.change), marker: { color: mv.map(m => m.change >= 0 ? c.bahia : c.orange) }, hovertemplate: "%{x:+.2f}B<extra></extra>" }],
+    base(c, { hovermode: "closest", showlegend: false, margin: { l: 200, r: 16, t: 8, b: 36 }, xaxis: { gridcolor: c.line, zeroline: true, zerolinecolor: c.muted, ticksuffix: "B", tickfont: { color: c.muted } }, yaxis: { tickfont: { size: 11, color: c.fg } } }), CFG);
+  const box = document.getElementById("multiples");
+  box.innerHTML = D.products.map((p, i) => `<div class="mini"><h3 title="${esc(p.name)}">${esc(p.name)}</h3><div class="meta">${p.code} · ${esc(p.sector)} · 2024 $${p.values[last].toFixed(1)}B</div><div class="spark" id="sp${i}"></div></div>`).join("");
+  D.products.forEach((p, i) => Plotly.react("sp" + i, [{ x: Y, y: p.values, type: "scatter", mode: "lines", fill: "tozeroy", line: { color: SECTOR[p.sector] || c.grey, width: 1.8 }, fillcolor: "rgba(127,127,127,0.10)", hovertemplate: "%{x}: %{y:$.2f}B<extra></extra>" }],
+    { paper_bgcolor: c.card, plot_bgcolor: c.card, margin: { l: 28, r: 4, t: 4, b: 18 }, showlegend: false, font: { family: "Inter, Arial", size: 10, color: c.muted }, xaxis: { showgrid: false, dtick: 10, linecolor: c.line }, yaxis: { showgrid: false, rangemode: "tozero", nticks: 3 } }, CFG));
+}
+
+// ---------- map ----------
+const mSel = document.getElementById("m-sel"), mRange = document.getElementById("m-range");
+function setupMap() {
+  const groups = {};
+  MP.sel.forEach((s, i) => (groups[s.group] = groups[s.group] || []).push(`<option value="${i}">${esc(s.label)}</option>`));
+  mSel.innerHTML = Object.entries(groups).map(([g, o]) => `<optgroup label="${g === "Product" ? "Products (largest first)" : g}">${o.join("")}</optgroup>`).join("");
+  Object.assign(mRange, { min: MP.years[0], max: MP.years[MP.years.length - 1], value: 2024, step: 1 });
+  mSel.onchange = drawMap; mRange.oninput = drawMap;
+}
+function drawMap() {
+  const c = C(), s = MP.sel[+mSel.value], y = +mRange.value, rows = s.data[y] || [], dark = c.card === "#17212c";
+  document.getElementById("m-year").textContent = y;
+  const total = rows.reduce((a, r) => a + r[1], 0);
+  document.getElementById("m-total").textContent = rows.length ? `${mB(total)} to ${rows.length} countries in ${y}` : `No foreign exports recorded in ${y}`;
+  document.getElementById("m-list").innerHTML = rows.slice(0, 10).map(([k, v]) => `<li>${esc(MP.names[k])} <span>${mB(v)} · ${(100 * v / total).toFixed(0)}%</span></li>`).join("");
+  const ticks = [0.01, 0.1, 1, 10, 100, 1000, 10000];
+  Plotly.react("c-map", [{ type: "choropleth", locationmode: "ISO-3", locations: rows.map(r => MP.iso3[r[0]]), z: rows.map(r => Math.log10(r[1])),
+    text: rows.map(r => `${MP.names[r[0]]}<br>${mB(r[1])} · ${(100 * r[1] / total).toFixed(1)}%`), hovertemplate: "%{text}<extra></extra>", zmin: -2, zmax: 4,
+    colorscale: dark ? [[0, "#1D4289"], [0.4, "#3188AC"], [0.7, "#41B5E5"], [0.9, "#8CD2EF"], [1, "#f2fbff"]] : [[0, "#dcEEF8"], [0.35, "#8CD2EF"], [0.6, "#41B5E5"], [0.8, "#1D4289"], [1, "#0D2145"]],
+    marker: { line: { color: c.card, width: 0.5 } }, colorbar: { tickvals: ticks.map(Math.log10), ticktext: ["$10K", "$100K", "$1M", "$10M", "$100M", "$1B", "$10B"], thickness: 10, len: 0.7, outlinewidth: 0, tickfont: { color: c.muted, size: 10 } } }],
+    { paper_bgcolor: c.card, margin: { l: 0, r: 0, t: 0, b: 0 }, font: { family: "Inter, Arial", color: c.fg },
+      geo: { projection: { type: "natural earth" }, showframe: false, showcoastlines: false, showcountries: true, countrycolor: c.card, showland: true, landcolor: c.line, bgcolor: c.card, lataxis: { range: [-58, 85] } } }, CFG);
+}
+}
+</script>
+</body>
+</html>
